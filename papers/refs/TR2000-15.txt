@@ -1,0 +1,439 @@
+                              MITSUBISHI ELECTRIC RESEARCH LABORATORIES
+                                            http://www.merl.com
+
+
+
+
+                              Adaptively Sampled Distance Fields: A
+                               General Representation of Shape for
+                                       Computer Graphics
+
+
+                       Sarah F. Frisken, Ronald N. Perry, Alyn P. Rockwood, Thouis R. Jones
+
+
+                                                 TR2000-15        December 2000
+
+
+
+
+                                                              Abstract
+       Adaptively Sampled Distance Fields (ADFs) are a unifying representation of shape that integrate
+       numerous concepts in computer graphics including the representation of geometry and volume
+       data and a broad range of processing operations such as rendering, sculpting, level-of-detail
+       management, surface offsetting, collision detection, and color gamut correction. Its structure is
+       uncomplicated and direct, but is especially effective for quality reconstruction of complex shapes,
+       e.g., artistic and organic forms, precision parts, volumes, high order functions, and fractals. We
+       characterize one implementation of ADFs, illustrating its utility on two diverse applications: 1)
+       artistic carving of fine detail, and 2) representing and rendering volume data and volumetric
+       effects. Other applications are briefly presented.
+
+       Proceedings Siggraph 0́0
+
+
+
+
+This work may not be copied or reproduced in whole or in part for any commercial purpose. Permission to copy in whole or in part
+without payment of fee is granted for nonprofit educational and research purposes provided that all such whole or partial copies include
+the following: a notice that such copying is by permission of Mitsubishi Electric Research Laboratories, Inc.; an acknowledgment of
+the authors and individual contributions to the work; and all applicable portions of the copyright notice. Copying, reproduction, or
+republishing for any other purpose shall require a license with payment of fee to Mitsubishi Electric Research Laboratories, Inc. All
+rights reserved.
+
+                                  Copyright c Mitsubishi Electric Research Laboratories, Inc., 2000
+                                          201 Broadway, Cambridge, Massachusetts 02139
+MERLCoverPageSide2
+      Adaptively Sampled Distance Fields: A General Representation of Shape for
+                                Computer Graphics
+                               Sarah F. Frisken, Ronald N. Perry, Alyn P. Rockwood, and Thouis R. Jones
+                                            MERL – Mitsubishi Electric Research Laboratory
+
+
+
+
+ Figure 1. An ADF showing fine detail carved       Figure 2. Artistic carving of a high order surface   Figure 3. A semi-transparent electron probability
+ on a rectangular slab with a flat-edged chisel.                with a rounded chisel.                      distribution of a cyclohexane molecule.
+
+
+ABSTRACT                                                                       1. INTRODUCTION
+Adaptively Sampled Distance Fields (ADFs) are a unifying                       In this paper we propose adaptively sampled distance fields
+representation of shape that integrate numerous concepts in                    (ADFs) as a fundamental graphical data structure. A distance field
+computer graphics including the representation of geometry and                 is a scalar field that specifies the minimum distance to a shape,
+volume data and a broad range of processing operations such as                 where the distance may be signed to distinguish between the
+rendering, sculpting, level-of-detail management, surface                      inside and outside of the shape. In ADFs, distance fields are
+offsetting, collision detection, and color gamut correction. Its               adaptively sampled according to local detail and stored in a spatial
+structure is uncomplicated and direct, but is especially effective             hierarchy for efficient processing. We recommend ADFs as a
+for quality reconstruction of complex shapes, e.g., artistic and               simple, yet consolidating form that supports an extensive variety
+organic forms, precision parts, volumes, high order functions, and             of graphical shapes and a diverse set of processing operations.
+fractals. We characterize one implementation of ADFs,                          Figures 1, 2, and 3 illustrate the quality of object representation
+illustrating its utility on two diverse applications: 1) artistic              and rendering that can be achieved with ADFs as well as the
+carving of fine detail, and 2) representing and rendering volume               diversity of processing they permit. Figures 1 and 2 show fine
+data and volumetric effects. Other applications are briefly                    detail carved on a slab and an artistic carving on a high order
+presented.                                                                     curved surface. Figure 3 depicts an electron probability
+                                                                               distribution of a molecule that has been volume rendered with a
+                                                                               glowing aura that was computed using a 3D noise function.
+CR Categories: I.3.6 [Computer Graphics]: Methodology and                            ADFs have advantages over several standard shape
+techniques – Graphics data structures; I.3.5 Computational                     representations because as well as representing a broad class of
+Geometry and Object Modeling – Object modeling                                 forms, they can also be used for a number of important operations
+                                                                               such as locating surface points, performing inside/outside and
+Keywords: distance fields, carving, implicit surfaces, rendering,              proximity tests, Boolean operations, blending and filleting,
+volume rendering, volume modeling, level of detail, graphics.                  determining the closest points on a surface, creating offset
+                                                                               surfaces, and morphing between shapes.
+                                                                                     It is important to note that by shape we mean more than just
+{frisken,perry,rockwood,jones}@merl.com                                        the 3D geometry of physical objects. We use it in a broad context
+                                                                               for any locus defined in a metric space. Shape can have arbitrary
+                                                                               dimension and can be derived from measured scientific data,
+                                                                               computer simulation, or object trajectories through time and
+                                                                               space. It may even be non-Euclidean.
+
+                                                                               2. BACKGROUND
+                                                                               Commonly used shape representations for geometric design
+                                                                               include parametric surfaces, subdivision surfaces, and implicit
+                                                                               surfaces. Parametric representations include polygons, spline
+                                                                               patches, and trimmed NURBs. Localizing (or generating) surface
+                                                                               points on parametric surfaces is generally simpler than with other
+representations and hence they are easier to draw, tessellate,          distance to a shape, where the distance may be signed to
+subdivide, and bound [3]. Parametric surfaces typically need            distinguish between the inside and outside of the shape. As simple
+associated data structures such as B-reps or space partitioning         examples, consider the distance field of the unit sphere S in R3
+structures for representing connectivity and for more efficient         given by h(x) = 1 – (x2 + y2 + z2) ½, in which h is the Euclidean
+localization of primitives in rendering, collision detection, and       signed distance from S, or h(x) = 1 – (x2 + y2 + z2), in which h is
+other processing. Creating and maintaining such structures adds to      the algebraic signed distance from S, or h(x) = (1 – (x2 + y2 + z2))2,
+the computational and memory requirements of the                        in which h is an unsigned distance from S.
+representation. Parametric surfaces also do not directly represent            The distance field is an effective representation of shape.
+object interiors or exteriors and are subsequently more difficult to    However, regularly sampled distance fields have drawbacks
+blend and use in Boolean operations. While subdivision surfaces         because of their size and limited resolution. Because fine detail
+provide an enhanced design interface, e.g., shapes are                  requires dense sampling, immense volumes are needed to
+topologically unrestricted, they still suffer from many of the same     accurately represent classical distance fields with regular
+limitations as parametric representations, e.g., the need for           sampling when any fine detail is present, even when the fine
+auxiliary data structures [8], the need to handle extraordinary         detail occupies only a small fraction of the volume. To overcome
+points, and the difficulty in controlling fine edits.                   this limitation, ADFs use adaptive, detail-directed sampling, with
+      Implicit surfaces are defined by an implicit function f(x∈Rn)     high sampling rates in regions where the distance field contains
+= c, where c is the constant value of the iso-surface. Implicit         fine detail and low sampling rates where the field varies smoothly.
+functions naturally distinguish between interior and exterior and       Adaptive sampling permits arbitrary accuracy in the reconstructed
+can be used to blend objects together and to morph between              field together with efficient memory usage. In order to process the
+objects. Boolean operations defined for implicit functions provide      adaptively sampled data more efficiently, ADFs store the sampled
+a natural sculpting interface for implicit surfaces [3, 18]; however,   data in a hierarchy for fast localization. The combination of detail-
+when many operations are combined to generate a shape the               directed sampling and the use of a spatial hierarchy for data
+computational requirements for interactive rendering or other           storage allows ADFs to represent complex shapes to arbitrary
+processing become prohibitive. Furthermore, it is difficult to          precision while permitting efficient processing.
+define an implicit function for an arbitrary object, or to chart              In summary, ADFs consist of adaptively sampled distance
+points on its surface for rendering and other processing.               values organized in a spatial data structure together with a method
+      Volumetric data consists of a regular or irregular grid of        for reconstructing the underlying distance field from the sampled
+sampled data, frequently generated from 3D image data or                values. One can imagine a number of different instantiations of
+numerical simulation. Object surfaces can be represented as iso-        ADFs using a variety of distance functions, reconstruction
+surfaces of the sampled values and data between sample points           methods, and spatial data structures. To provide a clear
+can be reconstructed from local values for rendering or other           elucidation of ADFs, we focus on one specific instance for the
+processing. Several systems have been developed for sculpting           remainder of this paper. This instance is simple, but results in
+volumetric data using Boolean operations on sample density              efficient rendering, editing, and other processing used by
+values [1, 2]. However, in these systems, iso-surfaces lack sharp       applications developed in this paper. Specifically, we demonstrate
+corners and edges because the density values are low-pass filtered      an ADF which stores distance values at cell vertices of an octree
+near object surfaces to avoid aliasing artifacts in rendering. In       data structure and uses trilinear interpolation for reconstruction
+addition, the need to pre-select volume size and the use of regular     and gradient estimation. The wide range of research in adaptive
+sampling force these systems to limit the amount of detail              representations suggest several other ADF instantiations based on,
+achievable. Sensable DevicesTM has recently introduced a                for example, wavelets [5] or multi-resolution Delaunay
+commercial volume sculpting system [21]. To create detailed             tetrahedralizations [6].
+models, very large volumes are required (a minimum of 512
+Mbytes of RAM) and the system is advertised for modeling only           3.1 Octree-based ADFs
+“organic” forms, i.e. shapes with rounded edges and corners.            Octree data structures are well known and we assume familiarity
+      Additional representations of shape for computer graphics         (see [19]). For purposes of instruction, we demonstrate the
+include look-up tables, Fourier expansions, particle systems,           concepts in 2D (with quadtrees), which are easily generalized to
+grammar-based models, and fractals (iterated function systems),         higher dimensions. In a quadtree-based ADF, each quadtree cell
+all of which tend to have focused applications [10].                    contains the sampled distance values of the cell’s 4 corners and
+      The ADF representation, its applications, and the                 pointers to parent and child cells.
+implementation details presented in this paper are new. Sampled               Given a shape as in Figure 4a, subdivision of a cell in the
+distance fields have, however, been used previously in a number         quadtree depends on the variation of the distance field (shown in
+of specific applications. They have been used in robotics for path      Figure 4c) over the parent cell. This differs from 3-color quadtrees
+planning [12, 13] and to generate swept volumes [20]. In                [19] which represent object boundaries by assigning one of three
+computer graphics, sampled distance fields were proposed for            types to each cell in the quadtree: interior, exterior, and boundary.
+volume rendering [11], to generate offset surfaces [4, 17], and to      In 3-color quadtrees, all boundary cells are subdivided to a
+morph between surface models [7, 17]. Level sets can either be          predetermined highest resolution level. In contrast, boundary cells
+generated from distance fields or they can be used to generate          of ADFs are only subdivided when the distance field within a cell
+sampled distance fields [15, 22]. As with regularly sampled             is not well approximated by bilinear interpolation of its corner
+volumes, regularly sampled distance fields suffer from large            values. Hence, large cells can be used to represent edges in
+volume sizes and a resolution limited by the sampling rate. These       regions where the shape is relatively smooth, resulting in
+limitations are addressed by ADFs.                                      significantly more compression than 3-color quadtrees. This is
+                                                                        illustrated in Figures 4b and 4d where the ADF of 4d requires
+3. ADAPTIVE DISTANCE FIELDS                                             only 1713 cells while the 3-color quadtree of 4b requires 23,573
+A distance field is a scalar field that specifies the minimum           cells. In the ADF quadtree, straight edges of the “R” are
+                                                                        represented by large cells; only corners provoke repeated
+                                                                            Figure 5. A thin walled version of the Utah Teapot rendered using
+                                                                            sampled ray casting and Phong lighting from an ADF computed from a
+                                                                            32 bicubic Bezier patch model.
+
+ Figures 4a “R” and 4b 3-color quadtree containing 23,573 cells.
+                                                                            example, Figure 5 was rendered from the distance field computed
+                                                                            for a 32 bicubic Bezier patch model of the Utah Teapot. Distances
+                                                                            to Bezier patches were determined by solving 7th order Bezier
+                                                                            equations using the Bezier clipping algorithm described in [14].
+                                                                            To define an inside and outside for the teapot, the unsigned
+                                                                            distance from the Bezier surface is biased to produce the signed
+                                                                            distance field of an offset surface, resulting in a thin-walled
+                                                                            teapot. Other distance functions include Euclidean distances for a
+                                                                            triangle model that can be computed as the minimum of the
+                                                                            signed distances to each of the triangles in the model and distance
+                                                                            fields computed by applying Boolean operations to the distance
+                                                                            fields of primitive elements in a CSG representation.
+ Figures 4c Distance field of “R” and 4d ADF containing 1713 cells.               Given a distance function, there are a number of ways to
+                                                                            generate an ADF. Two simple examples include a bottom-up and
+         Error          Triangle          ADF Cell       ADF Sample         a top-down approach which are described briefly here. The
+    Tolerance              Count             Count            Count         bottom-up approach starts with a regularly sampled distance field
+    6.25 x 10-5           32,768            16,201           24,809         of finite resolution and constructs a fully populated octree for the
+    3.13 x 10-5          131,072            44,681           67,405         3D data. Starting with the smallest cells in the octree, a group of 8
+    1.56 x 10-6        2,097,152           131,913          164,847         neighboring cells is coalesced if and only if none of the cells have
+Table 1. Comparison of triangle count for a sphere (r = 0.4) to ADF size.   any child cells and the sampled distances of all of the 8 cells can
+                                                                            be reconstructed from the sample values of their parent to a
+subdivision.                                                                specified error tolerance. After all cells are considered for
+      Figure 4d also shows that even highly curved edges can be             coalescing at a given level in the hierarchy, groups of cells at the
+efficiently represented by ADFs. Because bilinear interpolation             next level are considered. When no cells are coalesced at a given
+represents curvature reasonably well, cells with smoothly curved            level or the root node is reached, the ADF generation is complete.
+edges do not require many levels in the ADF hierarchy. Cells that                 In the top-down approach, first the distance values for the
+do require many levels in the hierarchy are concentrated at                 root node of the ADF hierarchy are computed. ADF cells are then
+corners and cusps.                                                          recursively subdivided according to a subdivision rule. For
+      These are typical statistics for 2D objects. As another               example, if the primary interest is the iso-surface represented in
+indication of ADF size, Table 1 compares the number of triangles            the field, the recursive subdivision would stop if the given cell is
+required to represent a sphere of radius 0.4 to the number of cells         guaranteed not to contain the surface, if the cell contains the
+and distance (sample) values of the corresponding ADF when                  surface but passes some predicate, or if a specified maximum
+both the triangles and the interpolated distance values are within a        level in the hierarchy is reached. One can imagine many
+given error tolerance from the true sphere.                                 predicates to control the subdivision. In examples presented in
+      Higher order reconstruction methods and better predicates             this paper, we use a simple predicate that compares distances
+for subdivision might be employed to further increase                       within a cell computed using the distance function to distances
+compression, but the numbers already suggest a point of                     reconstructed from the cell’s sampled values. In this predicate, the
+diminishing returns for the extra effort.                                   absolute differences between the computed and reconstructed
+                                                                            distances are determined at the center of the cell and the centers of
+                                                                            each of the cell’s faces and edges (i.e. 19 differences per cell). If
+3.2 Generating ADFs                                                         any of the differences are greater than a specified error tolerance,
+The generation of an ADF requires a procedure or function to                the cell is subdivided.
+produce the distance function, h(x) at x ∈ Rn, where distance is
+interpreted very broadly as in Section 3. Continuity,
+differentiability, and bounded growth of the distance function can
+                                                                            3.3 Reconstructing ADFs
+                                                                            Each ADF cell has an associated method for reconstructing
+be used to advantage in rendering or other processing, but are not
+                                                                            distance values between sampled points. In the case of the 3D
+required. Some of the images in this paper utilize distance
+                                                                            octree, distance values within a cell are reconstructed from the 8
+functions that are non-differentiable (Figure 8) and highly non-
+                                                                            corner distance values stored per cell using standard trilinear
+Euclidean with rapid polynomial growth (Figures 2 and 3).
+                                                                            interpolation. In addition to distance values, many operations such
+     One example of a distance function is the implicit form of an
+                                                                            as rendering, collision detection, or closest point localization
+object, for which the distance function can correspond directly to
+                                                                            require surface normals and hence, processing an ADF may also
+the implicit function. A second example includes procedures that
+                                                                            require a method for estimating surface normals from the sampled
+determine the Euclidean distance to a parametric surface. For
+                                                                            data. For distance fields, the surface normal is equal to the
+normalized gradient of the distance field at the surface. There are                                                         Figure 6. A close up
+several methods for estimating the gradient of sampled data. We                                                             of the carved slab in
+use the analytic gradient of the trilinear reconstruction within each                                                       Figure 1.
+cell: grad(x,y,z) = (h(xr,y,z) - h (xl,y,z), h(x,yu,z) - h(x,yd,z), h(x,y,zf)
+- h(x,y,zb)), where (xr,y,z), (xl,y,z), (x,yu,z), etc. are projections of
+(x,y,z) onto the right, left, up, down, front, and back faces of the
+cell, respectively. In theory, this cell-localized gradient estimation
+can result in C1 discontinuities at cell boundaries but as can be
+seen from the figures, these artifacts are not noticeable with
+sufficient subdivision.
+
+4. APPLICATIONS AND                                                             gradient estimation described above (the figures were rendered
+                                                                                with simple Phong lighting). When the traversing ray passes
+   IMPLEMENTATION DETAILS                                                       through a leaf node of the octree, intersection between the ray and
+ADFs have application in a broad range of computer graphics                     the surface reconstructed from the 8 cell sample values is tested.
+problems. We present two examples below to illustrate the utility               We have used two different methods to find the ray-surface
+of ADFs and to provide some useful implementation details on                    intersection; a cubic root solver that finds the exact intersection of
+processing methods such as rendering and sculpting ADF models.                  the ray with the trilinear surface defined by the distance values at
+This section ends with short descriptions of several other                      the cell corners (as in [16]), and a linear approximation which
+applications to give the reader an idea of the diverse utility of               determines the distance values where the ray enters and exits the
+ADFs.                                                                           cell and computes the linear zero-crossing if the two values have a
+                                                                                different sign. Both methods work well but the linear
+4.1 Precise carving                                                             approximation has proven to be faster and its rendered images are
+Figures 1, 2, and 6 show examples of objects represented and                    not visibly different from those rendered with the cubic solver.
+carved as ADFs. Because objects are represented as distance                     When solving for intersections, we set the distance at the entry
+fields, the ADF can represent and reconstruct smooth surfaces                   point of a cell to be equal to the distance at the exit from the
+from sampled data. Because the ADF efficiently samples distance                 previous cell. This avoids the crack problem discussed in [24] for
+fields with high local curvature, it can represent sharp surface                rendering hierarchical volume data, preventing C0 discontinuities
+corners without requiring excessive memory. Carving is intuitive;               in the surface where ADF cells of different size abut. Most of the
+the object is edited simply by moving a tool across the surface. It             images shown in this paper were rendered using a supersampling
+does not require control point manipulation, remeshing the                      of 16 rays per pixel followed by the application of a Mitchell filter
+surface, or trimming. By storing sample points in an octree, both               of radius 2.0.
+localizing the surface for editing and determining ray-surface                        The octree promotes efficient ray traversal even for very
+intersections for rendering are efficient.                                      complicated scenes. Rendering the Menger Sponge (Figure 8)
+      Like implicit surfaces, ADFs can be sculpted using simple                 takes approximately the same amount of time as rendering less
+Boolean operations applied to the object and tool distance fields.              complex ADF models. As in most rendering methods based on
+Figures 1, 2, and 6 show carving using the difference operator,                 spatial decomposition, rendering time is determined more by
+hcarved(x) = min(hobject(x), -htool(x)). Other operators include                screen coverage than by model complexity. Current rendering
+addition, hcarved(x) = max(hobject(x), htool(x)), and intersection,             rates are fast enough for interactive updating of the carving region
+hcarved(x) = min(hobject(x), htool(x)). Blending or filleting can also          during editing. Preliminary tests indicate that an order of
+be defined for shaping or combining objects (as was done for the                magnitude improvement in the rendering speed of the entire
+molecules of Figures 3 and 7). While these Boolean operations                   image can be achieved by adaptive supersampling.
+apply to the entire distance field, for systems where only surfaces
+are important, application of the operations can be limited in                  4.2 Volume data
+practice to a region within a slightly extended bounding box of the             ADFs are also amenable to volume rendering and can be used to
+tool.                                                                           produce interesting effects. For example, offset surfaces can be
+      The basic edit operation is much like a localized ADF                     used to render thick, translucent surfaces. Adding volume texture
+generation. The first step in the editing process is to determine the           within the thick surface in the form of variations in color or
+smallest ADF cell, or set of cells, entirely containing the tool’s              transparency is relatively easy. In addition, distance values farther
+extended bounding box (obvious consideration of the ADF                         away from the zero-valued iso-surface can be used for special
+boundaries apply). The containing cell is then recursively                      effects. Figure 7 shows a cocaine molecule volume rendered in a
+subdivided, applying the difference operator to the object and tool             haze of turbulent mist. The mist was generated using a color
+values to obtain new values for the carved ADF. During the                      function based on distance from the molecule surface. To achieve
+recursive subdivision, cell values from the object are obtained                 the turbulence the distance value input to the color function is
+either from existing sampled values or by reconstruction if an                  modulated by a noise function based on position [9].
+edited cell is subdivided beyond its original level. Subdivision                     We use a ray casting volume renderer to demonstrate some
+rules similar to those of top-down generation are applied, with the             of these effects. Colors and opacities are accumulated at equally
+exception that the containing cell must be subdivided to some                   spaced samples along each ray using a back-to-front rendering
+minimum level related to the tool size.                                         algorithm. Sample points that lie near the zero-value iso-surface
+      The carving examples were rendered using ray casting with                 are shaded with Phong lighting.
+analytic surface intersection. In this method, a surface point is                    Our sampled ray caster is not optimized for speed. However,
+determined by finding the intersection between a ray cast into the              properties of the ADF data structure can be used to greatly
+ADF octree from the eye and the zero-value iso-surface of the                   increase the rendering rate. For example, the octree allows us to
+ADF. Local gradients are computed at surface points using the                   quickly skip regions of the volume that are far from the surface. In
+                                                                                                                               Figure 8. An
+                                                                                                                               ADF of the
+                                                                                                                               Menger Sponge,
+                                                                                                                               a fractal created
+                                                                                                                               recursively by
+                                                                                                                               subtracting
+                                                                                                                               smaller and
+                                                                                                                               smaller crossing
+                                                                                                                               cuboids from an
+                                                                                                                               initial cube.
+                                                                                                                               Four levels of
+                                                                                                                               recursion are
+Figure 7. An ADF cocaine molecule volume rendered in a haze of                                                                 shown.
+turbulent mist. The mist was generated using a color function dependent
+on distance from the molecule surface.
+
+
+addition, because distances to the closest surface are available at
+each sample point, space-leaping methods can be used to speed up
+rendering [26].
+
+4.3 Other application areas
+4.3.1      Representing complexity
+Complexity may be considered from several viewpoints. Firstly,
+the visual complexity of an object might include factors such as
+surface variation and topology. Secondly, the representation
+complexity is determined by the size and intricacy of the data
+structure needed to represent the object. The third measure of            Figure 9. Four LOD models with varying amounts of error rendered
+complexity considers the algebraic complexity of the object,              from an ADF octree.
+which includes such factors as polynomial degree, transcendental
+functions, and numerical routines required to define the object’s
+shape. Such routines are pertinent especially when algebraic              4.3.2     Level-of-detail models
+distance is employed for the distance field.                              There are at least two approaches for representing ADF models at
+     Figure 8 shows a good example of the first two types of              different levels of detail for rendering and progressive
+complexity, the Menger Sponge, which is a fractal created                 transmission of models. The simplest approach is to truncate the
+recursively by subtracting smaller and smaller crossing cuboids           ADF at fixed levels in the octree. The truncation can either be
+from an initial cube. In the limit there is no neighborhood of the        done during rendering or transmission, during generation, or to an
+surface that is not punctured regardless of how small the                 existing high resolution ADF. A second method uses the error
+neighborhood is chosen. It is an infinite perforation, a 3D version       generated in the test for cell subdivision during top-down
+of the famous Cantor set.                                                 generation of the ADF. By storing this error within the cell, an
+     After each level of subtraction there are 20 self-similar            LOD model can be generated by truncating ADF cells with errors
+subcuboids generated. An artless approach to maintaining the data         less than that specified for the given LOD. This provides a more
+structure would generate order O (20n) faces for n iterations. Even       continuously varying parameter for selecting the LOD and
+if shared faces were combined and interior faces culled, an               provides degradation of the object shape that is consistent for both
+approach that keeps a boundary representation (B-rep) without             smooth and highly curved portions of the surface as the level of
+troublesome T-junctions would have O (12n) faces. To be more              the LOD model decreases. This second method is illustrated in
+exact, after seven iterations there would be 26 million+ faces in a       Figure 9 where four LOD models with varying amounts of error
+B-rep data structure. Consider the difficulty of performing               are rendered from an ADF octree.
+proximity tests, collision detection, or inside/outside tests with
+such a representation. In contrast, these tests are much simpler          4.3.3     Collision detection
+using ADFs. Far from being a contrived case, the complexity of            Distance fields have been used for collision avoidance in robotics
+the distance field of the Menger Sponge is representative of the          and for detecting collisions and computing penetration forces in
+distance fields of many naturally occurring shapes which would            haptics [12, 13]. Octrees or other hierarchies of bounding boxes
+present similar problems for traditional methods.                         have also been used successfully to accelerate collision detection
+     Figures 2 and 7 both demonstrate ADFs’ ability to handle             algorithms. The combination of these two representations in the
+algebraic complexity. While Figure 7 reconstructs an approximate          ADF as well as the ability to represent offset surfaces and surfaces
+probability density field for a molecule of 43 atoms (C17H21NO4),         at different levels of detail suggest that ADFs have significant
+the vase in Figure 2 is defined first as a rotation of a quintic          potential for applications that require collision detection.
+Bezier curve. Mathematically, it is posed as a rational implicit
+function with a square root of a (total) degree 16 over 2. Cubic          4.3.4     Color gamut representation
+Bezier curves are then mapped onto the surface as paths for the           Devices such as color printers and monitors have unique color
+carving tool. In this case, the carver is a curved chisel, resulting in   characteristics. Each can represent colors within their own
+a very high degree tubular surface on the vase. This carving path         particular color gamut, which is restricted, for example, by the
+and vase create an algebraically very complex distance field,             types of dyes used by the printer. When an image is acquired or
+which is nevertheless cleanly reconstructed and rendered.                 designed on one system and then displayed or printed on another,
+                                                                          it is often important to match colors as closely as possible. This
+involves correcting colors that fall outside of the device’s gamut      much simpler shapes. The wide diversity of such manipulations
+and sometimes requires a complicated mapping to warp the gamut          include, for example, proximity testing (for collision detection,
+of one system onto that of another [23].                                haptics, color gamut correction, milling), efficient ray-surface
+      Most color devices represent their color gamuts in large          intersection for rendering, localized reconstruction, surface and
+look-up-tables (LUTs). Usually, a binary table is used to test          volume texturing, blending, filleting, offset surfaces, and shape
+colors against the device’s gamut to see if they fall in or out of      warping.
+gamut. If a color falls out of gamut, a set of model coefficients
+and look-up tables are used to map the color onto the ‘closest’         6. FUTURE WORK
+device color. Using ADFs to represent a device’s gamut has              The introduction of ADFs opens up a wide range of future
+several advantages over the LUT approach. First, out-of-gamut           directions. Considerable research is left to investigate the possible
+tests are easily performed with ADFs and edge-sampling errors           transformations between shape and its distance field. Different
+that occur with the use of binary tables are avoided. Second, an        hierarchical structures and reconstruction methods await testing
+ADF out-of-gamut test provides more information than is                 and experience. For example, wavelets show particular promise
+available with binary tables; the distance indicates how far out of     [5], and Delaunay tetrahedralizations have been successfully used
+gamut a color lies and the gradient indicates the direction to the      for multiresolution representation of volume data [6]. The relative
+nearest in-gamut color. Third, since ADFs use adaptive sampling,        compactness for very complex shapes has implications for level of
+they should provide significant compression over LUT                    detail management and progressive transmission. Efficient
+representations. Finally, since distance fields can be used to warp     conversion between ADFs and standard (e.g. triangle and NURB)
+between shapes, ADFs may prove to be a useful representation for        models is a valuable undertaking. Finally, we look forward to
+mapping between device gamuts.                                          combining ADFs with more powerful rendering methods; for
+                                                                        example, we envision hierarchical radiosity using form factors
+4.3.5     Machining                                                     based on the ADF cells.
+ADFs provide powerful tools for computer aided machining. The
+use of a distance function for representing surfaces allows the
+representation of the surface, the interior of the object, and the      7. ACKNOWLEDGEMENTS
+material that must be removed. Knowledge of the object interior         We gratefully acknowledge the help of Mars Brimhall, John Ford,
+can be used for part testing (e.g., part thickness tests [25]). A       and Stephan Roth in generating some of the images in this paper.
+representation of the volume outside of the surface as well as
+distances to the closest surface can be used for planning tool paths    8. REFERENCES
+and tool sizes for the machining process. Offset surfaces can be        [1]    R. Avila and L. Sobierajski, “A haptic interaction method for volume visualization”, Proc.
+                                                                               IEEE Visualization’96, pp. 197-204, 1996.
+used to plan rough cutting for coarse-to-fine machining or for          [2]    J. Baerentzen, “Octree-based volume sculpting”, Proc. Late Breaking Hot Topics, IEEE
+designing part molds for casting. The size of cells at the surface             Visualization’98, pp. 9-12, 1998.
+                                                                        [3]    J. Bloomenthal, Introduction to Implicit Surfaces, Morgan Kaufman Publishers, 1997.
+and the object normal near the surface can be used to select tool       [4]    D. Breen, S. Mauch and R. Whitaker, “3D scan conversion of CSG models into distance
+size and orientation. Finally, as illustrated in Figure 6, ADFs can            volumes”, Proc. 1998 IEEE Symposium on Volume Visualization, pp. 7-14, 1998.
+                                                                        [5]    M. Chow and M. Teichmann, “A Wavelet-Based Multiresolution Polyhedral Object
+represent fine surfaces and sharp corners efficiently, making it               Representation”, Visual Proc. SIGGRAPH ’97, p. 175, 1997.
+possible to represent machining precision in the ADF model.             [6]    P. Cignoni, L. De Floriani, C. Montani, E. Puppo, R. Scopigno, “Multiresolution Modeling
+                                                                               and Rendering of Volume Data based on Simplicial Complexes”, 1994 ACM Volume
+                                                                               Visualization Conference Proceedings, 1994, pp.19-26.
+5. CONCLUSIONS                                                          [7]    D. Cohen-Or, D. Levin, and A. Solomovici, “Three-dimensional distance field
+                                                                               metamorphosis”, ACM Transactions on Graphics, 1997.
+Although distance fields have been used in certain specific             [8]    T. DeRose, M. Kass, T. Truong, “Subdivision surfaces in character animation”, Proc.
+                                                                               SIGGRAPH ’98, pp. 85-94, 1998.
+applications as mentioned above, the breadth and flexibility of         [9]    D. Ebert, F.K. Musgrave, D. Peachy, K. Perlin, S. Worley, Texturing and Modeling a
+their application to problems in computer graphics has not been                Procedural Approach, Academic Press, 1998.
+                                                                        [10]   J. Foley, A. van Dam, S. Feiner, and J. Hughes, Computer Graphics: Principles and
+appreciated, in part due to their large memory requirements.                   Practice, Addison-Wesley, 1992.
+ADFs address this issue by adaptively sampling the distance field       [11]   S. Gibson, “Using DistanceMaps for smooth surface representation in sampled volumes”,
+                                                                               Proc. 1998 IEEE Volume Visualization Symposium, pp. 23-30, 1998.
+and storing sampled values in a spatial hierarchy. For 2D shapes,       [12]   R. Kimmel, N. Kiryati and A. Bruckstein, “Multi-valued distance maps for motion planning
+we typically achieve better than 20:1 reductions over                          on surfaces with moving obstacles”, IEEE Trans. on Robotics & Automation, 14, pp. 427-
+                                                                               436, 1998.
+straightforward boundary (3-color) quadtrees. Nevertheless, ADFs        [13]   J. Lengyel, M. Reichert, B. Donald and D. Greenberg, “Real-time robot motion planning
+maintain the reconstruction quality of the original distance field as          using rasterizing computer graphics hardware”, Proc. SIGGRAPH ’90, pp. 327-335, 1990.
+                                                                        [14]   T. Nishita, T.W. Sederberg and M. Kakimoto, “Ray tracing trimmed rational surface
+seen in the examples presented; shapes, even those with high                   patches”, Proc. SIGGRAPH ’90, pp. 337-345, 1990.
+frequency components such as edges or corners, are reconstructed        [15]   S. Osher and J. Sethian, “Fronts propagating with curvature-dependent speed: algorithms
+                                                                               based on Hamilton-Jacobi formulation”, J. Computational Physics, 79, pp. 12-49, 1988.
+accurately.                                                             [16]   S. Parker, M. Parker, Y. Livnat, P. Sloan, C. Hansen, and P. Shirley, “Interactive ray tracing
+      Distance fields can embody considerable information about a              for volume visualization” IEEE Transactions On Visualization and Computer Graphics,
+                                                                               Vol. 5 (3), pp. 238-250, 1999.
+shape, not just the critical zero-valued iso-surface, but also          [17]   B. Payne and A. Toga, “Distance field manipulation of surface models”, IEEE Computer
+information about the volume in which it sits, an indication of                Graphics and Applications, pp. 65-71, 1992.
+                                                                        [18]   A. Ricci, “A constructive geometry for computer graphics”, Computer Journal, Vol. 16, No.
+inside vs. outside, and gradient and proximity information.                    2, pp. 157-160, 1973.
+      Operations on a shape can often be achieved by operations         [19]   H. Samet, The Design and Analysis of Spatial Data Structures, Addison-Wesley, 1989.
+                                                                        [20]   W. Schroeder, W. Lorensen, and S. Linthicum, "Implicit modeling of swept surfaces and
+on its distance field. For example, Boolean set operations become              volumes," Proc. Visualization '94, pp. 40-45, 1994.
+simple max/min operations on the field; edges and corners can be        [21]   Sensable Devices’ FreeForm modeling software. http://www.sensable.com/freeform.
+                                                                        [22]   J. Sethian, Level Set Methods: Evolving Interfaces in Geometry, Fluid Mechanics,
+rounded by low-pass filtering; and so forth.                                   Computer Vision, and Material Science, Cambridge University Press, 1996.
+      ADFs tend to separate generation of shapes into a preprocess      [23]   M. Stone, W. Cowan, J. Beatty, “Color gamut mappings and the printing of digital color
+                                                                               images”, ACM Transaction on Graphics, Vol. 7, pp. 249-292, 1988.
+step that may require complex and time-consuming methods, and           [24]   R. Westermann, O. Sommer, T. Ertl, “Decoupling polygon rendering from geometry using
+a process for graphical operations that is fast and tolerant of                rasterization hardware”, in Proc. Eurographics Rendering Workshop '99, pp. 45-56, 1999.
+                                                                        [25]   R. Yagel, S. Lu, A. Rubello, R. Miller, “Volume-based reasoning and visualization of
+various types of complexity. Indeed, fractals and mathematically               dicastability” In Proc. IEEE Visualization ‘95, pp. 359-362, 1995.
+sophisticated or carved shapes can be processed as quickly as           [26]   K. Zuiderveld, A. Koning, and M. Viergever, “Acceleration of ray-casting using 3D
+                                                                               distance transforms”, in Proc. Visualization in Biomedical Computing ’92, pp. 324-335,
+                                                                               1992.
+

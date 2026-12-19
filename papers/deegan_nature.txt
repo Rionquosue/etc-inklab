@@ -1,0 +1,214 @@
+               Capillary flow as the cause of ring stains from dried liquid drops
+
+       Robert D. Deegan, Olgica Bakajin, Todd F. Dupont, Greg Huber, Sidney R. Nagel, Thomas A. Witten
+                     James Franck Institute, 5640 South Ellis Ave, Chicago, IL 60637, USA
+                                             typeset July 15, 1997
+
+When a spilled drop of coffee dries on a solid                      findings, we have identified the minimal ingredients for
+surface, it leaves a dense, ring-like stain along                   a quantitative theory. The phenomenon is due to a ge-
+the perimeter (Figure 1a). The coffee—initially                     ometrical constraint: the free surface, constrained by a
+dispersed over the entire drop—becomes concen-                      pinned contact line, squeezes the fluid outward to com-
+trated into a tiny fraction of it. Such ring deposits               pensate for evaporative losses. We first describe the main
+are commonplace wherever drops containing dis-                      features and results of our theory and then show our ex-
+persed solids evaporate on a surface. Thus ring                     perimental tests of its validity.
+deposits influence printing, washing and coating
+processes [1–5]. They provide a potential means
+to write or deposit a fine pattern onto a surface.
+Here we ascribe the deposition to a previously un-
+explored form of capillary flow: the contact line
+                                                                                                                        a
+of the drying drop is pinned so that liquid evapo-
+rating from the edge must be replenished by liq-
+uid from the interior (Figure 2). The resulting                                                                         b
+outward flow can carry virtually all the dispersed
+material to the edge. This mechanism predicts
+a distinctive power-law growth of the ring mass
+with time—a law independent of the particular
+substrate, carrier fluid or deposited solids. We                                        J
+have verified this law by microscopic observations
+                                                                                                                        c
+of colloidal fluids.
+
+                                                                                                      _
+                                                                                         h            v
+                                                                                                           r
+                                                                                             R
+                                                                       FIG. 2. Mechanism of outward flow during evapora-
+                                                                    tion. Pictures a and b show an increment of evaporation
+                                                                    viewed in cross section. Picture a shows the result of
+                                                                    evaporation without flow: the droplet shrinks. Picture
+   FIG. 1. a) A 2-cm-diameter drop of coffee containing             b shows the compensating flow needed to keep the con-
+one-weight-percent solids has dried to form a perimeter             tact line fixed. Picture c defines quantities responsible
+ring, accentuated in regions of high curvature. b) Video            for flow. Vapor leaves at a rate per unit area J(r). The
+micrographs showing dispersion of fluorescent one-micron            removed liquid contracts the height h(r) vertically, va-
+polystyrene spheres in water during evaporation, as de-             cating the vertically striped region in a short time ∆t.
+scribed in the text. Multiple exposure shows different              The volume of this striped region is equal to the volume
+times in different colors to indicate the motion. Earliest          removed by J. But in the shaded annular region the red-
+time (blue) is 3 sec before latest time (red).                      striped volume is smaller than the volume removed by J
+                                                                    there (red arrows). Thus liquid flows outward to supply
+   Our qualitative observations show that rings form for a          the deficit volume: fluid at r sweeps out the blue-striped
+wide variety of substrates, dispersed materials (solutes),          region in time ∆t. Its volume is the deficit volume; its
+and carrier liquids (solvents), as long as (1) the solvent          depth-averged speed is v̄(r).
+meets the surface at a nonzero contact angle, (2) the con-
+tact line is pinned to its initial position, and (3) the sol-          Figure 2 sketches the factors leading to outward flow
+vent evaporates. In addition, we found that mechanisms              in a small, thin, dilute, circular drop of fixed radius R
+typically responsible for solute transport—surface ten-             slowly drying on a solid surface. The evaporative flux
+sion gradients, solute diffusion, electrostatic, and gravity        J(r) reduces the height h(r) at every point r. If there
+effects—are negligible in ring formation. Based on these            were no flow, the evaporation would alter the height pro-
+
+
+                                                                1
+file as sketched in Figure 2a. At the perimeter, all the             since v̄(r) ∼ (R − r)−λ . Substituting for rt in terms of t
+liquid would be removed and the drop would shrink. But               into M (rt , 0) yields a power law for the early time growth
+the radius of the drop cannot shrink, since its contact line         of the ring: M (R, t) = M (rt , 0) ∼ t2/(1+λ) .
+is pinned. To prevent the shrinkage, liquid must flow out-              At late times, the theory predicts complete transfer of
+ward as in Figure 2b. The complete flow profile v̄(r) can            the solute to the perimeter. As the time t approaches
+be found as sketched in Figure 2c. The height profile                the drying time tf , the height h(r) decreases to zero as
+must maintain the spherical cap shape dictated by sur-               (tf −t). But the outward current h(r)v̄(r) must stay con-
+face tension. Thus during a short time ∆t the vertically             stant with time in order to replenish the constant evap-
+striped region must be removed from each point r of the              oration flux J. Thus v̄ must grow as (tf − t)−1 . This
+surface. This is different from the amount removed from              diverging velocity leads to a diverging displacement of
+that point owing to evaporation, shown in color in Figure            any point r > 0. Thus all initial points r > 0 are carried
+2a. Radial flow must make up for this difference. If the             to the perimeter before the drying time tf .
+evaporative flux J(r) is known, the flow velocity v̄(r) is
+thereby determined.
+   The evaporative flux has a universal form that depends                10000
+                                                                                          1000
+only on the shape of the drop ( for example see: [6,?]).
+In the evaporation process liquid molecules interchange
+                                                                                          100
+rapidly between the surface and the adjacent air, so that
+
+
+
+
+                                                                      M - Mo
+this air is saturated with vapor. Since the air at infinity is                              10
+not saturated, the vapor diffuses outward. At the surface                  1000               10   100   1000
+
+of the drop (which is the only region where we need to                                                                         1.37
+calculate the evaporation current) the vapor quickly es-
+tablishes a steady-state concentration profile φ(~r) which
+obeys the steady-state diffusion equation ∇2 φ = 0. At
+                                                                               100
+infinity, φ is the ambient concentration φ∞ . At the drop                            10                                  100
+surface φ is fixed at the saturation concentration φs . The                                                     t + to
+derivitive at the surface gives the desired evaporating flux
+J(r) = −D∇φ, where D is the diffusivity of the vapor in                 FIG 3. Double-logarithmic plot of ring mass M (R, t)
+air.                                                                 versus time t for times from 10 to 250 seconds after
+   We may find the flux J by solving an equivalent electro-          placement of the drop on the surface, for three differ-
+static problem [8], wherein φ is an electrostatic potential          ent drops whose total drying time was about 800 sec.
+and the drop, with its fixed potential, is a conductor. (On          M (R, t) is measured in number of particles. Particle
+the substrate surface beyond the drop there is no flux, so           number is counted in a sector of the ring similar to that
+that the normal derivitive of φ is zero there. That sur-             shown in Figure 1b. An offset M0 = 2 was subtracted
+face is in effect a reflection plane of symmetry and the             from the lowest curve to account for early non-steady-
+opening angle of the conducting wedge is twice the con-              state deposition. M0 = 50 and 40 for the middle and
+tact angle that the drop makes with the substrate.) The              upper curves. The upper curve coincided with the mid-
+sharp wedge-shaped boundary of the drop and its reflec-              dle one and was shifted up by a factor of 2 for clarity.
+tion leads to a diverging normal derivitive (electric field          An offset t0 = 11 sec, 13 sec and 10 sec was added
+or evaporative flux) as r approaches the contact line. For           to the time axis. The solid lines show the power law
+a drop with contact angle θc , this divergence has the form          (M −M0 ) = const (t+t0 )1.37 . Inset shows M (R, t) versus
+[9]: J(r) ∼ (R − r)−λ , where λ = 2π−2θ
+                                     π−2θc
+                                           c
+                                             . As the contact        t for the entire 1300-sec drying time. Circles: data ob-
+angle decreases towards zero, λ increases towards 1/2.               tained from ten-micron spheres via counting. Roughly
+   The initial deposition over times much shorter than the           90 percent of the particles were observed to go to the con-
+drying time depends sensitively on this diverging flux.              tact line. Solid line: theoretical prediction determined
+To replace the diverging flux requires a diverging veloc-            numerically.
+ity near the perimeter: v̄ ∼ J ∼ (R − r)−λ . We now
+consider the mass of solute, M (r, t) beyond distance r                 To test these predictions we used drops of distilled
+from the center at time t. Near the contact line the ini-            water which contained charge-stabilized surfactant-free
+tial mass M (r, 0) is proportional to the volume of this             polystyrene microspheres [Interfacial Dynamics, Port-
+wedge shaped region: M (r, 0) ∼ (R − r)2 . All this mass             land, Oregon] at a starting volume fraction of 10−4 . The
+will be entrained in the ring in the time t required for a           spheres were so dilute that they could be regarded as
+point starting at rt to move to the contact line:                    an ideal solution except in the very narrow ring region.
+                  Z R                                                Droplets with nominal radius 4 mm were deposited on
+                                                                     glass microscope slides and allowed to dry in a large en-
+             t=         dr/v̄ ∼ (R − rt )1+λ ,            (1)
+                   rt                                                closure with measured ambient temperature and humid-
+
+                                                                 2
+ity. The volume of the droplet was inferred by weigh-               minor (as we will discuss in detail elsewhere). High vis-
+ing the slide during drying. The volume decreased at a              cosity in the liquid can also modify the deposition by pre-
+rate which agreed within two percent with that expected             venting the drop from attaining an equilibrium droplet
+for steady-state vapor-diffusion-limited evaporation, us-           shape. We estimate that in our experiments such viscous
+ing tabulated values [10] for the water diffusivity in air          effects should be negligible except within a few microns
+and for the saturated vapor concentration.                          of the contact line.
+   In a separate experiment we observed the solute ring                Our measurements support this capillary flow mecha-
+deposition by viewing the migration of one-micron micro-            nism for contact-line deposition. They show that the de-
+spheres in a video microscope during drying, as shown in            position can be predicted and controlled without knowing
+Figure 1b. By automatically analyzing [11] the video                the chemical nature of the liquid, solute or substrate. The
+record, the depth-averaged velocity v̄(r) and the number            model accounts in a natural way for the nearly complete
+of particles in the ring M (R, t) were measured. Contact            transport of the solute to the periphery. By controlling
+line pinning is produced by surface irregularities and is           the speed and spatial variation of the evaporation, this
+much stronger with the solute than without it. The ring             model predicts that we can control the shape and thick-
+deposit can create surface unevenness as well as augment            ness of the deposit. Often it is desired to deposit solute
+the surface imperfections that produced the initial pin-            particles in a confined region as in for example the print-
+ning.                                                               ing of fine lines [5]. The commonplace ring stain appears
+   The depth-averaged velocity v̄(r) for thin drops, with           to provide a simple and robust route to such confinement.
+θc ≃ 0, shows the predicted (R − r)−.5 divergence in
+the vicinity of the contact line. The measured ring mass
+M (R, t) is plotted in Figure 3. These drops had an initial
+contact angle θc ≃ .25 radians. For this angle, our theory
+predicts an initial increase M (R, t) ∼ t1.37 . This behav-
+                                           ∼ (4R) /D ≃ 10
+                                                   2
+ior is not expected at very early times (t <
+sec), before steady-state diffusion has been achieved. To            [1] Parisse, F. and Allain, C., ”Shape Changes of Colloidal
+                                                                         Suspension Droplets during Drying” J. Phys II, 6 1111-
+account for transient effects during this early period, we
+                                                                         1119 (1996).
+allow a shift in the effective starting time of order 10 sec.        [2] El Bediwi, A. B., Kulnis, W. J., Luo, Y., Woodland, D.,
+We also include an offset in the deposited mass in order                 and Unertl, W. N., ”Distributions of Latex Particles De-
+to account for the particles deposited during the initial                posited from Water Suspensions” Mat. Res. S oc. Symp.
+transient. Choosing the M and t offsets to achieve the                   Proc., 372 277-282 (1995).
+best straight line on a log-log plot yielded power-law fits          [3] Denkov, N. D., Velev, O. D., Kralchevsky, P. A., Ivanov,
+M − M0 ∼ (t + t0 )p , where p = 1.3 ± 0.1. Thus the ex-                  I. B., Yoshimura, H., and Nagayama, K. ”Mechanism of
+pected initial growth of the ring is consistent with obser-              Formation of Two-Dimensional Crystals from Latex Par-
+vation. To predict the growth of the ring at later times,                ticles on Substrates” Langmuir, 8 3183-3190 (1992).
+we first determine v̄(r) numerically from the known flux             [4] Laden, P. ed.Chemistry and technology of water based
+J(r) of a thick drop and then use this v̄(r) to determine                inks (London, Blackie Academic & Professional, 1997)
+                                                                     [5] Society for Imaging Science and Technology, 1996 TAPPI
+M (R, t) as outlined after Eq. (1) above. This predicted
+                                                                         New Printing Technologies Symposium : proceedings (At-
+M (R, t) is compared with the data in the inset of Figure                lanta, GA : Tappi press,1996)
+3. Again the prediction is in good agreement with the                [6] Hisatake, K., Tanaka, S. Aizawa, Y., ”Evaporation of
+data.                                                                    Water in a Vessel” J. Appl. Phys. 73 7395-7401 (1993).
+   Several effects modify the simplified theory sketched             [7] Peiss, C. N., ”Evaporation of Small Water Drops Main-
+above. Noncircular drops must have uneven deposition                     tained at Constant Volume” J. Appl. Phys 655235-5237
+rates: highly convex regions have a stronger evaporating                 (1989).
+flux and thus denser deposits, as corroborated by Fig-               [8] Maxwell, J. C. Scientific Papers vol. 2 (Cambridge,
+ure 1a. If the solute is not dilute, the ring deposit is                 1890).
+forced to have a nonzero width; higher initial concentra-            [9] Jackson, J. D.Classical Electrodynamics, 2nd edition (J.
+tion leads to a wider ring. Further thermodynamic ef-                    Wiley, New York, 1975) p. 77.
+                                                                    [10] Lide, D. R. ed.CRC Handbook of Physics and Chem-
+fects may modify the flow and the ring deposition. Some
+                                                                         istry 77th edition, Chemical Rubber Publishing Com-
+solutes may segregate to the solid surface and become                    pany (Boca Raton FL, 1996). pp 6-218 6-8.
+immobilized. Others may segregate to the free surface               [11] Crocker, J. C. and Grier, D. G. ”Methods of Digital
+where the outward flow is faster than v̄. The thermal                    Video Microscopy for Colloidal Studies” J. Colloid and
+and concentration gradients caused by evaporation can                    Interface Science, 179 298-310 (1996).
+lead to circulating surface-tension-gradient driven (i.e.,
+Marangoni) flows. These can interfere with the outward
+flow discussed above. Our experiments showed both sur-              ACKNOWLEDGMENTS: The authors cordially thank
+face segregation and circulating flow but their impact was          Hao Li, Xiangdong Shi and Michelle Baildon for their
+
+
+                                                                3
+early contributions to this project, John Crocker, David         stimulating discussions. This work was supported by
+Grier, and Andy Marcus for sharing with us their exper-          grants from NSF-MRSEC, NSF, and DOE.
+tise, their image analysis code, and their facilities, and
+                                                                 CORRESPONDENCE should be addressed to
+to Steve Garoff, L. Mahadevan, Sergei Esipov, Robert
+                                                                 RDD (rddeegan@control.uchicago.edu).        Fur-
+Leheny, Dan Mueth, Ed Ehrichs, Jim Knight, Sean Blan-
+                                                                 ther information may be found on the internet at
+ton, Narayanan Menon, Jeff Cina and Leo Kadanoff for
+                                                                 http://MRSEC.uchicago.edu/MRSEC
+
+
+
+
+                                                             4
+

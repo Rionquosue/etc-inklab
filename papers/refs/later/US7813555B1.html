@@ -1,0 +1,2527 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>US7813555B1 - Method for generating a distance field of an object represented by outlines 
+        - Google Patents</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <meta name="referrer" content="origin-when-crossorigin">
+    <link rel="canonical" href="https://patents.google.com/patent/US7813555B1/en">
+    <meta name="description" content="
+     A method generates a distance field of an object, where the distance field includes a set of cells and the object includes a set of outlines. A processor is included for performing steps of the method. A first cell of the set of cells enclosing the object is determined. An outside reconstruction method is associated with the first cell. A set of boundary cells of the set of cells is determined, where each boundary cell encloses a portion of a particular outline in the set of outlines. A boundary reconstruction method is associated with each boundary cell. A final cell of the set of cells is determined enclosing the object. An inside reconstruction method is associated with the final cell. The outside and boundary reconstruction methods are used to determine combined distances, which are further processed by the inside reconstruction method to generate the distance field of the object. 
+   
+   ">
+    <meta name="DC.type" content="patent">
+    <meta name="DC.title" content="Method for generating a distance field of an object represented by outlines 
+       ">
+    <meta name="DC.date" content="2009-03-31" scheme="dateSubmitted">
+    <meta name="DC.description" content="
+     A method generates a distance field of an object, where the distance field includes a set of cells and the object includes a set of outlines. A processor is included for performing steps of the method. A first cell of the set of cells enclosing the object is determined. An outside reconstruction method is associated with the first cell. A set of boundary cells of the set of cells is determined, where each boundary cell encloses a portion of a particular outline in the set of outlines. A boundary reconstruction method is associated with each boundary cell. A final cell of the set of cells is determined enclosing the object. An inside reconstruction method is associated with the final cell. The outside and boundary reconstruction methods are used to determine combined distances, which are further processed by the inside reconstruction method to generate the distance field of the object. 
+   
+   ">
+    <meta name="citation_patent_application_number" content="US:12/414,694">
+    <meta name="citation_pdf_url" content="https://patentimages.storage.googleapis.com/eb/59/70/0c86511579a5f2/US7813555.pdf">
+    <meta name="citation_patent_number" content="US:7813555">
+    <meta name="DC.date" content="2010-10-12" scheme="issue">
+    <meta name="DC.contributor" content="Ronald N. Perry" scheme="inventor">
+    <meta name="DC.contributor" content="Sarah F. Frisken" scheme="inventor">
+    <meta name="DC.contributor" content="Mitsubishi Electric Research Laboratories Inc" scheme="assignee">
+    <meta name="DC.relation" content="US:5867173" scheme="references">
+    <meta name="DC.relation" content="US:5828380" scheme="references">
+    <meta name="DC.relation" content="US:6396492" scheme="references">
+    <meta name="DC.relation" content="US:20020097912:A1" scheme="references">
+    <meta name="DC.relation" content="US:20040193389:A1" scheme="references">
+    <meta name="DC.relation" content="US:6917369" scheme="references">
+    <meta name="DC.relation" content="US:7034845" scheme="references">
+    <meta name="DC.relation" content="US:7123271" scheme="references">
+    <meta name="citation_reference" content="Elena J, Jakubiak et al., &#34;An Improved Repesentation for Stroke-Based Fonts&#34; SIGGRAPH 2006 Conference Abstrats and Applications." scheme="references">
+    <meta name="citation_reference" content="Sarah F. Frisken et al., Adaptively Sampled Distance Fields: A General Representation of Shape for Computer Graphics, Mitsubishi Research Laboratories, Dec. 2000, 8 pages." scheme="references">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,400italic,500,500italic,700">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Product+Sans">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700">
+
+    <style>
+      
+      #gb { position: absolute; top: 6px; left: auto; right: 0; width: auto; min-width: 135px !important; }   
+      body { transition: none; }
+    </style>
+    <script></script>
+
+    <script>
+      window.version = 'patent-search.search_20261106_RC00';
+
+      function sendFeedback() {
+        userfeedback.api.startFeedback({
+          'productId': '713680',
+          'bucket': 'patent-search-web',
+          'productVersion': window.version,
+        });
+      }
+
+      window.experiments = {};
+      window.experiments.patentCountries = "ae,ag,al,am,ao,ap,ar,at,au,aw,az,ba,bb,bd,be,bf,bg,bh,bj,bn,bo,br,bw,bx,by,bz,ca,cf,cg,ch,ci,cl,cm,cn,co,cr,cs,cu,cy,cz,dd,de,dj,dk,dm,do,dz,ea,ec,ee,eg,em,ep,es,fi,fr,ga,gb,gc,gd,ge,gh,gm,gn,gq,gr,gt,gw,hk,hn,hr,hu,ib,id,ie,il,in,ir,is,it,jo,jp,ke,kg,kh,km,kn,kp,kr,kw,kz,la,lc,li,lk,lr,ls,lt,lu,lv,ly,ma,mc,md,me,mg,mk,ml,mn,mo,mr,mt,mw,mx,my,mz,na,ne,ng,ni,nl,no,nz,oa,om,pa,pe,pg,ph,pl,pt,py,qa,ro,rs,ru,rw,sa,sc,sd,se,sg,si,sk,sl,sm,sn,st,su,sv,sy,sz,td,tg,th,tj,tm,tn,tr,tt,tw,tz,ua,ug,us,uy,uz,vc,ve,vn,wo,yu,za,zm,zw";
+      
+      
+      window.experiments.keywordWizard = true;
+      
+      
+      
+      window.experiments.definitions = true;
+      window.experiments.plogs = true;
+
+      window.Polymer = {
+        dom: 'shady',
+        lazyRegister: true,
+      };
+    </script>
+
+    <script src="//www.gstatic.com/patent-search/frontend/patent-search.search_20261106_RC00/scs/compiled_dir/webcomponentsjs/webcomponents-lite.min.js"></script>
+    <link rel="import" href="//www.gstatic.com/patent-search/frontend/patent-search.search_20261106_RC00/scs/compiled_dir/search-app-vulcanized.html">
+  </head>
+  <body unresolved>
+    
+    
+    <script></script>
+    <script src="//www.gstatic.com/patent-search/frontend/patent-search.search_20261106_RC00/scs/compiled_dir/search-app-vulcanized.js"></script>
+    <search-app>
+      
+      
+
+      <article class="result" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <h1 itemprop="pageTitle">US7813555B1 - Method for generating a distance field of an object represented by outlines 
+        - Google Patents</h1>
+  <span itemprop="title">Method for generating a distance field of an object represented by outlines 
+       </span>
+
+  <meta itemprop="type" content="patent">
+  <a href="https://patentimages.storage.googleapis.com/eb/59/70/0c86511579a5f2/US7813555.pdf" itemprop="pdfLink">Download PDF</a>
+  <h2>Info</h2>
+
+  <dl>
+    <dt>Publication number</dt>
+    <dd itemprop="publicationNumber">US7813555B1</dd>
+    <meta itemprop="numberWithoutCodes" content="7813555">
+    <meta itemprop="kindCode" content="B1">
+    <meta itemprop="publicationDescription" content="Patent ( no pre-grant publication)">
+    <span>US7813555B1</span>
+    <span>US12/414,694</span>
+    <span>US41469409A</span>
+    <span>US7813555B1</span>
+    <span>US 7813555 B1</span>
+    <span>US7813555 B1</span>
+    <span>US 7813555B1</span>
+    <span>  </span>
+    <span> </span>
+    <span> </span>
+    <span>US 41469409 A</span>
+    <span>US41469409 A</span>
+    <span>US 41469409A</span>
+    <span>US 7813555 B1</span>
+    <span>US7813555 B1</span>
+    <span>US 7813555B1</span>
+
+    <dt>Authority</dt>
+    <dd itemprop="countryCode">US</dd>
+    <dd itemprop="countryName">United States</dd>
+
+    <dt>Prior art keywords</dt>
+    <dd itemprop="priorArtKeywords" repeat>cell</dd>
+    <dd itemprop="priorArtKeywords" repeat>boundary</dd>
+    <dd itemprop="priorArtKeywords" repeat>distance</dd>
+    <dd itemprop="priorArtKeywords" repeat>reconstruction method</dd>
+    <dd itemprop="priorArtKeywords" repeat>outlines</dd>
+
+    <dt>Prior art date</dt>
+    <dd><time itemprop="priorArtDate" datetime="2009-03-31">2009-03-31</time></dd>
+
+    <dt>Legal status (The legal status is an assumption and is not a legal conclusion. Google has not performed a legal analysis and makes no representation as to the accuracy of the status listed.)</dt>
+    <dd itemprop="legalStatusIfi" itemscope>
+      <span itemprop="status">Active</span>
+    </dd>
+  </dl>
+
+  <dt>Application number</dt>
+  <dd itemprop="applicationNumber">US12/414,694</dd>
+
+  
+
+  <dt>Other versions</dt>
+  <dd itemprop="directAssociations" itemscope repeat>
+    <a href="/patent/US20100246891A1/en">
+      <span itemprop="publicationNumber">US20100246891A1</span>
+      (<span itemprop="primaryLanguage">en</span>
+    </a>
+  </dd>
+
+  <dt>Inventor</dt>
+  <dd itemprop="inventor" repeat>Ronald N. Perry</dd>
+  <dd itemprop="inventor" repeat>Sarah F. Frisken</dd>
+
+  <dt>Current Assignee (The listed assignees may be inaccurate. Google has not performed a legal analysis and makes no representation or warranty as to the accuracy of the list.)</dt>
+  <dd itemprop="assigneeCurrent" repeat>
+    Mitsubishi Electric Research Laboratories Inc
+  </dd>
+
+  <dt>Original Assignee</dt>
+  <dd itemprop="assigneeOriginal" repeat>Mitsubishi Electric Research Laboratories Inc</dd>
+
+  <dt>Priority date (The priority date is an assumption and is not a legal conclusion. Google has not performed a legal analysis and makes no representation as to the accuracy of the date listed.)</dt>
+  <dd><time itemprop="priorityDate" datetime="2009-03-31">2009-03-31</time></dd>
+
+  <dt>Filing date</dt>
+  <dd><time itemprop="filingDate" datetime="2009-03-31">2009-03-31</time></dd>
+
+  <dt>Publication date</dt>
+  <dd><time itemprop="publicationDate" datetime="2010-10-12">2010-10-12</time></dd>
+
+  
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date" datetime="2009-03-31">2009-03-31</time>
+    <span itemprop="title">Application filed by Mitsubishi Electric Research Laboratories Inc</span>
+    <span itemprop="type">filed</span>
+    <span itemprop="critical" content="true" bool>Critical</span>
+    
+    
+    
+    <span itemprop="assigneeSearch">Mitsubishi Electric Research Laboratories Inc</span>
+  </dd>
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date" datetime="2009-03-31">2009-03-31</time>
+    <span itemprop="title">Priority to US12/414,694</span>
+    <span itemprop="type">priority</span>
+    <span itemprop="critical" content="true" bool>Critical</span>
+    
+    
+    <span itemprop="documentId">patent/US7813555B1/en</span>
+    
+  </dd>
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date" datetime="2009-06-23">2009-06-23</time>
+    <span itemprop="title">Assigned to MITSUBISHI ELECTRIC RESEARCH LABORATORIES, INC.</span>
+    <span itemprop="type">reassignment</span>
+    
+    
+    
+    
+    <span itemprop="assigneeSearch">MITSUBISHI ELECTRIC RESEARCH LABORATORIES, INC.</span>
+    <span itemprop="description" repeat>ASSIGNMENT OF ASSIGNORS INTEREST (SEE DOCUMENT FOR DETAILS).</span>
+    <span itemprop="description" repeat>Assignors: PERRY, RONALD N., FRISKEN, SARAH F.</span>
+  </dd>
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date" datetime="2009-12-25">2009-12-25</time>
+    <span itemprop="title">Priority to JP2009293789A</span>
+    <span itemprop="type">priority</span>
+    
+    
+    
+    <span itemprop="documentId">patent/JP2010244519A/en</span>
+    
+  </dd>
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date" datetime="2010-01-28">2010-01-28</time>
+    <span itemprop="title">Priority to EP10000892A</span>
+    <span itemprop="type">priority</span>
+    
+    
+    
+    <span itemprop="documentId">patent/EP2237229A2/en</span>
+    
+  </dd>
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date" datetime="2010-02-21">2010-02-21</time>
+    <span itemprop="title">Priority to CN2010101554800A</span>
+    <span itemprop="type">priority</span>
+    
+    
+    
+    <span itemprop="documentId">patent/CN101853645B/en</span>
+    
+  </dd>
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date" datetime="2010-09-30">2010-09-30</time>
+    <span itemprop="title">Publication of US20100246891A1</span>
+    <span itemprop="type">publication</span>
+    <span itemprop="critical" content="true" bool>Critical</span>
+    
+    
+    <span itemprop="documentId">patent/US20100246891A1/en</span>
+    
+  </dd>
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date" datetime="2010-10-12">2010-10-12</time>
+    <span itemprop="title">Application granted</span>
+    <span itemprop="type">granted</span>
+    <span itemprop="critical" content="true" bool>Critical</span>
+    
+    
+    
+    
+  </dd>
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date" datetime="2010-10-12">2010-10-12</time>
+    <span itemprop="title">Publication of US7813555B1</span>
+    <span itemprop="type">publication</span>
+    <span itemprop="critical" content="true" bool>Critical</span>
+    
+    
+    <span itemprop="documentId">patent/US7813555B1/en</span>
+    
+  </dd>
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date">Status</time>
+    <span itemprop="title">Active</span>
+    <span itemprop="type">legal-status</span>
+    <span itemprop="critical" content="true" bool>Critical</span>
+    <span itemprop="current" content="true" bool>Current</span>
+    
+    
+    
+  </dd>
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date" datetime="2029-03-31">2029-03-31</time>
+    <span itemprop="title">Anticipated expiration</span>
+    <span itemprop="type">legal-status</span>
+    <span itemprop="critical" content="true" bool>Critical</span>
+    
+    
+    
+    
+  </dd>
+
+  <h2>Links</h2>
+  <ul>
+    
+        <li itemprop="links" itemscope repeat>
+          <meta itemprop="id" content="usptoLink">
+          <a href="https://patft.uspto.gov/netacgi/nph-Parser?Sect1=PTO1&Sect2=HITOFF&p=1&u=/netahtml/PTO/srchnum.html&r=1&f=G&l=50&d=PALL&s1=7813555.PN." itemprop="url" target="_blank"><span itemprop="text">USPTO</span></a>
+        </li>
+        <li itemprop="links" itemscope repeat>
+          <meta itemprop="id" content="usptoPatentCenterLink">
+          <a href="https://patentcenter.uspto.gov/applications/12414694" itemprop="url" target="_blank"><span itemprop="text">USPTO PatentCenter</span></a>
+        </li>
+        <li itemprop="links" itemscope repeat>
+          <meta itemprop="id" content="usptoAssignmentLink">
+          <a href="https://assignment.uspto.gov/patent/index.html#/patent/search/resultFilter?searchInput=7813555" itemprop="url" target="_blank"><span itemprop="text">USPTO Assignment</span></a>
+        </li>
+
+    <li itemprop="links" itemscope repeat>
+        <meta itemprop="id" content="espacenetLink">
+        <a href="https://worldwide.espacenet.com/publicationDetails/biblio?CC=US&amp;NR=7813555B1&amp;KC=B1&amp;FT=D" itemprop="url" target="_blank"><span itemprop="text">Espacenet</span></a>
+      </li>
+      
+
+    
+
+    <li itemprop="links" itemscope repeat>
+      <meta itemprop="id" content="globalDossierLink">
+      <a href="https://globaldossier.uspto.gov/result/application/US/12414694/1" itemprop="url" target="_blank"><span itemprop="text">Global Dossier</span></a>
+    </li>
+
+    
+
+      
+
+      
+
+      <li itemprop="links" itemscope repeat>
+        <meta itemprop="id" content="stackexchangeLink">
+        <a href="https://patents.stackexchange.com/questions/tagged/US7813555" itemprop="url"><span itemprop="text">Discuss</span></a>
+      </li>
+      
+  </ul>
+
+  
+
+  <section>
+    <h2>Images</h2>
+    <ul>
+      <li itemprop="images" itemscope repeat>
+        <img itemprop="thumbnail" src="https://patentimages.storage.googleapis.com/88/da/7e/cd489588f45ead/US07813555-20101012-D00000.png">
+        <meta itemprop="full" content="https://patentimages.storage.googleapis.com/c6/cb/3f/28bf5dc19188e4/US07813555-20101012-D00000.png">
+        <ul>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="0">
+            <meta itemprop="id" content="101">
+            <meta itemprop="label" content="object">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="373">
+              <meta itemprop="top" content="158">
+              <meta itemprop="right" content="474">
+              <meta itemprop="bottom" content="207">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="0">
+            <meta itemprop="id" content="102">
+            <meta itemprop="label" content="outlines">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="2001">
+              <meta itemprop="top" content="82">
+              <meta itemprop="right" content="2105">
+              <meta itemprop="bottom" content="132">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="0">
+            <meta itemprop="id" content="102">
+            <meta itemprop="label" content="outlines">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="927">
+              <meta itemprop="top" content="109">
+              <meta itemprop="right" content="1029">
+              <meta itemprop="bottom" content="156">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="0">
+            <meta itemprop="id" content="102">
+            <meta itemprop="label" content="outlines">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="1380">
+              <meta itemprop="top" content="58">
+              <meta itemprop="right" content="1486">
+              <meta itemprop="bottom" content="108">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="0">
+            <meta itemprop="id" content="110">
+            <meta itemprop="label" content="first cell">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="202">
+              <meta itemprop="top" content="83">
+              <meta itemprop="right" content="304">
+              <meta itemprop="bottom" content="133">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="0">
+            <meta itemprop="id" content="111">
+            <meta itemprop="label" content="cells">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="2000">
+              <meta itemprop="top" content="1786">
+              <meta itemprop="right" content="2098">
+              <meta itemprop="bottom" content="1830">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="0">
+            <meta itemprop="id" content="120">
+            <meta itemprop="label" content="distance value">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="676">
+              <meta itemprop="top" content="1207">
+              <meta itemprop="right" content="784">
+              <meta itemprop="bottom" content="1256">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="0">
+            <meta itemprop="id" content="121">
+            <meta itemprop="label" content="point">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="649">
+              <meta itemprop="top" content="982">
+              <meta itemprop="right" content="750">
+              <meta itemprop="bottom" content="1031">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="0">
+            <meta itemprop="id" content="130">
+            <meta itemprop="label" content="outside reconstruction method">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="176">
+              <meta itemprop="top" content="1396">
+              <meta itemprop="right" content="284">
+              <meta itemprop="bottom" content="1446">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="0">
+            <meta itemprop="id" content="140">
+            <meta itemprop="label" content="boundary cell">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="2453">
+              <meta itemprop="top" content="935">
+              <meta itemprop="right" content="2554">
+              <meta itemprop="bottom" content="981">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="0">
+            <meta itemprop="id" content="150">
+            <meta itemprop="label" content="boundary reconstruction method">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="576">
+              <meta itemprop="top" content="1797">
+              <meta itemprop="right" content="682">
+              <meta itemprop="bottom" content="1847">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="0">
+            <meta itemprop="id" content="160">
+            <meta itemprop="label" content="boundary distance value">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="727">
+              <meta itemprop="top" content="808">
+              <meta itemprop="right" content="837">
+              <meta itemprop="bottom" content="856">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="0">
+            <meta itemprop="id" content="161">
+            <meta itemprop="label" content="points">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="851">
+              <meta itemprop="top" content="1858">
+              <meta itemprop="right" content="947">
+              <meta itemprop="bottom" content="1907">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="0">
+            <meta itemprop="id" content="170">
+            <meta itemprop="label" content="final cell">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="2476">
+              <meta itemprop="top" content="406">
+              <meta itemprop="right" content="2581">
+              <meta itemprop="bottom" content="458">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="0">
+            <meta itemprop="id" content="180">
+            <meta itemprop="label" content="inside reconstruction method">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="2652">
+              <meta itemprop="top" content="874">
+              <meta itemprop="right" content="2756">
+              <meta itemprop="bottom" content="921">
+            </span>
+          </li>
+        </ul>
+      </li>
+      <li itemprop="images" itemscope repeat>
+        <img itemprop="thumbnail" src="https://patentimages.storage.googleapis.com/45/5b/48/9033753bdf8999/US07813555-20101012-D00001.png">
+        <meta itemprop="full" content="https://patentimages.storage.googleapis.com/80/d6/af/89ea992ba65117/US07813555-20101012-D00001.png">
+        <ul>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="1">
+            <meta itemprop="id" content="101">
+            <meta itemprop="label" content="object">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="157">
+              <meta itemprop="top" content="2460">
+              <meta itemprop="right" content="204">
+              <meta itemprop="bottom" content="2564">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="1">
+            <meta itemprop="id" content="102">
+            <meta itemprop="label" content="outlines">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="55">
+              <meta itemprop="top" content="1448">
+              <meta itemprop="right" content="106">
+              <meta itemprop="bottom" content="1552">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="1">
+            <meta itemprop="id" content="102">
+            <meta itemprop="label" content="outlines">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="81">
+              <meta itemprop="top" content="830">
+              <meta itemprop="right" content="130">
+              <meta itemprop="bottom" content="931">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="1">
+            <meta itemprop="id" content="102">
+            <meta itemprop="label" content="outlines">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="105">
+              <meta itemprop="top" content="1902">
+              <meta itemprop="right" content="154">
+              <meta itemprop="bottom" content="2009">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="1">
+            <meta itemprop="id" content="110">
+            <meta itemprop="label" content="first cell">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="84">
+              <meta itemprop="top" content="2630">
+              <meta itemprop="right" content="132">
+              <meta itemprop="bottom" content="2732">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="1">
+            <meta itemprop="id" content="120">
+            <meta itemprop="label" content="distance value">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="1207">
+              <meta itemprop="top" content="2151">
+              <meta itemprop="right" content="1254">
+              <meta itemprop="bottom" content="2257">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="1">
+            <meta itemprop="id" content="121">
+            <meta itemprop="label" content="point">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="979">
+              <meta itemprop="top" content="2185">
+              <meta itemprop="right" content="1029">
+              <meta itemprop="bottom" content="2282">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="1">
+            <meta itemprop="id" content="130">
+            <meta itemprop="label" content="outside reconstruction method">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="1395">
+              <meta itemprop="top" content="2653">
+              <meta itemprop="right" content="1445">
+              <meta itemprop="bottom" content="2757">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="1">
+            <meta itemprop="id" content="140">
+            <meta itemprop="label" content="boundary cell">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="931">
+              <meta itemprop="top" content="380">
+              <meta itemprop="right" content="982">
+              <meta itemprop="bottom" content="482">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="1">
+            <meta itemprop="id" content="150">
+            <meta itemprop="label" content="boundary reconstruction method">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="1797">
+              <meta itemprop="top" content="2253">
+              <meta itemprop="right" content="1842">
+              <meta itemprop="bottom" content="2356">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="1">
+            <meta itemprop="id" content="160">
+            <meta itemprop="label" content="boundary distance value">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="807">
+              <meta itemprop="top" content="2098">
+              <meta itemprop="right" content="854">
+              <meta itemprop="bottom" content="2206">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="1">
+            <meta itemprop="id" content="161">
+            <meta itemprop="label" content="points">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="1856">
+              <meta itemprop="top" content="1986">
+              <meta itemprop="right" content="1904">
+              <meta itemprop="bottom" content="2082">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="1">
+            <meta itemprop="id" content="170">
+            <meta itemprop="label" content="final cell">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="405">
+              <meta itemprop="top" content="352">
+              <meta itemprop="right" content="456">
+              <meta itemprop="bottom" content="457">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="1">
+            <meta itemprop="id" content="180">
+            <meta itemprop="label" content="inside reconstruction method">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="872">
+              <meta itemprop="top" content="176">
+              <meta itemprop="right" content="921">
+              <meta itemprop="bottom" content="282">
+            </span>
+          </li>
+        </ul>
+      </li>
+      <li itemprop="images" itemscope repeat>
+        <img itemprop="thumbnail" src="https://patentimages.storage.googleapis.com/5f/60/dd/f19e9adda0a92c/US07813555-20101012-D00002.png">
+        <meta itemprop="full" content="https://patentimages.storage.googleapis.com/77/b1/73/624b1b4cc68f9f/US07813555-20101012-D00002.png">
+        <ul>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="2">
+            <meta itemprop="id" content="200">
+            <meta itemprop="label" content="processor">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="1927">
+              <meta itemprop="top" content="120">
+              <meta itemprop="right" content="1970">
+              <meta itemprop="bottom" content="217">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="2">
+            <meta itemprop="id" content="201">
+            <meta itemprop="label" content="distance field">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="876">
+              <meta itemprop="top" content="214">
+              <meta itemprop="right" content="919">
+              <meta itemprop="bottom" content="304">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="2">
+            <meta itemprop="id" content="282">
+            <meta itemprop="label" content="determination">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="1478">
+              <meta itemprop="top" content="1389">
+              <meta itemprop="right" content="1518">
+              <meta itemprop="bottom" content="1483">
+            </span>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Classifications</h2>
+    <ul>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06T</span>&mdash;<span itemprop="Description">IMAGE DATA PROCESSING OR GENERATION, IN GENERAL</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06T11/00</span>&mdash;<span itemprop="Description">Two-dimensional [2D] image generation</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06T11/20</span>&mdash;<span itemprop="Description">Drawing from basic elements</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06T11/23</span>&mdash;<span itemprop="Description">Drawing from basic elements using straight lines or curves</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="FirstCode" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  
+
+  
+
+  <section>
+    <h2>Definitions</h2>
+    <ul>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the invention</span>
+        <span itemprop="definition">relates generally to generating distance fields, and more particularly to generating distance fields of objects represented by outlines.</span>
+        <meta itemprop="num_attr" content="p-0002">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">Two-dimensional objects</span>
+        <span itemprop="definition">such as character shapes, corporate logos, and elements of an illustration contained in a document, are rendered as static images or as a sequence of frames comprising an animation.</span>
+        <meta itemprop="num_attr" content="p-0003">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">a typical Latin font family</span>
+        <span itemprop="definition">such as Times New Roman or Arial, includes a set of fonts, e.g., regular, italic, bold, and bold italic.</span>
+        <meta itemprop="num_attr" content="p-0006">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">Each font</span>
+        <span itemprop="definition">includes a set of individual character shapes called glyphs.</span>
+        <meta itemprop="num_attr" content="p-0006">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">Each glyph</span>
+        <span itemprop="definition">is distinguished by its various design features, such as underlying geometry, stroke thickness, serifs, joinery, placement and number of contours, and ratio of thin-to-thick strokes.</span>
+        <meta itemprop="num_attr" content="p-0006">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">fonts</span>
+        <span itemprop="definition">There are a number of ways to represent fonts, including outlines, uniform width strokes, and stylized strokes.</span>
+        <meta itemprop="num_attr" content="p-0007">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">uniform width stroke fonts</span>
+        <span itemprop="definition">can be used. These fonts typically group sets of uniform width strokes, a.k.a. radicals or graphemes, which are commonly repeated in Chinese characters throughout a font, as a single simple shape that is then reused across characters.</span>
+        <meta itemprop="num_attr" content="p-0009">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">Stylized Stroke Fonts</span>
+        <span itemprop="definition">are enhanced stroke-based fonts whose strokes have variable thickness and stylistic stroke ends, see “An Improved Representation for Stroke-based Fonts”, SIGGRAPH 2006 Conference Abstracts and Applications, Maria J. Jakubiak, Ronald N. Perry, and Sarah F. Frisken.</span>
+        <meta itemprop="num_attr" content="p-0010">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">SSFs</span>
+        <span itemprop="definition">employ a modular structure that leverages the repetition of shape within a font, enabling SSFs to match the expressiveness of outline fonts with a memory footprint comparable to current uniform width stroke fonts.</span>
+        <meta itemprop="num_attr" content="p-0012">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">a method</span>
+        <span itemprop="definition">generates a distance field of an object, where the distance field includes a set of cells and the object includes a set of outlines.</span>
+        <meta itemprop="num_attr" content="p-0015">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">a processor</span>
+        <span itemprop="definition">is included for performing steps of the method.</span>
+        <meta itemprop="num_attr" content="p-0015">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">a first cell of the set of cells enclosing the object</span>
+        <span itemprop="definition">is determined.</span>
+        <meta itemprop="num_attr" content="p-0016">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">a distance value for a point outside the object</span>
+        <span itemprop="definition">is specified, where the distance value for the point outside the object is negative.</span>
+        <meta itemprop="num_attr" content="p-0016">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">An outside reconstruction method</span>
+        <span itemprop="definition">is associated with the first cell, where the outside reconstruction method evaluates, for each point inside the first cell, to the specified distance value for the point outside the object.</span>
+        <meta itemprop="num_attr" content="p-0016">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">a set of boundary cells of the set of cells</span>
+        <span itemprop="definition">is determined, where each boundary cell encloses a portion of a particular outline in the set of outlines.</span>
+        <meta itemprop="num_attr" content="p-0017">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">a boundary reconstruction method</span>
+        <span itemprop="definition">is associated with each boundary cell, where the boundary reconstruction method evaluates a distance, for each point inside the boundary cell, as a negated unsigned minimum distance from the point to the enclosed portion of the particular outline.</span>
+        <meta itemprop="num_attr" content="p-0017">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">a final cell of the set of cells</span>
+        <span itemprop="definition">is determined enclosing the object.</span>
+        <meta itemprop="num_attr" content="p-0018">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">An inside reconstruction method</span>
+        <span itemprop="definition">is associated with the final cell, where the inside reconstruction method distinguishes between points inside the set of outlines and points outside the set of outlines.</span>
+        <meta itemprop="num_attr" content="p-0018">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">a combined distance</span>
+        <span itemprop="definition">is determined for each point inside the first cell by determining a first distance value of the first cell using the outside reconstruction method, determining, for each boundary cell, a boundary distance value of the boundary cell using the boundary reconstruction method, and selecting a maximum distance value from the first distance value of the first cell and the boundary distance values of the boundary cells to determine the combined distance for the point inside the first cell.</span>
+        <meta itemprop="num_attr" content="p-0019">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">a sign of the combined distance</span>
+        <span itemprop="definition">is inverted for each point inside the set of outlines using the inside reconstruction method of the final cell to generate the distance field of the object.</span>
+        <meta itemprop="num_attr" content="p-0020">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">FIG. 1</span>
+        <span itemprop="definition">is a diagram of an object, described by a set of outlines around the object, whose distance field is generated and rendered according to embodiments of the invention.</span>
+        <meta itemprop="num_attr" content="p-0021">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">FIG. 2</span>
+        <span itemprop="definition">is a flow diagram of a method for generating the distance field of the object of FIG. 1 according to embodiments of the invention.</span>
+        <meta itemprop="num_attr" content="p-0022">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">FIG. 1</span>
+        <span itemprop="definition">shows an object 101 , described by a set of outlines 102 around the object, whose distance field is generated and rendered according to embodiments of the invention.</span>
+        <meta itemprop="num_attr" content="p-0023">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">FIG. 2</span>
+        <span itemprop="definition">shows a method for generating a distance field 201 of the object 101 according to embodiments of the invention. The method can be performed by a processor 200 .</span>
+        <meta itemprop="num_attr" content="p-0024">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the method</span>
+        <span itemprop="definition">generates the distance field 201 of the object 101 from the set of outlines 102 .</span>
+        <meta itemprop="num_attr" content="p-0025">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the distance field 201</span>
+        <span itemprop="definition">includes a set of cells, and the object includes the set of outlines 102 .</span>
+        <meta itemprop="num_attr" content="p-0025">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">a first cell 110 enclosing the object 101</span>
+        <span itemprop="definition">is determined 210 , wherein the first cell includes a set of cells 111 .</span>
+        <meta itemprop="num_attr" content="p-0026">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">a distance value 120 for a point 121 outside the object 101</span>
+        <span itemprop="definition">is specified 220 .</span>
+        <meta itemprop="num_attr" content="p-0026">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the distance value 120 for the point 121 outside the object 101</span>
+        <span itemprop="definition">is negative.</span>
+        <meta itemprop="num_attr" content="p-0026">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">An outside reconstruction method 130</span>
+        <span itemprop="definition">is associated 230 with the first cell 101 .</span>
+        <meta itemprop="num_attr" content="p-0026">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the outside reconstruction method 130</span>
+        <span itemprop="definition">evaluates, for each point 121 inside the first cell 101 , to the specified distance value 120 for the point 121 outside the object 101 .</span>
+        <meta itemprop="num_attr" content="p-0026">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">a set of boundary cells 140 of the set of cells</span>
+        <span itemprop="definition">is determined 240 .</span>
+        <meta itemprop="num_attr" content="p-0027">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">Each boundary cell 140</span>
+        <span itemprop="definition">encloses a portion of a particular outline in the set of outlines 102 .</span>
+        <meta itemprop="num_attr" content="p-0027">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">a boundary reconstruction method 150</span>
+        <span itemprop="definition">is associated 250 with each boundary cell. The boundary reconstruction method 150 evaluates a distance 160 , for each point 161 inside the boundary cell, as a negated unsigned minimum distance from the point to the enclosed portion of the particular outline.</span>
+        <meta itemprop="num_attr" content="p-0027">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">a final cell 170 of the set of cells enclosing the object</span>
+        <span itemprop="definition">is determined 260 , and an inside reconstruction method 180 is associated 270 with the final cell 170 .</span>
+        <meta itemprop="num_attr" content="p-0028">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the inside reconstruction method 180</span>
+        <span itemprop="definition">distinguishes between points 161 inside the set of outlines 102 and points 121 outside the set of outlines 102 .</span>
+        <meta itemprop="num_attr" content="p-0028">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the determining 280</span>
+        <span itemprop="definition">includes the following steps:</span>
+        <meta itemprop="num_attr" content="p-0029">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">a first distance value of the first cell 101</span>
+        <span itemprop="definition">is determined 281 using the outside reconstruction method 130 .</span>
+        <meta itemprop="num_attr" content="p-0030">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">a boundary distance value 160 of the boundary cell 140</span>
+        <span itemprop="definition">is determined 282 using the boundary reconstruction method 150 , and a maximum distance (maxdist) 284 value is selected 283 from the first distance value of the first cell 101 and the boundary distance values 161 of the boundary cells 140 to determine the combined distance for the point inside the first cell 101 .</span>
+        <meta itemprop="num_attr" content="p-0030">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">a sign of the combined distance for each point inside the set of outlines</span>
+        <span itemprop="definition">is inverted 290 using the inside reconstruction method of the final cell to generate the distance field 201 of the object 101 .</span>
+        <meta itemprop="num_attr" content="p-0031">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the distance field 201 of the object 101</span>
+        <span itemprop="definition">can be rendered to a display device for viewing the object 101 .</span>
+        <meta itemprop="num_attr" content="p-0032">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the distance field 201</span>
+        <span itemprop="definition">can be rendered using various prior art methods such as U.S. Pat. No. 6,917,369 “Method and Apparatus for Rendering Cell-based Distance Fields using Texture Mapping.”</span>
+        <meta itemprop="num_attr" content="p-0032">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the specified distance value for the point outside the object 101</span>
+        <span itemprop="definition">can be positive rather than negative as described above.</span>
+        <meta itemprop="num_attr" content="p-0033">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the invention</span>
+        <span itemprop="definition">is operational with numerous general purpose or special purpose computing system environments or configurations.</span>
+        <meta itemprop="num_attr" content="p-0035">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">Examples of well known computing systems, environments, and/or configurations that are suitable for use with the invention</span>
+        <span itemprop="definition">include, but are not limited to, personal computers, server computers, handheld or laptop devices, multiprocessor or multi-core systems, graphics processing units (GPUs), application-specific integrated circuits (ASICs), field programmable gate arrays (FPGAs), microcontroller-based systems, set top boxes, programmable consumer electronics, network PCs, minicomputers, mainframe computers, distributed computing environments that include any of the above systems or devices, and the like, i.e., generally processors.</span>
+        <meta itemprop="num_attr" content="p-0035">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">a monitor or other type of display device</span>
+        <span itemprop="definition">is connected to any of the above systems to enable the rendering of the distance field 201 of the object 101 generated according to embodiments of the invention.</span>
+        <meta itemprop="num_attr" content="p-0035">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the outside reconstruction method, the boundary reconstruction methods, and the inside reconstruction method</span>
+        <span itemprop="definition">contain no dependencies between each other and therefore can exploit hardware and multi-core implementations of the invention to improve performance of the generation of the distance field 201 of the object 101 .</span>
+        <meta itemprop="num_attr" content="p-0036">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the determination 282 of the boundary distance values for a particular boundary cell</span>
+        <span itemprop="definition">contains no inter-dependencies, thereby allowing the boundary distance values to be determined 282 for the particular boundary cell in parallel.</span>
+        <meta itemprop="num_attr" content="p-0036">
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Landscapes</h2>
+    <ul>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Physics &amp; Mathematics</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">General Physics &amp; Mathematics</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Engineering &amp; Computer Science</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Theoretical Computer Science</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Image Generation</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Controls And Circuits For Display Device</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Processing Or Creating Images</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+    </ul>
+  </section>
+
+
+  <section itemprop="abstract" itemscope>
+    <h2>Abstract</h2>
+    
+    <div itemprop="content" html><abstract mxw-id="PA80884359" lang="EN" load-source="patent-office">
+    <div num="p-0001" class="abstract">A method generates a distance field of an object, where the distance field includes a set of cells and the object includes a set of outlines. A processor is included for performing steps of the method. A first cell of the set of cells enclosing the object is determined. An outside reconstruction method is associated with the first cell. A set of boundary cells of the set of cells is determined, where each boundary cell encloses a portion of a particular outline in the set of outlines. A boundary reconstruction method is associated with each boundary cell. A final cell of the set of cells is determined enclosing the object. An inside reconstruction method is associated with the final cell. The outside and boundary reconstruction methods are used to determine combined distances, which are further processed by the inside reconstruction method to generate the distance field of the object.</div>
+  </abstract>
+  </div>
+  </section>
+
+  <section itemprop="description" itemscope>
+    <h2>Description</h2>
+    
+    <div itemprop="content" html><div mxw-id="PDES38644624" lang="EN" load-source="patent-office" class="description">
+    
+    <heading>FIELD OF INVENTION</heading>
+    <div num="p-0002" class="description-paragraph">The invention relates generally to generating distance fields, and more particularly to generating distance fields of objects represented by outlines.</div>
+    <heading>BACKGROUND OF THE INVENTION</heading>
+    <div num="p-0003" class="description-paragraph">In the field of computer graphics, the rendering of two-dimensional objects is of fundamental importance. Two-dimensional objects, such as character shapes, corporate logos, and elements of an illustration contained in a document, are rendered as static images or as a sequence of frames comprising an animation. There are numerous representations for two-dimensional objects and it is often the case that one representation is better than another representation for specific operations such as rendering and editing. In these cases, a conversion from one form to another is performed.</div>
+    <div num="p-0004" class="description-paragraph">Distance fields have proven to be an effective representation for rendering and editing two-dimensional shapes, as demonstrated by the following patents, all incorporated herein by reference: U.S. Pat. No. 6,396,492, issued May 28, 2002, entitled “Detail-directed hierarchical distance fields;” U.S. Pat. No. 7,034,845, issued Mar. 13, 2007, entitled “Antialiasing an Object Represented as a Two-Dimensional Distance Field in Image-Order;” U.S. Pat. No. 7,123,271, issued Oct. 17, 2006, entitled “Antialiasing a Set of Objects Represented as a Set of 2D Distance Fields in Image-Order;” and U.S. Pat. No. 6,917,369, issued Jul. 12, 2005, entitled “Method and Apparatus for Rendering Cell-based Distance Fields using Texture Mapping.”</div>
+    <div num="p-0005" class="description-paragraph">Although we focus here on digital type, possibly the most common and important two-dimensional object, the following discussion applies to all types of two-dimensional objects.</div>
+    <div num="p-0006" class="description-paragraph">We begin with some basic background on digital type. A typical Latin font family, such as Times New Roman or Arial, includes a set of fonts, e.g., regular, italic, bold, and bold italic. Each font includes a set of individual character shapes called glyphs. Each glyph is distinguished by its various design features, such as underlying geometry, stroke thickness, serifs, joinery, placement and number of contours, and ratio of thin-to-thick strokes.</div>
+    <div num="p-0007" class="description-paragraph">There are a number of ways to represent fonts, including outlines, uniform width strokes, and stylized strokes.</div>
+    <div num="p-0008" class="description-paragraph">Outline-based representations have been adopted and popularized by Bitstream Inc. of Cambridge, Mass., Adobe Systems, Inc. of Mountain View, Calif., Apple Computer, Inc., of Cupertino, Calif., Microsoft Corporation of Bellevue, Wash., URW of Hamburg, Germany, and Agfa Compugraphic of Wilmington, Mass.</div>
+    <div num="p-0009" class="description-paragraph">To optimize memory usage, uniform width stroke fonts can be used. These fonts typically group sets of uniform width strokes, a.k.a. radicals or graphemes, which are commonly repeated in Chinese characters throughout a font, as a single simple shape that is then reused across characters.</div>
+    <div num="p-0010" class="description-paragraph">Stylized Stroke Fonts (SSFs) are enhanced stroke-based fonts whose strokes have variable thickness and stylistic stroke ends, see “An Improved Representation for Stroke-based Fonts”, SIGGRAPH 2006 Conference Abstracts and Applications, Elena J. Jakubiak, Ronald N. Perry, and Sarah F. Frisken.</div>
+    <div num="p-0011" class="description-paragraph">SSFs are also described in U.S. Non-Provisional patent application Ser. No. 12/359,819 “Method for Converting Outline Characters to Stylized Stroke Characters,” filed by Jakubiak et al. on Jan. 26, 2009, incorporated herein by reference.</div>
+    <div num="p-0012" class="description-paragraph">SSFs employ a modular structure that leverages the repetition of shape within a font, enabling SSFs to match the expressiveness of outline fonts with a memory footprint comparable to current uniform width stroke fonts.</div>
+    <div num="p-0013" class="description-paragraph">To enable the use of distance-based rendering, see, for example, U.S. Pat. No. 6,917,369 “Method and Apparatus for Rendering Cell-based Distance Fields using Texture Mapping,” incorporated herein by reference, as well as other operations such as editing, space and time efficient methods are required for generating a distance field of an object, such as a glyph, represented by various forms.</div>
+    <div num="p-0014" class="description-paragraph">It is an object of the invention to provide a space and time efficient method for generating a distance field of an object represented by outlines.</div>
+    <heading>SUMMARY OF THE INVENTION</heading>
+    <div num="p-0015" class="description-paragraph">A method generates a distance field of an object, where the distance field includes a set of cells and the object includes a set of outlines. A processor is included for performing steps of the method.</div>
+    <div num="p-0016" class="description-paragraph">A first cell of the set of cells enclosing the object is determined. A distance value for a point outside the object is specified, where the distance value for the point outside the object is negative. An outside reconstruction method is associated with the first cell, where the outside reconstruction method evaluates, for each point inside the first cell, to the specified distance value for the point outside the object.</div>
+    <div num="p-0017" class="description-paragraph">A set of boundary cells of the set of cells is determined, where each boundary cell encloses a portion of a particular outline in the set of outlines. A boundary reconstruction method is associated with each boundary cell, where the boundary reconstruction method evaluates a distance, for each point inside the boundary cell, as a negated unsigned minimum distance from the point to the enclosed portion of the particular outline.</div>
+    <div num="p-0018" class="description-paragraph">A final cell of the set of cells is determined enclosing the object. An inside reconstruction method is associated with the final cell, where the inside reconstruction method distinguishes between points inside the set of outlines and points outside the set of outlines.</div>
+    <div num="p-0019" class="description-paragraph">A combined distance is determined for each point inside the first cell by determining a first distance value of the first cell using the outside reconstruction method, determining, for each boundary cell, a boundary distance value of the boundary cell using the boundary reconstruction method, and selecting a maximum distance value from the first distance value of the first cell and the boundary distance values of the boundary cells to determine the combined distance for the point inside the first cell.</div>
+    <div num="p-0020" class="description-paragraph">A sign of the combined distance is inverted for each point inside the set of outlines using the inside reconstruction method of the final cell to generate the distance field of the object.</div>
+    
+    
+    <description-of-drawings>
+      <heading>BRIEF DESCRIPTION OF THE DRAWINGS</heading>
+      <div num="p-0021" class="description-paragraph"> <figref idrefs="DRAWINGS">FIG. 1</figref> is a diagram of an object, described by a set of outlines around the object, whose distance field is generated and rendered according to embodiments of the invention; and</div>
+      <div num="p-0022" class="description-paragraph"> <figref idrefs="DRAWINGS">FIG. 2</figref> is a flow diagram of a method for generating the distance field of the object of <figref idrefs="DRAWINGS">FIG. 1</figref> according to embodiments of the invention.</div>
+    </description-of-drawings>
+    
+    
+    <heading>DETAILED DESCRIPTION OF THE PREFERRED EMBODIMENT</heading>
+    <div num="p-0023" class="description-paragraph"> <figref idrefs="DRAWINGS">FIG. 1</figref> shows an <figure-callout id="101" label="object" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">object</figure-callout> <b>101</b>, described by a set of <figure-callout id="102" label="outlines" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">outlines</figure-callout> <b>102</b> around the object, whose distance field is generated and rendered according to embodiments of the invention.</div>
+    <div num="p-0024" class="description-paragraph"> <figref idrefs="DRAWINGS">FIG. 2</figref> shows a method for generating a <figure-callout id="201" label="distance field" filenames="US07813555-20101012-D00002.png" state="{{state}}">distance field</figure-callout> <b>201</b> of the <figure-callout id="101" label="object" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">object</figure-callout> <b>101</b> according to embodiments of the invention. The method can be performed by a <figure-callout id="200" label="processor" filenames="US07813555-20101012-D00002.png" state="{{state}}">processor</figure-callout> <b>200</b>.</div>
+    <div num="p-0025" class="description-paragraph">The method generates the <figure-callout id="201" label="distance field" filenames="US07813555-20101012-D00002.png" state="{{state}}">distance field</figure-callout> <b>201</b> of the <figure-callout id="101" label="object" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">object</figure-callout> <b>101</b> from the set of <figure-callout id="102" label="outlines" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">outlines</figure-callout> <b>102</b>. The <figure-callout id="201" label="distance field" filenames="US07813555-20101012-D00002.png" state="{{state}}">distance field</figure-callout> <b>201</b> includes a set of cells, and the object includes the set of <figure-callout id="102" label="outlines" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">outlines</figure-callout> <b>102</b>.</div>
+    <div num="p-0026" class="description-paragraph">A <figure-callout id="110" label="first cell" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">first cell</figure-callout> <b>110</b> enclosing the <figure-callout id="101" label="object" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">object</figure-callout> <b>101</b> is determined <b>210</b>, wherein the first cell includes a set of <figure-callout id="111" label="cells" filenames="US07813555-20101012-D00000.png" state="{{state}}">cells</figure-callout> <b>111</b>. A <figure-callout id="120" label="distance value" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">distance value</figure-callout> <b>120</b> for a <figure-callout id="121" label="point" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">point</figure-callout> <b>121</b> outside the <figure-callout id="101" label="object" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">object</figure-callout> <b>101</b> is specified <b>220</b>. The <figure-callout id="120" label="distance value" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">distance value</figure-callout> <b>120</b> for the <figure-callout id="121" label="point" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">point</figure-callout> <b>121</b> outside the <figure-callout id="101" label="object" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">object</figure-callout> <b>101</b> is negative. An <figure-callout id="130" label="outside reconstruction method" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">outside reconstruction method</figure-callout> <b>130</b> is associated <b>230</b> with the <figure-callout id="101" label="first cell" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">first cell</figure-callout> <b>101</b>. The <figure-callout id="130" label="outside reconstruction method" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">outside reconstruction method</figure-callout> <b>130</b> evaluates, for each <figure-callout id="121" label="point" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">point</figure-callout> <b>121</b> inside the <figure-callout id="101" label="first cell" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">first cell</figure-callout> <b>101</b>, to the <figure-callout id="120" label="specified distance value" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">specified distance value</figure-callout> <b>120</b> for the <figure-callout id="121" label="point" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">point</figure-callout> <b>121</b> outside the <figure-callout id="101" label="object" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">object</figure-callout> <b>101</b>.</div>
+    <div num="p-0027" class="description-paragraph">A set of <figure-callout id="140" label="boundary cells" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">boundary cells</figure-callout> <b>140</b> of the set of cells is determined <b>240</b>. Each <figure-callout id="140" label="boundary cell" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">boundary cell</figure-callout> <b>140</b> encloses a portion of a particular outline in the set of <figure-callout id="102" label="outlines" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">outlines</figure-callout> <b>102</b>. A <figure-callout id="150" label="boundary reconstruction method" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">boundary reconstruction method</figure-callout> <b>150</b> is associated <b>250</b> with each boundary cell. The <figure-callout id="150" label="boundary reconstruction method" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">boundary reconstruction method</figure-callout> <b>150</b> evaluates a <figure-callout id="160" label="distance" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">distance</figure-callout> <b>160</b>, for each <figure-callout id="161" label="point" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">point</figure-callout> <b>161</b> inside the boundary cell, as a negated unsigned minimum distance from the point to the enclosed portion of the particular outline.</div>
+    <div num="p-0028" class="description-paragraph">A <figure-callout id="170" label="final cell" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">final cell</figure-callout> <b>170</b> of the set of cells enclosing the object is determined <b>260</b>, and an <figure-callout id="180" label="inside reconstruction method" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">inside reconstruction method</figure-callout> <b>180</b> is associated <b>270</b> with the <figure-callout id="170" label="final cell" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">final cell</figure-callout> <b>170</b>. The <figure-callout id="180" label="inside reconstruction method" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">inside reconstruction method</figure-callout> <b>180</b> distinguishes between <figure-callout id="161" label="points" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">points</figure-callout> <b>161</b> inside the set of <figure-callout id="102" label="outlines" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">outlines</figure-callout> <b>102</b> and <figure-callout id="121" label="points" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">points</figure-callout> <b>121</b> outside the set of <figure-callout id="102" label="outlines" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">outlines</figure-callout> <b>102</b>.</div>
+    <div num="p-0029" class="description-paragraph">For each point inside the <figure-callout id="110" label="first cell" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">first cell</figure-callout> <b>110</b>, a combined distance is determined <b>280</b>. The determining <b>280</b> includes the following steps:</div>
+    <div num="p-0030" class="description-paragraph">A first distance value of the <figure-callout id="101" label="first cell" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">first cell</figure-callout> <b>101</b> is determined <b>281</b> using the <figure-callout id="130" label="outside reconstruction method" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">outside reconstruction method</figure-callout> <b>130</b>. For each <figure-callout id="140" label="boundary cell" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">boundary cell</figure-callout> <b>140</b>, a <figure-callout id="160" label="boundary distance value" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">boundary distance value</figure-callout> <b>160</b> of the <figure-callout id="140" label="boundary cell" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">boundary cell</figure-callout> <b>140</b> is determined <b>282</b> using the <figure-callout id="150" label="boundary reconstruction method" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">boundary reconstruction method</figure-callout> <b>150</b>, and a maximum distance (maxdist) <b>284</b> value is selected <b>283</b> from the first distance value of the <figure-callout id="101" label="first cell" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">first cell</figure-callout> <b>101</b> and the boundary distance values <b>161</b> of the <figure-callout id="140" label="boundary cells" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">boundary cells</figure-callout> <b>140</b> to determine the combined distance for the point inside the <figure-callout id="101" label="first cell" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">first cell</figure-callout> <b>101</b>.</div>
+    <div num="p-0031" class="description-paragraph">Then, a sign of the combined distance for each point inside the set of outlines is inverted <b>290</b> using the inside reconstruction method of the final cell to generate the <figure-callout id="201" label="distance field" filenames="US07813555-20101012-D00002.png" state="{{state}}">distance field</figure-callout> <b>201</b> of the <figure-callout id="101" label="object" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">object</figure-callout> <b>101</b>.</div>
+    <div num="p-0032" class="description-paragraph">Once the <figure-callout id="201" label="distance field" filenames="US07813555-20101012-D00002.png" state="{{state}}">distance field</figure-callout> <b>201</b> of the <figure-callout id="101" label="object" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">object</figure-callout> <b>101</b> is generated, the <figure-callout id="201" label="distance field" filenames="US07813555-20101012-D00002.png" state="{{state}}">distance field</figure-callout> <b>201</b> can be rendered to a display device for viewing the <figure-callout id="101" label="object" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">object</figure-callout> <b>101</b>. The <figure-callout id="201" label="distance field" filenames="US07813555-20101012-D00002.png" state="{{state}}">distance field</figure-callout> <b>201</b> can be rendered using various prior art methods such as U.S. Pat. No. 6,917,369 “Method and Apparatus for Rendering Cell-based Distance Fields using Texture Mapping.”</div>
+    <div num="p-0033" class="description-paragraph">It should be noted that a different sign convention can be used to distinguish between points inside and points outside the <figure-callout id="101" label="object" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">object</figure-callout> <b>101</b>. For example, the specified distance value for the point outside the <figure-callout id="101" label="object" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">object</figure-callout> <b>101</b> can be positive rather than negative as described above.</div>
+    <div num="p-0034" class="description-paragraph">Operating Environment</div>
+    <div num="p-0035" class="description-paragraph">The invention is operational with numerous general purpose or special purpose computing system environments or configurations. Examples of well known computing systems, environments, and/or configurations that are suitable for use with the invention include, but are not limited to, personal computers, server computers, handheld or laptop devices, multiprocessor or multi-core systems, graphics processing units (GPUs), application-specific integrated circuits (ASICs), field programmable gate arrays (FPGAs), microcontroller-based systems, set top boxes, programmable consumer electronics, network PCs, minicomputers, mainframe computers, distributed computing environments that include any of the above systems or devices, and the like, i.e., generally processors. A monitor or other type of display device is connected to any of the above systems to enable the rendering of the <figure-callout id="201" label="distance field" filenames="US07813555-20101012-D00002.png" state="{{state}}">distance field</figure-callout> <b>201</b> of the <figure-callout id="101" label="object" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">object</figure-callout> <b>101</b> generated according to embodiments of the invention.</div>
+    <div num="p-0036" class="description-paragraph">As can be seen above, there are numerous opportunities for operating the invention in parallel. For example, the outside reconstruction method, the boundary reconstruction methods, and the inside reconstruction method contain no dependencies between each other and therefore can exploit hardware and multi-core implementations of the invention to improve performance of the generation of the <figure-callout id="201" label="distance field" filenames="US07813555-20101012-D00002.png" state="{{state}}">distance field</figure-callout> <b>201</b> of the <figure-callout id="101" label="object" filenames="US07813555-20101012-D00000.png,US07813555-20101012-D00001.png" state="{{state}}">object</figure-callout> <b>101</b>. As another example, the <figure-callout id="282" label="determination" filenames="US07813555-20101012-D00002.png" state="{{state}}">determination</figure-callout> <b>282</b> of the boundary distance values for a particular boundary cell contains no inter-dependencies, thereby allowing the boundary distance values to be determined <b>282</b> for the particular boundary cell in parallel.</div>
+    <div num="p-0037" class="description-paragraph">Although the invention has been described with reference to certain preferred embodiments, it is to be understood that various other adaptations and modifications can be made within the spirit and scope of the invention. Therefore, it is the object of the append claims to cover all such variations and modifications as come within the true spirit and scope of the invention.</div>
+    
+  </div>
+  </div>
+  </section>
+
+  <section itemprop="claims" itemscope>
+    <h2>Claims (<span itemprop="count">2</span>)</h2>
+    
+    <div itemprop="content" html><div mxw-id="PCLM33378698" lang="EN" load-source="patent-office" class="claims">
+    <div class="claim"> <div id="CLM-00001" num="00001" class="claim">
+      <div class="claim-text">1. A method for generating a distance field of an object, the distance field including a set of cells, the object including a set of outlines, the method comprising the steps of:
+<div class="claim-text">determining a first cell of the set of cells, wherein the first cell encloses the object;</div>
+<div class="claim-text">specifying a distance value for a point outside the object, wherein the distance value for the point outside the object is negative;</div>
+<div class="claim-text">associating an outside reconstruction method with the first cell, wherein the outside reconstruction method when evaluated, for each point inside the first cell, produces the distance value for the point outside the object, wherein the distance value for the point outside the object is negative;</div>
+<div class="claim-text">determining a set of boundary cells of the set of cells, wherein each boundary cell encloses a portion of a particular outline in the set of outlines;</div>
+<div class="claim-text">associating, with each boundary cell, a boundary reconstruction method, wherein the boundary reconstruction method when evaluated produces a distance, for each point inside the boundary cell, as a negated unsigned minimum distance from the point to the enclosed portion of the particular outline;</div>
+<div class="claim-text">determining a final cell of the set of cells enclosing the object;</div>
+<div class="claim-text">associating an inside reconstruction method with the final cell, wherein the inside reconstruction method distinguishes between points inside the set of outlines and points outside the set of outlines;</div>
+<div class="claim-text">determining, for each point inside the first cell, a combined distance, wherein the determining further comprises the steps of:
+<div class="claim-text">determining a first distance value of the first cell by evaluating the outside reconstruction method;</div>
+<div class="claim-text">determining, for each boundary cell, a boundary distance value of the boundary cell by evaluating the boundary reconstruction method; and</div>
+<div class="claim-text">selecting a maximum distance value from the first distance value of the first cell and the boundary distance values of the boundary cells to</div>
+<div class="claim-text">determine the combined distance for the point inside the first cell; and</div>
+</div>
+<div class="claim-text">inverting a sign of the combined distance for each point inside the set of outlines using the inside reconstruction method of the final cell to generate the distance field of the object, wherein the steps are performed in a processor.</div>
+</div>
+    </div>
+    </div> <div class="claim-dependent"> <div id="CLM-00002" num="00002" class="claim">
+      <div class="claim-text">2. The method of <claim-ref idref="CLM-00001">claim 1</claim-ref>, further comprising:
+<div class="claim-text">rendering the distance field.</div>
+</div>
+    </div>
+  </div> </div>
+  </div>
+  </section>
+
+  <section itemprop="application" itemscope>
+
+    <section itemprop="metadata" itemscope>
+      <span itemprop="applicationNumber">US12/414,694</span>
+      <span itemprop="priorityDate">2009-03-31</span>
+      <span itemprop="filingDate">2009-03-31</span>
+      <span itemprop="title">Method for generating a distance field of an object represented by outlines 
+       </span>
+      <span itemprop="ifiStatus">Active</span>
+      
+      <a href="/patent/US7813555B1/en">
+        <span itemprop="representativePublication">US7813555B1</span>
+        (<span itemprop="primaryLanguage">en</span>)
+      </a>
+    </section>
+
+    <h2>Priority Applications (4)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Application Number</th>
+          <th>Priority Date</th>
+          <th>Filing Date</th>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="priorityApps" itemscope repeat>
+          <td>
+            <span itemprop="applicationNumber">US12/414,694</span>
+            
+            <a href="/patent/US7813555B1/en">
+              <span itemprop="representativePublication">US7813555B1</span>
+                (<span itemprop="primaryLanguage">en</span>)
+            </a>
+          </td>
+          <td itemprop="priorityDate">2009-03-31</td>
+          <td itemprop="filingDate">2009-03-31</td>
+          <td itemprop="title">Method for generating a distance field of an object represented by outlines 
+       </td>
+        </tr>
+        <tr itemprop="priorityApps" itemscope repeat>
+          <td>
+            <span itemprop="applicationNumber">JP2009293789A</span>
+            
+            <a href="/patent/JP2010244519A/en">
+              <span itemprop="representativePublication">JP2010244519A</span>
+                (<span itemprop="primaryLanguage">en</span>)
+            </a>
+          </td>
+          <td itemprop="priorityDate">2009-03-31</td>
+          <td itemprop="filingDate">2009-12-25</td>
+          <td itemprop="title">
+        Method for generating a distance field of an object
+       
+       </td>
+        </tr>
+        <tr itemprop="priorityApps" itemscope repeat>
+          <td>
+            <span itemprop="applicationNumber">EP10000892A</span>
+            
+            <a href="/patent/EP2237229A2/en">
+              <span itemprop="representativePublication">EP2237229A2</span>
+                (<span itemprop="primaryLanguage">en</span>)
+            </a>
+          </td>
+          <td itemprop="priorityDate">2009-03-31</td>
+          <td itemprop="filingDate">2010-01-28</td>
+          <td itemprop="title">Method for generating distance field of object 
+       </td>
+        </tr>
+        <tr itemprop="priorityApps" itemscope repeat>
+          <td>
+            <span itemprop="applicationNumber">CN2010101554800A</span>
+            
+            <a href="/patent/CN101853645B/en">
+              <span itemprop="representativePublication">CN101853645B</span>
+                (<span itemprop="primaryLanguage">en</span>)
+            </a>
+          </td>
+          <td itemprop="priorityDate">2009-03-31</td>
+          <td itemprop="filingDate">2010-02-21</td>
+          <td itemprop="title">Method for generating distance field of object 
+       </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Applications Claiming Priority (1)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Application Number</th>
+          <th>Priority Date</th>
+          <th>Filing Date</th>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="appsClaimingPriority" itemscope repeat>
+          <td>
+            <span itemprop="applicationNumber">US12/414,694</span>
+            <a href="/patent/US7813555B1/en">
+              <span itemprop="representativePublication">US7813555B1</span>
+                (<span itemprop="primaryLanguage">en</span>)
+            </a>
+          </td>
+          <td itemprop="priorityDate">2009-03-31</td>
+          <td itemprop="filingDate">2009-03-31</td>
+          <td itemprop="title">Method for generating a distance field of an object represented by outlines 
+       </td>
+        </tr>
+      </tbody>
+    </table>
+
+    
+
+    
+
+    <h2>Publications (2)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Publication Number</th>
+          <th>Publication Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="pubs" itemscope repeat>
+          <td>
+            <span itemprop="publicationNumber">US20100246891A1</span>
+            
+            <a href="/patent/US20100246891A1/en">
+              US20100246891A1
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+          </td>
+          <td itemprop="publicationDate">2010-09-30</td>
+        </tr>
+        <tr itemprop="pubs" itemscope repeat>
+          <td>
+            <span itemprop="publicationNumber">US7813555B1</span>
+            
+            <span itemprop="thisPatent">true</span>
+            <a href="/patent/US7813555B1/en">
+              US7813555B1
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+          </td>
+          <td itemprop="publicationDate">2010-10-12</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </section>
+
+  <section itemprop="family" itemscope>
+    <h1>Family</h1>
+    <h2>ID=42045353</h2>
+
+    <h2>Family Applications (1)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Application Number</th>
+          <th>Title</th>
+          <th>Priority Date</th>
+          <th>Filing Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="applications" itemscope repeat>
+          <td>
+            <span itemprop="applicationNumber">US12/414,694</span>
+            <span itemprop="ifiStatus">Active</span>
+            
+            <a href="/patent/US7813555B1/en">
+              <span itemprop="representativePublication">US7813555B1</span>
+                (<span itemprop="primaryLanguage">en</span>)
+            </a>
+          </td>
+          <td itemprop="priorityDate">2009-03-31</td>
+          <td itemprop="filingDate">2009-03-31</td>
+          <td itemprop="title">Method for generating a distance field of an object represented by outlines 
+       </td>
+        </tr>
+      </tbody>
+    </table>
+
+    
+
+    
+
+    <h2>Country Status (4)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Country</th>
+          <th>Link</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="countryStatus" itemscope repeat>
+          <td>
+            <span itemprop="countryCode">US</span>
+            (<span itemprop="num">1</span>)
+            <meta itemprop="thisCountry" content="true">
+          </td>
+          <td>
+            <a href="/patent/US7813555B1/en">
+              <span itemprop="representativePublication">US7813555B1</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+          </td>
+        </tr>
+        <tr itemprop="countryStatus" itemscope repeat>
+          <td>
+            <span itemprop="countryCode">EP</span>
+            (<span itemprop="num">1</span>)
+            
+          </td>
+          <td>
+            <a href="/patent/EP2237229A2/en">
+              <span itemprop="representativePublication">EP2237229A2</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+          </td>
+        </tr>
+        <tr itemprop="countryStatus" itemscope repeat>
+          <td>
+            <span itemprop="countryCode">JP</span>
+            (<span itemprop="num">1</span>)
+            
+          </td>
+          <td>
+            <a href="/patent/JP2010244519A/en">
+              <span itemprop="representativePublication">JP2010244519A</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+          </td>
+        </tr>
+        <tr itemprop="countryStatus" itemscope repeat>
+          <td>
+            <span itemprop="countryCode">CN</span>
+            (<span itemprop="num">1</span>)
+            
+          </td>
+          <td>
+            <a href="/patent/CN101853645B/en">
+              <span itemprop="representativePublication">CN101853645B</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Cited By (1)</h2>
+    <table>
+      <caption>* Cited by examiner, † Cited by third party</caption>
+      <thead>
+        <tr>
+          <th>Publication number</th>
+          <th>Priority date</th>
+          <th>Publication date</th>
+          <th>Assignee</th>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="forwardReferencesOrig" itemscope repeat>
+          <td>
+            <a href="/patent/US20150113372A1/en">
+              <span itemprop="publicationNumber">US20150113372A1</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">2013-10-18</td>
+          <td itemprop="publicationDate">2015-04-23</td>
+          <td><span itemprop="assigneeOriginal">Apple Inc.</span></td>
+          <td itemprop="title">Text and shape morphing in a presentation application 
+       </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Families Citing this family (1)</h2>
+    <table>
+      <caption>* Cited by examiner, † Cited by third party</caption>
+      <thead>
+        <tr>
+          <th>Publication number</th>
+          <th>Priority date</th>
+          <th>Publication date</th>
+          <th>Assignee</th>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="forwardReferencesFamily" itemscope repeat>
+          <td>
+            <a href="/patent/CN113516739B/en">
+              <span itemprop="publicationNumber">CN113516739B</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">2020-04-09</td>
+          <td itemprop="publicationDate">2023-05-16</td>
+          <td><span itemprop="assigneeOriginal">上海米哈游天命科技有限公司</span></td>
+          <td itemprop="title">Animation processing method and device, storage medium and electronic equipment 
+       </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Citations (8)</h2>
+    <table>
+      <caption>* Cited by examiner, † Cited by third party</caption>
+      <thead>
+        <tr>
+          <th>Publication number</th>
+          <th>Priority date</th>
+          <th>Publication date</th>
+          <th>Assignee</th>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="backwardReferencesOrig" itemscope repeat>
+          <td>
+            <a href="/patent/US5828380A/en">
+              <span itemprop="publicationNumber">US5828380A</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">1996-07-24</td>
+          <td itemprop="publicationDate">1998-10-27</td>
+          <td>
+            <span itemprop="assigneeOriginal">Elead Systems, Inc.</span>
+          </td>
+          <td itemprop="title">Method for processing images 
+       </td>
+        </tr>
+        <tr itemprop="backwardReferencesOrig" itemscope repeat>
+          <td>
+            <a href="/patent/US5867173A/en">
+              <span itemprop="publicationNumber">US5867173A</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">1995-01-03</td>
+          <td itemprop="publicationDate">1999-02-02</td>
+          <td>
+            <span itemprop="assigneeOriginal">Microsoft Corporation</span>
+          </td>
+          <td itemprop="title">Method for rendering a spline for scan conversion of a glyph comprising a plurality of discrete segments 
+       </td>
+        </tr>
+        <tr itemprop="backwardReferencesOrig" itemscope repeat>
+          <td>
+            <a href="/patent/US6396492B1/en">
+              <span itemprop="publicationNumber">US6396492B1</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            
+            
+          </td>
+          <td itemprop="priorityDate">1999-08-06</td>
+          <td itemprop="publicationDate">2002-05-28</td>
+          <td>
+            <span itemprop="assigneeOriginal">Mitsubishi Electric Research Laboratories, Inc</span>
+          </td>
+          <td itemprop="title">Detail-directed hierarchical distance fields 
+       </td>
+        </tr>
+        <tr itemprop="backwardReferencesOrig" itemscope repeat>
+          <td>
+            <a href="/patent/US20020097912A1/en">
+              <span itemprop="publicationNumber">US20020097912A1</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">2000-12-12</td>
+          <td itemprop="publicationDate">2002-07-25</td>
+          <td>
+            <span itemprop="assigneeOriginal">Ron Kimmel</span>
+          </td>
+          <td itemprop="title">Method of computing sub-pixel euclidean distance maps 
+       </td>
+        </tr>
+        <tr itemprop="backwardReferencesOrig" itemscope repeat>
+          <td>
+            <a href="/patent/US20040193389A1/en">
+              <span itemprop="publicationNumber">US20040193389A1</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">2003-03-25</td>
+          <td itemprop="publicationDate">2004-09-30</td>
+          <td>
+            <span itemprop="assigneeOriginal">Perry Ronald N.</span>
+          </td>
+          <td itemprop="title">Method for converting two-dimensional objects to distance fields 
+       </td>
+        </tr>
+        <tr itemprop="backwardReferencesOrig" itemscope repeat>
+          <td>
+            <a href="/patent/US6917369B2/en">
+              <span itemprop="publicationNumber">US6917369B2</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            
+            
+          </td>
+          <td itemprop="priorityDate">2003-03-25</td>
+          <td itemprop="publicationDate">2005-07-12</td>
+          <td>
+            <span itemprop="assigneeOriginal">Mitsubishi Electric Research Labs, Inc.</span>
+          </td>
+          <td itemprop="title">Method and apparatus for rendering cell-based distance fields using texture mapping 
+       </td>
+        </tr>
+        <tr itemprop="backwardReferencesOrig" itemscope repeat>
+          <td>
+            <a href="/patent/US7034845B2/en">
+              <span itemprop="publicationNumber">US7034845B2</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            
+            
+          </td>
+          <td itemprop="priorityDate">2003-03-25</td>
+          <td itemprop="publicationDate">2006-04-25</td>
+          <td>
+            <span itemprop="assigneeOriginal">Mitsubishi Electric Research Laboratories, Inc.</span>
+          </td>
+          <td itemprop="title">Method for antialiasing an object represented as a two-dimensional distance field in image-order 
+       </td>
+        </tr>
+        <tr itemprop="backwardReferencesOrig" itemscope repeat>
+          <td>
+            <a href="/patent/US7123271B2/en">
+              <span itemprop="publicationNumber">US7123271B2</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            
+            
+          </td>
+          <td itemprop="priorityDate">2003-03-25</td>
+          <td itemprop="publicationDate">2006-10-17</td>
+          <td>
+            <span itemprop="assigneeOriginal">Mitsubishi Electric Research Labs, Inc.</span>
+          </td>
+          <td itemprop="title">Method and apparatus for antialiasing a set of objects represented as a set of two-dimensional distance fields in image-order 
+       </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Family Cites Families (2)</h2>
+    <table>
+      <caption>* Cited by examiner, † Cited by third party</caption>
+      <thead>
+        <tr>
+          <th>Publication number</th>
+          <th>Priority date</th>
+          <th>Publication date</th>
+          <th>Assignee</th>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="backwardReferencesFamily" itemscope repeat>
+          <td>
+            <a href="/patent/US5553214A/en">
+              <span itemprop="publicationNumber">US5553214A</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">1993-08-24</td>
+          <td itemprop="publicationDate">1996-09-03</td>
+          <td><span itemprop="assigneeOriginal">Digital Equipment Corporation</span></td>
+          <td itemprop="title">System for delineating and annotating areal regions 
+       </td>
+        </tr>
+        <tr itemprop="backwardReferencesFamily" itemscope repeat>
+          <td>
+            <a href="/patent/US7034830B2/en">
+              <span itemprop="publicationNumber">US7034830B2</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">2003-03-25</td>
+          <td itemprop="publicationDate">2006-04-25</td>
+          <td><span itemprop="assigneeOriginal">Mitsubishi Electric Research Laboratories, Inc.</span></td>
+          <td itemprop="title">Method for generating a two-dimensional distance field within a cell associated with a corner of a two-dimensional object 
+       </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ul>
+      <li itemprop="applicationsByYear" itemscope repeat>
+        <span itemprop="year">2009</span>
+        <ul>
+          <li itemprop="application" itemscope repeat>
+            <span itemprop="filingDate">2009-03-31</span>
+            <span itemprop="countryCode">US</span>
+            <span itemprop="applicationNumber">US12/414,694</span>
+            <a href="/patent/US7813555B1/en"><span itemprop="documentId">patent/US7813555B1/en</span></a>
+            <span itemprop="legalStatusCat">active</span>
+            <span itemprop="legalStatus">Active</span>
+            <span itemprop="thisApp" content="true" bool></span>
+          </li>
+          <li itemprop="application" itemscope repeat>
+            <span itemprop="filingDate">2009-12-25</span>
+            <span itemprop="countryCode">JP</span>
+            <span itemprop="applicationNumber">JP2009293789A</span>
+            <a href="/patent/JP2010244519A/en"><span itemprop="documentId">patent/JP2010244519A/en</span></a>
+            <span itemprop="legalStatusCat">active</span>
+            <span itemprop="legalStatus">Pending</span>
+            
+          </li>
+        </ul>
+      </li>
+      <li itemprop="applicationsByYear" itemscope repeat>
+        <span itemprop="year">2010</span>
+        <ul>
+          <li itemprop="application" itemscope repeat>
+            <span itemprop="filingDate">2010-01-28</span>
+            <span itemprop="countryCode">EP</span>
+            <span itemprop="applicationNumber">EP10000892A</span>
+            <a href="/patent/EP2237229A2/en"><span itemprop="documentId">patent/EP2237229A2/en</span></a>
+            <span itemprop="legalStatusCat">not_active</span>
+            <span itemprop="legalStatus">Withdrawn</span>
+            
+          </li>
+          <li itemprop="application" itemscope repeat>
+            <span itemprop="filingDate">2010-02-21</span>
+            <span itemprop="countryCode">CN</span>
+            <span itemprop="applicationNumber">CN2010101554800A</span>
+            <a href="/patent/CN101853645B/en"><span itemprop="documentId">patent/CN101853645B/en</span></a>
+            <span itemprop="legalStatusCat">active</span>
+            <span itemprop="legalStatus">Active</span>
+            
+          </li>
+        </ul>
+      </li>
+    </ul>
+
+    </section>
+
+  <section>
+    <h2>Patent Citations (8)</h2>
+    <table>
+      <caption>* Cited by examiner, † Cited by third party</caption>
+      <thead>
+        <tr>
+          <th>Publication number</th>
+          <th>Priority date</th>
+          <th>Publication date</th>
+          <th>Assignee</th>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="backwardReferences" itemscope repeat>
+          <td>
+            <a href="/patent/US5867173A/en">
+              <span itemprop="publicationNumber">US5867173A</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">1995-01-03</td>
+          <td itemprop="publicationDate">1999-02-02</td>
+          <td><span itemprop="assigneeOriginal">Microsoft Corporation</span></td>
+          <td itemprop="title">Method for rendering a spline for scan conversion of a glyph comprising a plurality of discrete segments 
+       </td>
+        </tr>
+        <tr itemprop="backwardReferences" itemscope repeat>
+          <td>
+            <a href="/patent/US5828380A/en">
+              <span itemprop="publicationNumber">US5828380A</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">1996-07-24</td>
+          <td itemprop="publicationDate">1998-10-27</td>
+          <td><span itemprop="assigneeOriginal">Elead Systems, Inc.</span></td>
+          <td itemprop="title">Method for processing images 
+       </td>
+        </tr>
+        <tr itemprop="backwardReferences" itemscope repeat>
+          <td>
+            <a href="/patent/US6396492B1/en">
+              <span itemprop="publicationNumber">US6396492B1</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            
+            
+          </td>
+          <td itemprop="priorityDate">1999-08-06</td>
+          <td itemprop="publicationDate">2002-05-28</td>
+          <td><span itemprop="assigneeOriginal">Mitsubishi Electric Research Laboratories, Inc</span></td>
+          <td itemprop="title">Detail-directed hierarchical distance fields 
+       </td>
+        </tr>
+        <tr itemprop="backwardReferences" itemscope repeat>
+          <td>
+            <a href="/patent/US20020097912A1/en">
+              <span itemprop="publicationNumber">US20020097912A1</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">2000-12-12</td>
+          <td itemprop="publicationDate">2002-07-25</td>
+          <td><span itemprop="assigneeOriginal">Ron Kimmel</span></td>
+          <td itemprop="title">Method of computing sub-pixel euclidean distance maps 
+       </td>
+        </tr>
+        <tr itemprop="backwardReferences" itemscope repeat>
+          <td>
+            <a href="/patent/US20040193389A1/en">
+              <span itemprop="publicationNumber">US20040193389A1</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">2003-03-25</td>
+          <td itemprop="publicationDate">2004-09-30</td>
+          <td><span itemprop="assigneeOriginal">Perry Ronald N.</span></td>
+          <td itemprop="title">Method for converting two-dimensional objects to distance fields 
+       </td>
+        </tr>
+        <tr itemprop="backwardReferences" itemscope repeat>
+          <td>
+            <a href="/patent/US6917369B2/en">
+              <span itemprop="publicationNumber">US6917369B2</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            
+            
+          </td>
+          <td itemprop="priorityDate">2003-03-25</td>
+          <td itemprop="publicationDate">2005-07-12</td>
+          <td><span itemprop="assigneeOriginal">Mitsubishi Electric Research Labs, Inc.</span></td>
+          <td itemprop="title">Method and apparatus for rendering cell-based distance fields using texture mapping 
+       </td>
+        </tr>
+        <tr itemprop="backwardReferences" itemscope repeat>
+          <td>
+            <a href="/patent/US7034845B2/en">
+              <span itemprop="publicationNumber">US7034845B2</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            
+            
+          </td>
+          <td itemprop="priorityDate">2003-03-25</td>
+          <td itemprop="publicationDate">2006-04-25</td>
+          <td><span itemprop="assigneeOriginal">Mitsubishi Electric Research Laboratories, Inc.</span></td>
+          <td itemprop="title">Method for antialiasing an object represented as a two-dimensional distance field in image-order 
+       </td>
+        </tr>
+        <tr itemprop="backwardReferences" itemscope repeat>
+          <td>
+            <a href="/patent/US7123271B2/en">
+              <span itemprop="publicationNumber">US7123271B2</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            
+            
+          </td>
+          <td itemprop="priorityDate">2003-03-25</td>
+          <td itemprop="publicationDate">2006-10-17</td>
+          <td><span itemprop="assigneeOriginal">Mitsubishi Electric Research Labs, Inc.</span></td>
+          <td itemprop="title">Method and apparatus for antialiasing a set of objects represented as a set of two-dimensional distance fields in image-order 
+       </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Non-Patent Citations (2)</h2>
+    <table>
+      <caption>* Cited by examiner, † Cited by third party</caption>
+      <thead>
+        <tr>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="detailedNonPatentLiterature" itemscope repeat>
+          <td>
+            <span itemprop="title">Elena J, Jakubiak et al., "<a href='http://scholar.google.com/scholar?q="An+Improved+Repesentation+for+Stroke-Based+Fonts"'>An Improved Repesentation for Stroke-Based Fonts</a>" SIGGRAPH 2006 Conference Abstrats and Applications.</span>
+            
+            
+          </td>
+        </tr>
+        <tr itemprop="detailedNonPatentLiterature" itemscope repeat>
+          <td>
+            <span itemprop="title">Sarah F. Frisken et al., Adaptively Sampled Distance Fields: A General Representation of Shape for Computer Graphics, Mitsubishi Research Laboratories, Dec. 2000, 8 pages.</span>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <h2>Cited By (1)</h2>
+  <table>
+    <caption>* Cited by examiner, † Cited by third party</caption>
+    <thead>
+      <tr>
+        <th>Publication number</th>
+        <th>Priority date</th>
+        <th>Publication date</th>
+        <th>Assignee</th>
+        <th>Title</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr itemprop="forwardReferences" itemscope repeat>
+        <td>
+          <a href="/patent/US20150113372A1/en">
+            <span itemprop="publicationNumber">US20150113372A1</span>
+            (<span itemprop="primaryLanguage">en</span>)
+          </a>
+          <span itemprop="examinerCited">*</span>
+          
+        </td>
+        <td itemprop="priorityDate">2013-10-18</td>
+        <td itemprop="publicationDate">2015-04-23</td>
+        <td><span itemprop="assigneeOriginal">Apple Inc.</span></td>
+        <td itemprop="title">Text and shape morphing in a presentation application 
+       </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <section>
+    <h2>Also Published As</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Publication number</th>
+          <th>Publication date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="docdbFamily" itemscope repeat>
+          <td>
+            <a href="/patent/JP2010244519A/en">
+              <span itemprop="publicationNumber">JP2010244519A</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+          </td>
+          <td itemprop="publicationDate">2010-10-28</td>
+        </tr>
+        <tr itemprop="docdbFamily" itemscope repeat>
+          <td>
+            <a href="/patent/US20100246891A1/en">
+              <span itemprop="publicationNumber">US20100246891A1</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+          </td>
+          <td itemprop="publicationDate">2010-09-30</td>
+        </tr>
+        <tr itemprop="docdbFamily" itemscope repeat>
+          <td>
+            <a href="/patent/CN101853645B/en">
+              <span itemprop="publicationNumber">CN101853645B</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+          </td>
+          <td itemprop="publicationDate">2012-10-03</td>
+        </tr>
+        <tr itemprop="docdbFamily" itemscope repeat>
+          <td>
+            <a href="/patent/EP2237229A2/en">
+              <span itemprop="publicationNumber">EP2237229A2</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+          </td>
+          <td itemprop="publicationDate">2010-10-06</td>
+        </tr>
+        <tr itemprop="docdbFamily" itemscope repeat>
+          <td>
+            <a href="/patent/CN101853645A/en">
+              <span itemprop="publicationNumber">CN101853645A</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+          </td>
+          <td itemprop="publicationDate">2010-10-06</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Similar Documents</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Publication</th>
+          <th>Publication Date</th>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/EP1732061B1/en">
+                <span itemprop="publicationNumber">EP1732061B1</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2019-05-01">2019-05-01</time>
+            
+            
+          </td>
+          <td itemprop="title">Method and apparatus for determining an antialiased intensity of a component of a pixel from a two-dimensional  distance field representing an object 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/KR101285984B1/en">
+                <span itemprop="publicationNumber">KR101285984B1</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2013-07-23">2013-07-23</time>
+            
+            
+          </td>
+          <td itemprop="title">Method for converting outline characters to stylized stroke characters 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/KR102666054B1/en">
+                <span itemprop="publicationNumber">KR102666054B1</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2024-05-16">2024-05-16</time>
+            
+            
+          </td>
+          <td itemprop="title">Graphics processing systems 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/JP2006521629A/en">
+                <span itemprop="publicationNumber">JP2006521629A</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2006-09-21">2006-09-21</time>
+            
+            
+          </td>
+          <td itemprop="title">
+        Method and apparatus for anti-aliasing a region of a two-dimensional distance field representing an object
+       
+     </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/EP1906358A2/en">
+                <span itemprop="publicationNumber">EP1906358A2</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2008-04-02">2008-04-02</time>
+            
+            
+          </td>
+          <td itemprop="title">Vector graphics shape data generation apparatus, rendering apparatus, method, and program 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/KR20100127834A/en">
+                <span itemprop="publicationNumber">KR20100127834A</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2010-12-06">2010-12-06</time>
+            
+            
+          </td>
+          <td itemprop="title">
+        Multi-stage tessellation for graphical rendering
+       
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN101536037A/en">
+                <span itemprop="publicationNumber">CN101536037A</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2009-09-16">2009-09-16</time>
+            
+            
+          </td>
+          <td itemprop="title">Rendering and encoding glyphs 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/US20040227771A1/en">
+                <span itemprop="publicationNumber">US20040227771A1</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2004-11-18">2004-11-18</time>
+            
+            
+          </td>
+          <td itemprop="title">Dynamic selection of anti-aliasing procedures 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/US7030881B2/en">
+                <span itemprop="publicationNumber">US7030881B2</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2006-04-18">2006-04-18</time>
+            
+            
+          </td>
+          <td itemprop="title">Method for converting two-dimensional objects to distance fields 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/EP1606772B1/en">
+                <span itemprop="publicationNumber">EP1606772B1</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2006-09-06">2006-09-06</time>
+            
+            
+          </td>
+          <td itemprop="title">Method for generating a two-dimensional distance field within a cell associated with a corner of a two-dimensional object 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/US8269776B2/en">
+                <span itemprop="publicationNumber">US8269776B2</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2012-09-18">2012-09-18</time>
+            
+            
+          </td>
+          <td itemprop="title">Method for generating a distance field of an object represented by stylized strokes 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/US20100246891A1/en">
+                <span itemprop="publicationNumber">US20100246891A1</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2010-09-30">2010-09-30</time>
+            
+            
+          </td>
+          <td itemprop="title">Method for Generating a Distance Field of an Object Represented By Outlines 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/JP2006521627A/en">
+                <span itemprop="publicationNumber">JP2006521627A</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2006-09-21">2006-09-21</time>
+            
+            
+          </td>
+          <td itemprop="title">
+        How to animate an object as a frame sequence according to a video script
+       
+     </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/US8107729B2/en">
+                <span itemprop="publicationNumber">US8107729B2</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2012-01-31">2012-01-31</time>
+            
+            
+          </td>
+          <td itemprop="title">Method for improving character outlines using multiple alignment zones 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            
+            <meta itemprop="isScholar" content="true">
+              <meta itemprop="scholarID" content="7032406284637281737">
+              <a href="/scholar/7032406284637281737"><span itemprop="scholarAuthors">Jeffress et al.</span></a>
+            
+          </td>
+          <td>
+            
+            <time itemprop="publicationDate" datetime="2017">2017</time>
+            
+          </td>
+          <td itemprop="title">Bitwise efficiency in chaotic models</td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/US20130007582A1/en">
+                <span itemprop="publicationNumber">US20130007582A1</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2013-01-03">2013-01-03</time>
+            
+            
+          </td>
+          <td itemprop="title">System and method for producing outer shadows and reflections 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/JP2006521626A/en">
+                <span itemprop="publicationNumber">JP2006521626A</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2006-09-21">2006-09-21</time>
+            
+            
+          </td>
+          <td itemprop="title">
+        Method for generating a two-dimensional distance field from a pen stroke
+       
+     </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            
+            <meta itemprop="isScholar" content="true">
+              <meta itemprop="scholarID" content="10716111679639222733">
+              <a href="/scholar/10716111679639222733"><span itemprop="scholarAuthors">Jakubiak et al.</span></a>
+            
+          </td>
+          <td>
+            
+            <time itemprop="publicationDate" datetime="2006">2006</time>
+            
+          </td>
+          <td itemprop="title">An improved representation for stroke-based fonts</td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/US20140210850A1/en">
+                <span itemprop="publicationNumber">US20140210850A1</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2014-07-31">2014-07-31</time>
+            
+            
+          </td>
+          <td itemprop="title">Recursive application of group effects 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            
+            <meta itemprop="isScholar" content="true">
+              <meta itemprop="scholarID" content="17458134797118882307">
+              <a href="/scholar/17458134797118882307"><span itemprop="scholarAuthors">Guo et al.</span></a>
+            
+          </td>
+          <td>
+            
+            <time itemprop="publicationDate" datetime="2010">2010</time>
+            
+          </td>
+          <td itemprop="title">NaXi Pictographs Input Method and WEFT.</td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            
+            <meta itemprop="isScholar" content="true">
+              <meta itemprop="scholarID" content="10110570952989792290">
+              <a href="/scholar/10110570952989792290"><span itemprop="scholarAuthors">Abbas et al.</span></a>
+            
+          </td>
+          <td>
+            
+            <time itemprop="publicationDate" datetime="2016">2016</time>
+            
+          </td>
+          <td itemprop="title">Practical analytic 2D signed distance field generation</td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            
+            <meta itemprop="isScholar" content="true">
+              <meta itemprop="scholarID" content="8581516245573608478">
+              <a href="/scholar/8581516245573608478"><span itemprop="scholarAuthors">Zheng et al.</span></a>
+            
+          </td>
+          <td>
+            
+            <time itemprop="publicationDate" datetime="2014">2014</time>
+            
+          </td>
+          <td itemprop="title">Modified line algorithm based on ORGFX</td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            
+            <meta itemprop="isScholar" content="true">
+              <meta itemprop="scholarID" content="9902367484043220171">
+              <a href="/scholar/9902367484043220171"><span itemprop="scholarAuthors">Houston et al.</span></a>
+            
+          </td>
+          <td>
+            
+            <time itemprop="publicationDate" datetime="2005">2005</time>
+            
+          </td>
+          <td itemprop="title">Gigantic deformable surfaces</td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            
+            <meta itemprop="isScholar" content="true">
+              <meta itemprop="scholarID" content="18105986278967968377">
+              <a href="/scholar/18105986278967968377"><span itemprop="scholarAuthors">Kumar et al.</span></a>
+            
+          </td>
+          <td>
+            
+            <time itemprop="publicationDate" datetime="2019">2019</time>
+            
+          </td>
+          <td itemprop="title">Fast, memory efficient and resolution independent rendering of cubic Bézier curves using tessellation shaders</td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            
+            <meta itemprop="isScholar" content="true">
+              <meta itemprop="scholarID" content="2249877138982137659">
+              <a href="/scholar/2249877138982137659"><span itemprop="scholarAuthors">Tripathy et al.</span></a>
+            
+          </td>
+          <td>
+            
+            <time itemprop="publicationDate" datetime="2026">2026</time>
+            
+          </td>
+          <td itemprop="title">TextIT: Inference-Time Representation Alignment for Improved Visual Text Generation in Diffusion Models</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Legal Events</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Code</th>
+          <th>Title</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="legalEvents" itemscope repeat>
+          <td><time itemprop="date" datetime="2009-06-23">2009-06-23</time></td>
+          <td itemprop="code">AS</td>
+          <td itemprop="title">Assignment</td>
+          <td>
+            <p itemprop="attributes" itemscope repeat>
+              <strong itemprop="label">Owner name</strong>:
+              <span itemprop="value">MITSUBISHI ELECTRIC RESEARCH LABORATORIES, INC., M</span>
+            </p>
+            <p itemprop="attributes" itemscope repeat>
+              <strong itemprop="label">Free format text</strong>:
+              <span itemprop="value">ASSIGNMENT OF ASSIGNORS INTEREST;ASSIGNORS:PERRY, RONALD N.;FRISKEN, SARAH F.;SIGNING DATES FROM 20090331 TO 20090623;REEL/FRAME:022861/0797</span>
+            </p>
+          </td>
+        </tr>
+        <tr itemprop="legalEvents" itemscope repeat>
+          <td><time itemprop="date" datetime="2010-09-22">2010-09-22</time></td>
+          <td itemprop="code">STCF</td>
+          <td itemprop="title">Information on status: patent grant</td>
+          <td>
+            <p itemprop="attributes" itemscope repeat>
+              <strong itemprop="label">Free format text</strong>:
+              <span itemprop="value">PATENTED CASE</span>
+            </p>
+          </td>
+        </tr>
+        <tr itemprop="legalEvents" itemscope repeat>
+          <td><time itemprop="date" datetime="2014-03-25">2014-03-25</time></td>
+          <td itemprop="code">FPAY</td>
+          <td itemprop="title">Fee payment</td>
+          <td>
+            <p itemprop="attributes" itemscope repeat>
+              <strong itemprop="label">Year of fee payment</strong>:
+              <span itemprop="value">4</span>
+            </p>
+          </td>
+        </tr>
+        <tr itemprop="legalEvents" itemscope repeat>
+          <td><time itemprop="date" datetime="2018-03-28">2018-03-28</time></td>
+          <td itemprop="code">MAFP</td>
+          <td itemprop="title">Maintenance fee payment</td>
+          <td>
+            <p itemprop="attributes" itemscope repeat>
+              <strong itemprop="label">Free format text</strong>:
+              <span itemprop="value">PAYMENT OF MAINTENANCE FEE, 8TH YEAR, LARGE ENTITY (ORIGINAL EVENT CODE: M1552)</span>
+            </p>
+            <p itemprop="attributes" itemscope repeat>
+              <strong itemprop="label">Year of fee payment</strong>:
+              <span itemprop="value">8</span>
+            </p>
+          </td>
+        </tr>
+        <tr itemprop="legalEvents" itemscope repeat>
+          <td><time itemprop="date" datetime="2022-03-26">2022-03-26</time></td>
+          <td itemprop="code">MAFP</td>
+          <td itemprop="title">Maintenance fee payment</td>
+          <td>
+            <p itemprop="attributes" itemscope repeat>
+              <strong itemprop="label">Free format text</strong>:
+              <span itemprop="value">PAYMENT OF MAINTENANCE FEE, 12TH YEAR, LARGE ENTITY (ORIGINAL EVENT CODE: M1553); ENTITY STATUS OF PATENT OWNER: LARGE ENTITY</span>
+            </p>
+            <p itemprop="attributes" itemscope repeat>
+              <strong itemprop="label">Year of fee payment</strong>:
+              <span itemprop="value">12</span>
+            </p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</article>
+
+    </search-app>
+    
+    <script></script>
+    <script type="text/javascript" src="//www.gstatic.com/feedback/api.js"></script>
+    <script type="text/javascript" src="//www.gstatic.com/feedback/js/help/prod/service/lazy.min.js"></script>
+    <script type="text/javascript">
+      if (window.help && window.help.service) {
+        helpApi = window.help.service.Lazy.create(0, {apiKey: 'AIzaSyDTEI_0tLX4varJ7bwK8aT-eOI5qr3BmyI', locale: 'en-US'});
+        window.requestedSurveys = new Set();
+        window.requestSurvey = function(triggerId) {
+          if (window.requestedSurveys.has(triggerId)) {
+            return;
+          }
+          window.requestedSurveys.add(triggerId);
+          helpApi.requestSurvey({
+            triggerId: triggerId,
+            enableTestingMode: false,
+            callback: (requestSurveyCallbackParam) => {
+              if (!requestSurveyCallbackParam.surveyData) {
+                return;
+              }
+              helpApi.presentSurvey({
+                productData: {
+                  productVersion: window.version,
+                  customData: {
+                    "experiments": "",
+                  },
+                },
+                surveyData: requestSurveyCallbackParam.surveyData,
+                colorScheme: 1,
+                customZIndex: 10000,
+              });
+            }
+          });
+        };
+
+        window.requestSurvey('YXTwAsvoW0kedxbuTdH0RArc9VhT');
+      }
+    </script>
+    <script src="/sw/null_loader.js"></script>
+  </body>
+</html>

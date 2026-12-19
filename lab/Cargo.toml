@@ -1,0 +1,11 @@
+[package]
+name = "inklab"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+kurbo = "0.13"
+serde_json = "1"
+
+[profile.test]
+opt-level = 2

@@ -1,0 +1,124 @@
+                              MITSUBISHI ELECTRIC RESEARCH LABORATORIES
+                                            http://www.merl.com
+
+
+
+
+                          A New Framework For Non-Photorealistic
+                                      Rendering
+
+
+
+                                              Ronald N. Perry, Sarah F. Frisken
+
+
+
+                                                 TR2001-12        December 2001
+
+
+
+
+                                                              Abstract
+       Non-photorealistic rendering, or NPR, has emerged as an important field of computer graphics.
+       Most NPR methods attempt to create imagery mimicking a particular style produced by an artist.
+       Several such styles have been investigated, including painting, watercolor, engraving, pen and
+       ink, color pencil, charcoal, cartoon coloring, stippling, and loose sketching. Thus far, most pub-
+       lished NPR algorithms focus on a specific artistic style, or a closely related class of styles. Under-
+       lying these diverse artistic effects, however, are several recurring themes common to most NPR
+       techniques. In this report, we present a novel framework for NPR based on adaptively sampled
+       distance fields (ADFs). By representing a model as an ADF, we can interactively and accurately
+       generate view-dependent particles (for stroking and coloring) and view-dependent triangles (for
+       stroking, coloring, and visibility determination). From these view-dependent elements, many
+       diverse styles can be realized by employing existing techniques. The multi-resolution nature of
+       ADFs provide regulation of stroke (particle and triangle) density, guaranteed frame rates, and
+       optimal use of processing resources in a system that scales both to new hardware and to models
+       of increasing complexity. This approach thus unifies several operations common in artistic ren-
+       dering. Furthermore, because ADFs can represent both hard surfaces and soft organic volumetric
+       forms, opportunities exist to develop new volumetric NPR techniques in this single framework.
+       We propose such a volumetric style.
+
+       Submitted to SIGGRAPH 2001 Conference Abstracts and Applications
+
+
+
+This work may not be copied or reproduced in whole or in part for any commercial purpose. Permission to copy in whole or in part
+without payment of fee is granted for nonprofit educational and research purposes provided that all such whole or partial copies include
+the following: a notice that such copying is by permission of Mitsubishi Electric Research Laboratories, Inc.; an acknowledgment of
+the authors and individual contributions to the work; and all applicable portions of the copyright notice. Copying, reproduction, or
+republishing for any other purpose shall require a license with payment of fee to Mitsubishi Electric Research Laboratories, Inc. All
+rights reserved.
+
+                                  Copyright c Mitsubishi Electric Research Laboratories, Inc., 2001
+                                          201 Broadway, Cambridge, Massachusetts 02139
+MERLCoverPageSide2
+A New Framework For Non-Photorealistic Rendering                               dependent particles (for stroking and coloring) and view-dependent
+Ronald N. Perry and Sarah F. Frisken                                           triangles (for stroking, coloring, and visibility determination) [8]. From
+Mitsubishi Electric Research Laboratory                                        these view-dependent elements, many diverse styles can be realized
+                                                                               by employing existing techniques [1]. The multi-resolution nature of
+Non-photorealistic rendering, or NPR, has emerged as an important              ADFs provide regulation of stroke (particle and triangle) density,
+field of computer graphics [1]. Most NPR methods attempt to create             guaranteed frame rates, and optimal use of processing resources in a
+imagery mimicking a particular style produced by an artist. Several            system that scales both to new hardware and to models of increasing
+such styles have been investigated, including painting, watercolor,            complexity. This approach thus unifies several operations common in
+engraving, pen and ink, color pencil, charcoal, cartoon coloring,              artistic rendering. Furthermore, because ADFs can represent both hard
+stippling, and loose sketching. Thus far, most published NPR                   surfaces and soft organic volumetric forms, opportunities exist to
+algorithms focus on a specific artistic style, or a closely related class of   develop new volumetric NPR techniques in this single framework. We
+styles. Underlying these diverse artistic effects, however, are several        propose such a volumetric style below. Finally, the distance field
+recurring themes common to most NPR techniques:                                provides other advantages, such as providing new ways for generating
+                                                                               orientation fields, which can be exploited in existing techniques.
+Strokes and Particles: Artwork typically consists of multiple separate
+strokes, ranging from dabs with a paintbrush to lines drawn with a             Adaptively Sampled Distance Fields
+pencil. Consequently, most NPR algorithms cast rendering as a                  A distance field is a scalar field that specifies the minimum distance to
+process of generating and positioning strokes. These strokes are               the surface of a shape. When the distance field is signed, the sign can
+usually positioned and rendered with some degree of randomness to              be used to distinguish between the inside and outside of the shape.
+model the unpredictability of the artist, but this randomness can              ADFs adaptively sample the shape’s distance field and store the
+introduce flicker when the resulting images are animated. To eliminate         sampled distance values in a spatial hierarchy for efficient processing.
+this flicker, as well as to make strokes “stick” to the surface of the         This sketch uses octree-based ADFs with trilinear distance and
+object thus avoiding the “shower door effect”, [2] introduced the idea of      gradient reconstruction functions.
+associating strokes with particles defined on the surface of the object to
+be rendered. Since the strokes are associated with actual positions            Volumetric NPR With ADFs
+(particles) in space, the strokes move smoothly across the screen in a         Because ADFs represent more than the surface of a model (i.e., the
+visually pleasing manner as the viewpoint shifts. Particles can be             model’s interior and the space in which the model sits), they are
+generated directly from a model (e.g., by sampling) or the model can be        amenable to volume rendering, thus enabling volumetric styles to be
+first converted to some other form, such as triangles, from which              developed. For example, offset surfaces can be trivially computed from
+particles can be derived. Many systems since [2] have adopted their            the distance field and then used to render variable-width, translucent
+approach to permit the animation of a particular style.                        surfaces. Adding volume texture within the variable-width surface in the
+                                                                               form of variations in color or transparency is straightforward. In
+Stroke Orientation: An artist must have control over how strokes are           addition, distance values can provide valuable input to procedural
+oriented as well as where they are positioned. [3] applied a user-             volumetric shaders to achieve effects that vary according to the
+specified vector field defined on an image to guide the orientation of         distance from the surface. Figure 1 shows an ADF alcohol molecule
+pen and ink strokes, while techniques such as [4] and [2] rasterize            rendered with sampled ray-casting – note the thick, translucent
+normal and curvature information from a 3-D model.                             surfaces.
+
+Stroke Density: Concentrating strokes most densely on the silhouette
+of an object can suggest a great deal of complexity with relatively few
+strokes [5]. Too many strokes throughout the image can create a
+cluttered effect, while too few strokes may fail to convey the underlying
+shape. In styles such as pen-and-ink, stroke density also controls tone,
+so that too many strokes will create a darker drawing with a completely
+different look [3]. Simply associating strokes with (view-independent)
+particles does not solve the problem, since the screen-space particle
+density increases as objects recede into the distance.
+
+Stroke Visibility: Determining stroke visibility is an essential ingredient
+to producing comprehensible shapes for NPR. Several approaches
+have been proposed, including adaptations of Appel’s software hidden
+line removal algorithm, hardware z-buffering with triangle primitives,
+and the simple painter’s algorithm [1]. Often, a particular style will
+mandate a particular visibility algorithm.
+                                                                               Figure 1 – A volumetric style rendered with ADFs.
+Hardware acceleration: As demonstrated by [6], there is a growing
+trend to applying hardware acceleration to various styles. As the              References
+demand increases for applications requiring real-time stylized                 [1] S. Green, D. Salesin, S. Schofield, A. Hertzmann, P. Litwinowicz, A. Gooch, C. Curtis, B. Gooch. Non-
+rendering, hardware acceleration will become a necessity. Because              Photorealistic Rendering. In SIGGRAPH 99 Course Notes. [2] B. Meier. Painterly Rendering for Animation.
+                                                                               In SIGGRAPH 96 Conference Proceedings, pp. 477-484. [3] M. Salisbury, M. Wong, J. Hughes, and D.
+triangles and texture mapping are the fundamental drawing primitives           Salesin. Orientable Textures for Image Based Pen-and-Ink Illustration. In SIGGRAPH 97 Conference
+for hardware today, many researchers have explored ways to cast                Proceedings, pp. 401-406. [4] T. Saito and T. Takahashi. Comprehensible Rendering of 3D Shapes. In
+                                                                               SIGGRAPH 90 Conference Proceedings, pp. 197-206. [5] L. Markosian and J. Hughes. Art-based
+artistic rendering into these elements.                                        Rendering of Fur, Grass, and Trees. In SIGGRAPH 99 Conference Proceedings, pp. 433-438. [6] A. Lake,
+                                                                               C. Marshall, M. Harris and M. Blackstein. Stylized Rendering Techniques for Scalable Real-Time 3D
+                                                                               Animation. In Non-Photorealistic Animation and Rendering 2000. [7] S. Frisken, R. Perry, A. Rockwood,
+In this sketch, we present a novel framework for NPR based on                  and T. Jones. Adaptively Sampled Distance Fields: A General Representation of Shape for Computer
+adaptively sampled distance fields (ADFs) [7]. By representing a model         Graphics. In SIGGRAPH 2000 Conference Proceedings. [8] J. Pope, S. Frisken, and R. Perry. Dynamic
+                                                                               Meshing Using Adaptively Sampled Distance Fields. MERL Technical Report, TR2001-13, 2001.
+as an ADF, we can interactively and accurately generate view-
+

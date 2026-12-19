@@ -1,0 +1,74 @@
+                           MoXi: Real-Time Ink Dispersion in Absorbent Paper
+
+                                                             Nelson S.-H. Chu    Chiew-Lan Tai
+                                                 The Hong Kong University of Science and Technology*
+
+
+Introduction
+                                                                                     Texture Update     Dest. Texture   Operations
+Our paint system, MoXi, allows users to paint in the spontaneous
+style of Eastern ink painting, on a computer [Chu and Tai 2005].                                                        Derive f0, blk
+The simulations of both brush and ink are essential for a success-                          1           Misc            Deposit or update ws
+ful extension of this traditional art into the digital domain. For                                                      Save wf to lwf
+real-time performance, we have implemented our ink flow model                               2           Dist1           Collide f[N, E, W, S]
+entirely on the GPU, leaving the CPU for the brush simulation. In                           3           Dist2           Collide f[NE, SE, NW, SW]
+this sketch, we provide details of our ink model implementation.                            4           Dist1           Stream f[N, E, W, S]
+                                                                                            5           Dist2           Stream f[NE, SE, NW, SW]
+                                                                                                                        Derive u, v, wf, seep
+Data Packing                                                                                6           VelDen
+                                                                                                                        Receive water from surface
+All the data fields (like water density, velocity) needed for the ink
+simulation are stored as RGBA textures. For the LBE flow                                 Table 3. Texture updates for the LBE simulation.
+simulation, we use 4 textures listed in Table 1 for a total of 16
+data fields. We call these simulation textures.                                                         Brush geometry
+                                                                                                           at time t            Brush geometry
+                     Texture                 Contents                                                                             at time t+1
+               1. VelDen             [u, v, wf, seep]
+               2. Misc               [blk, f0, lwf, ws]
+               3. Dist1              f[N, E, W, S]
+               4. Dist2              f[NE, SE, NW, SW]
+                                                                                                                                     Paper plane
+   Table 1. Texture data packing. Symbol descriptions are listed
+                            in Table 2.                                                         Stretched brush
+                                                                                                   geometry
+              u, v             Water velocity (x, y components)
+              wf               Water density in flow layer
+                                                                                         Figure 1. Stretching brush geometry for deposition.
+                               Water density in flow layer in the last
+              lwf                                                               of brush geometry at discrete times given by the brush dynamics
+                               iteration
+                                                                                simulator). Both the penetrating part of the stretched tuft and the
+              ws               Water amount on surface layer
+                                                                                paper geometry are rendered to the pixel buffer simultaneously so
+                               Amount of water seeping from surface             that deposition does not need extra rendering passes.
+             seep
+                               layer to flow layer
+              blk              Blocking factor
+                                                                                Use of Infinity
+               f0              Dist. function for stationary particles
+                               Dist. functions towards nearest                  We use the fact that any interpolation between a finite value and
+         f[N, E, W, S]                                                          infinity is infinity to facilitate efficient processing. In our pigment
+                               neighbors
+                                                                                advection scheme, we have to check if the pigment concentrations
+                               Dist. functions towards next nearest
+     f[NE, SE, NW, SW]                                                          at the source point pf(y) are cross-boundary interpolations (Sec-
+                               neighbors
+                                                                                tion 5.4.2 of the main paper [Chu and Tai 2005]). For efficient
+                      Table 2. Symbol descriptions.                             checking, we set the block factor of all pinning sites equal to
+                                                                                infinity (the ‘large value’ mentioned in Section 5.4.3) when we
+                                                                                effect the pinning. The required check is realized by testing if the
+Texture Updates                                                                 blocking factor sampled at y is infinity. This infinity-interpolation
+Each of the above simulation textures is updated by rendering the               trick is also used in boundary trimming to indicate the regions
+paper geometry to a pixel buffer using a fragment program that                  where trimming should take place.
+performs the needed LBE operations. The content of the pixel
+buffer is then copied to the destination texture. The six texture               References
+updates for the LBE simulation are listed in Table 3.
+                                                                                CHU, N. S., AND TAI, C.-L., 2004. Real-Time Painting with an Expressive
+   For ink deposition, we apply fragment programs that perform                    Virtual Chinese Brush, IEEE Computer Graphics and Applications 24,
+the necessary operations on the brush tuft geometry. During the                   5, 76-85.
+deposition, a small part of the brush tuft penetrates the virtual               CHU, N. S., AND TAI, C.-L., 2005. MoXi: Real-Time Ink Dispersion in
+paper, giving the brush footprint [Chu and Tai 2004]. The brush                   Absorbent Paper. ACM Transactions on Graphics. To Appear.
+tuft geometry is stretched as shown in Figure 1 [Wloka and                      WLOKA, M. M. AND ZELEZNIK, R. C., 1996. Interactive real-time motion
+Zeleznik 1996] to give a continuous stroke (rather than instances                 blur, The Visual Computer 12, 6, 283-295.
+ *e-mail: {cpegnel, taicl}@ust.hk
+

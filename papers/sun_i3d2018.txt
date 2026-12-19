@@ -1,0 +1,138 @@
+         Fluid Computational Model for Mineral and Vegetal Pigments
+                   Diffusing in Chinese Color-ink Painting
+                   Meijun Sun                                    Ziqi Zhou                                           Zheng Wang*
+        School of Computer Science and                School of Computer Science and                      School of Computer Software, Tianjin
+    Technology, Tianjin University, Tianjin        Technology, Tianjin University, Tianjin                         University, Tianjin
+                 300350, China                                300350, China                                          300350, China
+             sunmeijun@tju.edu.cn                          ziqizhou@tju.edu.cn                                    wzheng@tju.edu.cn
+                  Jinchang Ren                                  Yahong Han
+    Centre for excellence in Signal and Image         School of Computer Science and
+     Processing, University of Strathclyde,        Technology, Tianjin University, Tianjin
+                 Glasgow, U.K.                                300350, China
+           jinchang.ren@strath.ac.uk                        yahong@tju.edu.cn
+
+
+
+
+                                           Figure 1: A digital artwork created by using our system.
+ABSTRACT                                                                  CCS CONCEPTS
+In this paper, simulation of artistic vegetable and mineral               • Computing   methodologies                        →Computer             graphics
+pigments diffusing effects of Chinese color-ink painting is               →Animation →Physical simulation
+presented, using a novel physical model according to the Second
+Fick's diffusing law and Brownian motion theory. Due to the fact          ADDITIONAL KEYWORDS AND PHRASES
+that generation of most art effects depends on complicated                Pigment Diffusion,            Chinese       Painting,      Mineral      Pigments,
+pigment-water motion simulation such as diffusing and pigment             Vegetable Pigments
+mixing on and under traditional fabric cotton paper (Xuan paper)
+surface, the proposed model is found effective for simulating the         1    INTRODUCTION
+pigment-water motion in art creating process. Implemented on the
+GPU, the simulation operations in our system can be                       Generating non-photorealistic in traditional art styles is a
+accomplished in a real-time manner. The effectiveness of the              challenging topic in computer graphics[1] and digital media[2],
+                                                                          where Chinese color-ink painting is one of these fantastic colorful
+proposed techniques is validated in our developed Digital Painting
+                                                                          art styles. Chinese color-ink painting takes water as a major
+System, where various art effects can be successfully re-produced
+                                                                          medium, and paints with special ink and pigments. The artworks
+including the Initial area-Darkened initial edge-Diffusion area-
+                                                                          often exhibit beautiful textures and strokes that are created by
+Lightened diffusion edge (IDDL) effect for vegetable pigments,
+                                                                          interactive motion between water and pigment particles across
+the Initial area-Darkened initial edge-Diffusion area-Darkened
+                                                                          fabric Xuan papers. However, most of the existing techniques
+diffusion edge (IDDD) effect for mineral pigments, and multi-             failed to provide a simulating model applicable both for variant
+stroke superimposing effects and achieves. In addition,                   vegetable and mineral pigments diffusion and multi-stroke
+quantitative evaluation is also introduced and shows superior             superposition, to this end, we aim to propose a novel physical
+performance of the proposed model in comparison with state-of-            model to simulate water-pigment diffusing effects and produce
+the-art techniques1 .
+
+                                                                          Permission to make digital or hard copies of part or all of this work for personal or
+                                                                          classroom use is granted without fee provided that copies are not made or distributed
+                                                                          for profit or commercial advantage and that copies bear this notice and the full
+1
+
+                                                                          citation
+                                                                          on the first page. Copyrights for third-party components of this work must be
+                                                                          honored.
+                                                                          For all other uses, contact the owner/author(s).
+                                                                          i3D 2018 Posters, May 15–18, 2018, Montreal, Canada
+                                                                          © 2018 Copyright held by the owner/author(s).
+I3D’18 Posters, May 2018, Montreal, Quebec, Canada                                                                       G. Gubbiotti et al.
+
+various kinds of vegetable and mineral pigments diffusing and          paper fibers. Furthermore the transfer is a two-way process,
+superimposing art effects which are unique to Chinese color-ink        because some real dried pigment particles can be washed away by
+painting by only adjusting several parameters.                         water. To satisfy the realistic pigment conditions, we propose a
+                                                                       simple pigment fixture algorithm. The data in the flow layer and
+2 DIFFUSION MODEL                                                      fixture layer is updated by GPU.
+2.1 Theory Basis                                                        3     COLOR RENDERING
+As a good description of mass transfer phenomena, we choose
+                                                                       The result of real-time color computing depends on the kinds of
+Fick’s [3] diffusion theory to simulate the water and pigment
+                                                                       pigment particles and their respective concentration on the paper
+diffusing process. The diffusion coefficients are obtained by
+                                                                       location, for which we have to solve two problems. The first is
+Brownian’s motion theory [4]. we model the physical diffusing
+                                                                       how to compute multiple pigments mixing. The second is how to
+process in two stages. The main character of the first stage is
+                                                                       compute color superimposing from multiple overlapping strokes.
+pigment particles flow driven by water convection motion. In the
+                                                                       In order to solve these rendering problems for pigment mixing and
+second stage, the main character is Brownian motion of pigment
+                                                                       multi-stroke superimposing, we incorporate the Kubelka-Munk
+particles in water environment.
+                                                                       (KM) model[6] to perform the optical compositing of various
+2.2 Paper Model                                                        kinds of pigment.
+In real color-ink drawing, the structure of paper affects water flow
+and ink diffusion greatly. For simplicity, we assume that flow
+                                                                       4     EXPERIMENTAL RESULTS
+layer of our paper model is consisted of individual fibers and their   Based on our water-pigment diffusing model, we have developed
+interweaving networks as introduced in [5]. By setting various         an interactive system that allows users to paint the color-ink
+values for the parameters the effect of different kinds of “Xuan”      painting in real-time with visual feedback. For the painting system,
+paper can be generated, according to which the simulation results      the virtual brush could be controlled dynamically, provided that
+are also different just like real painting.                            the brush touches paper with sufficient strength, and the brush
+                                                                       will deform dynamically and produce different color of the brush
+2.3 Simulation Process                                                 trail on paper simultaneously. Meantime, the diffusion starts as
+    2.3.1 Simulation of Water Particles Diffusing. To simulate         soon as the color is shown on the paper.
+water behavior on the surface of flow layer, the diffusion process
+is assumed to be constrained by Fick’s law. During the diffusion       5     CONCLUSIONS AND FUTURE WORK
+process, since the water concentration is variable, according to       In this paper, we have introduced a novel water-pigment diffusing
+Fick’s second law and the Taylor series expansion, we can              model based on Fick's diffusing law and Brownian’s motion
+achieve the Simulation of Water Particles Diffusing. In particular,    theory. Our model doesn't merely imitate the superficial effect,
+variable permeability of paper is one key element in our model         but also the process in real time, which makes the result more
+that works on the different diffusion patterns. We use blocking        vivid and intuitive. Through adjustment of a series of parameters,
+factor which is fractional value to represent the permeability of      various effects can be achieved via controlling relevant aspects of
+each site of paper, denoted as k . The higher the k is, the harder     the diffusion process. This model has been successfully applied in
+diffusion would be. We can set variable values and distribution of     a digital painting system and also Mobile phone platforms. Some
+ k to model paper’s special attributes.                                digital artworks painted with our system are shown in Fig. 1. We
+    2.3.2 Simulation of Pigment Transportion. Pigment transport        hope the proposed model and techniques can be widely used and
+processes in the paper may be divided into two categories:             extended in the field of 3D water-ink simulation and other related
+advection and diffusion. Advection refers to transport with the        areas in future work.
+mean water flow. In contrast, diffusion refers to the transport of
+compounds through the action of random Brownian motions. Like          ACKNOWLEDGMENTS
+water diffusing simulation, we achieve the Pigment Transport
+                                                                       We would like to thank the color-ink painting artist Yi Shang who
+Simulation according to Fick's Second Law.
+                                                                       created many artworks by our software system. This work was
+    2.3.3 Simulation of Water Evaporation. Water evaporation is
+                                                                       supported by the grant [61572351] [61772360] from the National
+mainly affected by three factors, the environmental temperature,
+                                                                       Natural Science Foundation, China.
+the external area of the liquid exposed to the air, and the speed of
+air flow on liquid surface. Here we only consider the external area
+of the liquid exposed in the air, on the premise of taking the
+                                                                       REFERENCES
+                                                                       [1]   KALNINS RD. ET AL. WYSIWYG NPR: DRAWING STROKES DIRECTLY ON
+environmental temperature as a constant and ignoring the air flow            3D MODELS. ACM TRANSACTIONS ON GRAPHICS 2002; 21:755-762
+on liquid surface. Since water particles distribute evenly in fibers   [2]   WANG J, XU,YQ, SHUM HY, COHEN MF. VIDEO TOONING. ACM TRANS.
+of paper, the amount of water evaporation in a unit area within              GRAPHICS 2004; 23:574-583
+unit time is a constant. We do this by reducing the water              [3]   THOMAS P, DUFF T. COMPOSITING DIGITAL IMAGES. COMPUTER GRAPHICS
+concentration at a rate of  a , where  a [0,0.003] is used in
+                                                                             1984; 18:253-259.
+                                                                       [4]   DORSEY J, HANRAHAN P. MODELING AND RENDERING OF METALLIC
+our simulation.                                                              PATINAS. SIGGRAPH 1996; 387-396.
+                                                                       [5]   SUN M, SUN J, YU B. PHYSICAL MODELING OF "XUAN " PAPER IN THE
+2.4    Pigment’s Fixture on the Paper Fibers                                 SIMULATION OF CHINESE INK-WASH DRAWING. PROCEEDINGS OF THE
+                                                                             INTERNATIONAL CONFERENCE ON COMPUTER GRAPHICS, 317-322, 2005.
+During the process of pigment diffusion, pigments in the flow          [6]   CURTIS CJ, ANDERSON SE, SEIMSETAL JE. COMPUTER-GENERATED
+layer are gradually transferred to the fixture layer, because the            WATERCOLOR. PROC. ACM SIGGRAPH, 421-430, 1997.
+particles' velocity is relatively low and be easy to be captured by
+2
+

@@ -1,0 +1,627 @@
+PHYSICAL REVIEW E                                       VOLUME 62, NUMBER 1                                                       JULY 2000
+
+                                     Contact line deposits in an evaporating drop
+         Robert D. Deegan, Olgica Bakajin, Todd F. Dupont, Greg Huber, Sidney R. Nagel, and Thomas A. Witten
+                                James Franck Institute, 5640 South Ellis Avenue, Chicago, Illinois 60637
+                              共Received 14 December 1998; revised manuscript received 26 October 1999兲
+                 Solids dispersed in a drying drop will migrate to the edge of the drop and form a solid ring. This phenom-
+              enon produces ringlike stains and occurs for a wide range of surfaces, solvents, and solutes. Here we show that
+              the migration is caused by an outward flow within the drop that is driven by the loss of solvent by evaporation
+              and geometrical constraint that the drop maintain an equilibrium droplet shape with a fixed boundary. We
+              describe a theory that predicts the flow velocity, the rate of growth of the ring, and the distribution of solute
+              within the drop. These predictions are compared with our experimental results.
+
+              PACS number共s兲: 81.15.⫺z, 68.10.Jy, 47.55.Dz, 83.70.Hq
+
+
+                      I. INTRODUCTION                                    tion, the presence of surface roughness or chemical hetero-
+                                                                         geneities that produce contact line pinning, and therefore it
+    The residue left when coffee dries on the countertop or at           accounts for the ubiquitous occurrence of ringlike stains.
+the bottom of a mug is typically darkest, and hence most                    This paper is arranged in five parts; after this Introduction
+concentrated, along the perimeter of the stain giving the de-            Sec. II deals with preliminary experiments that show the
+posit a ringlike appearance. Given that the coffee solute was            generality of the phenomenon. Section III lays out the fun-
+uniformly distributed in the liquid prior to drying, its segre-          damental mechanism responsible for this effect and describes
+gation to the edge is surprising. Ringlike stains are not par-           the expected flow mathematically. Section IV presents the
+ticular to coffee and are a general phenomenon of which                  calculated results. In Sec. V we present the results of several
+some of the more commonplace examples are mineral rings                  experiments that test the theory’s predictions. We found that
+left on washed glassware, banded deposits of salt on the                 most of those predictions are in accord with the experiments.
+sidewalk during winter, and enhanced edges in water color                However, there are some discrepancies that suggest the im-
+paintings 共see Fig. 1兲.                                                  portance of other mechanisms as well.
+    Controlling the distribution of solute during drying is vital
+in many industrial and scientific processes. For example,                             II. EXPLORATORY EXPERIMENTS
+paint manufacturers use a variety of additives to ensure that
+the pigment is evenly dispersed and remains so during dry-                  Exploratory experiments using a variety of carrier fluids,
+ing, and protein crystallographers are attempting to use                 solutes, and substrates indicated that preferential deposition
+evaporation driven convection to assemble two-dimensional                at the contact line is insensitive to a wide range of experi-
+protein crystals 关1,2兴. Segregation effects are undesirable in           mental conditions. We observed ringlike deposits whenever
+either of these cases. However, as in the production of                  the surface was partially wet by the fluid irrespective of the
+nanowires 关3兴 or the patterning of a surface 关4兴 the ring effect         chemical composition of the substrate; we tried glass, metal,
+can be a boon. Understanding the ring formation process                  polyethylene, roughened Teflon, freshly cleaved mica, ce-
+should be of interest to those attempting to circumvent or               ramic, and silicon. Rings were found in big drops 共15 cm兲
+harness this phenomenon.                                                 and in small drops 共1 mm兲. They were found with aqueous
+    Ringlike deposits have been previously reported: Bediwi              and non-aqueous 共acetone, methanol, toluene, and ethanol兲
+et al. reported on the difficulties of obtaining a uniform de-           solvents. They were found with solutes ranging in size from
+posit 关5兴, Parisse et al. investigated the deformation of                the molecular 共sugar and dye molecules兲 to the colloidal
+sessile drops due to a sol-gel transition of the solute at the           (10-␮ m polystyrene microspheres兲 and with solute volume
+boundary 关6,7兴, Adachi et al. studied the stick-slip motion of           fractions ranging from 10⫺6 to 10⫺1 . Likewise, environmen-
+the contact line of colloidal liquids 关8,9兴, and Conway et al.           tal conditions such as temperature, humidity, and pressure
+measured the effect of ring formation on the evaporation rate            could be extensively varied without affecting the ring.
+of sessile drops 关10兴.                                                      Effects due to solute diffusion, gravity, electrostatic fields,
+    With this contribution we expand on an earlier paper 关11兴
+in which we reported the experimental results on ring forma-
+tion and demonstrated that these could be quantitatively ac-
+counted for. In our theory, an outward flow in a drying drop
+of liquid is produced when the contact line is pinned so that
+liquid that is removed by evaporation from the edge of the
+drop must be replenished by a flow of liquid from the inte-
+rior. This flow is capable of transferring 100% of the solute
+to the contact line and thus accounts for the strong perimeter
+concentration of many stains. Furthermore, the theory relies                FIG. 1. 共a兲 Coffee stain; 共b兲 dried colloidal microspere; 共c兲 salt
+only on a generic property of the substrate-solvent interac-             deposit. The scale bar corresponds to approximately 1 cm.
+
+1063-651X/2000/62共1兲/756共10兲/$15.00                        PRE 62        756                         ©2000 The American Physical Society
+PRE 62                                CONTACT LINE DEPOSITS IN AN EVAPORATING DROP                                                      757
+
+
+
+
+    FIG. 2. Schematic illustration of the origin of the advective
+current. 共a兲 When the contact line is not pinned, uniform evapora-
+tion removes the hashed layer, the interface moves from the solid
+line to the dashed line, and the contact line will move from A to B.
+However, if the contact line is pinned then the motion from A to B         FIG. 3. Schematic of relevant parameters for the theory. The
+must be prevented by an outflow to replenish the liquid removed        thick solid line represents the air-liquid interface of half a drop
+from the edge. 共b兲 Shows the actual motion of the interface.           viewed from the side. The contact line is defined as the intersection
+                                                                       of the interface with the dashed line denoted ‘‘plane of symmetry.’’
+and surface tension forces were considered as possible                 In an experiment the substrate would define the plane of symmetry.
+sources of contact line deposits. We rejected these on the             The drop is axisymmetric so that the vertical dashed line denoted
+basis of experimental evidence. For these observations we              the ‘‘axis of symmetry’’ is the axis of rotation. The dashed curve is
+used small drops of a dilute suspension of colloidal particles         the reflection of the interface through the plane of symmetry and
+in water, deposited on a glass microscope slide, and viewed            shows how the boundary-value problem of a drop, detailed in the
+through an optical microscope. We describe the experiment              text, can be replaced by the boundary-value problem of a lens with
+                                                                       surfaces defined by the thick solid line and dashed curve line. The
+more fully in Sec. V. Diffusion of a solute in the liquid is not
+                                                                       diagram also indicates the origin of the divergent evaporation cur-
+the primary agent of segregation because the solute particles
+                                                                       rent at the contact line: the discontinuous change in the curvature
+clearly move by advection towards the edge of the drop. This
+                                                                       that occurs as one passes from the upper surface 共solid兲 to the lower
+can be easily seen under a microscope using large (1 ␮ m to            surface 共dashed兲.
+10 ␮ m) colloidal particles. Gravitational effects appear un-
+important because the ring produced when the drop is dried
+                                                                       not pinned, during some interval of time the hashed region
+upside down 共a pendant drop兲 is indistinguishable from the
+                                                                       would be removed from the drop, the interface would evolve
+one produced by a drop dried right side up 共a sessile drop.兲
+                                                                       from the solid line to the dashed line, and the contact line
+Likewise, electric fields produced by a charged needle near
+                                                                       would move from A to B. However, if the contact is pinned
+the contact lines showed no perceptible effect on the ring
+                                                                       then there must be a flow that replenishes the liquid that is
+formation. Several different field configurations with fields
+                                                                       removed from the edge. In this case of a pinned contact line,
+of several hundred volts per millimeter were tried without
+                                                                       the interface evolves as shown in Fig. 2共b兲 from the solid
+visible effect. Finally, temperature gradients did not seem to
+                                                                       line to the dashed line and the elasticity of the air-liquid
+play an essential role. When the drop was locally heated with
+                                                                       interface, i.e., the tendency of the interface to minimize its
+a hot filament, circulating flows appeared, but the ring depo-
+                                                                       surface area, provides the force driving the outward flow of
+sition was not fundamentally changed.
+                                                                       fluid.
+    While the effects listed above appear unimportant for ring
+                                                                           We now develop these ideas mathematically starting with
+formation, two other conditions appear necessary: contact
+                                                                       the flow inside the drop. We consider an axisymmetric drop
+line pinning and evaporation from the edge of the drop.
+                                                                       as shown in Fig. 3. For the moment we ignore any solute in
+When either of these conditions is relaxed the final deposit is
+                                                                       the liquid. The conservation of fluid determines the relation-
+uniform. We eliminated pinning by drying the drop on
+                                                                       ship between the vertically averaged radial flow of the fluid,
+smooth Teflon. The drying drop contracted as it dried and no
+                                                                       v , the position of the air-liquid interface, h, and the rate of
+ring appeared. Likewise we restricted the evaporation 共on a
+                                                                       mass loss per unit surface area per unit time from the drop by
+glass surface兲 by covering the drop with a lid that had only a
+                                                                       evaporation, J s . The rate of change of the amount of fluid in
+small hole over the center of the drop through which the
+                                                                       an infinitesimal annular element at a radial distance r from
+vapor could escape. This greatly reduced the proportion of
+                                                                       the center of the drop is equal to the net flux of liquid into
+evaporation from the perimeter. The resulting deposit was
+                                                                       the column minus the amount of mass evaporated from the
+uniform rather than being concentrated at the edge.
+                                                                       surface of that element:
+
+           III. THEORY OF SOLUTE TRANSFER
+
+   The essential physical idea behind our theory is that a
+                                                                               ␳
+                                                                                   ⳵h
+                                                                                   ⳵t
+                                                                                      ⫽⫺ ␳
+                                                                                           1 ⳵
+                                                                                           r ⳵r
+                                                                                                共 rh v 兲 ⫺J s 共 r,t 兲   冑 冉 冊
+                                                                                                                         1⫹
+                                                                                                                              ⳵h 2
+                                                                                                                              ⳵r
+                                                                                                                                   ,    共1兲
+
+pinned contact line induces an outward, radial fluid flow
+when there is evaporation at the edge of the drop. This is             where t is time and ␳ is the density of the liquid. The effect
+graphically demonstrated in Fig. 2. The solid line in Fig. 2共a兲        of ⳵ h/ ⳵ r term is nearly always small and can be neglected;
+represents the initial position of the air-liquid interface. If the    we keep it here only for completeness. We can solve for v by
+evaporation rate is spatially uniform and the contact line is          rewriting this equation in integral form:
+758                                                            ROBERT D. DEEGAN et al.                                                                         PRE 62
+
+
+
+      v共 r,t 兲 ⫽⫺
+                     1
+                    ␳ rh
+                           冕 冉
+                             r
+
+                             0
+                                 dr r J s 共 r,t 兲   冑 冉 冊
+                                                     1⫹
+                                                          ⳵h 2
+                                                          ⳵r
+                                                               ⫹␳
+                                                                  ⳵h
+                                                                  ⳵t
+                                                                       冊
+                                                                           共2兲
+from which it is clear that a nonzero v arises when there is a
+mismatch between the local evaporation rate and the rate of
+change of the interface.
+   To compute v we need to specify h and J s . The profile of
+the drop, h(r,t), can be computed from Navier-Stokes equa-
+tions, however, we will assume, as in Fig. 2, that the shape of
+the drop is a spherical cap so that the profile is
+
+         h 共 r,t 兲 ⫽   冑冋      2h 共 0,t 兲    册
+                            h 共 0,t 兲 2 ⫹R 2 2 2 R 2 ⫺h 共 0,t 兲 2
+                                              ⫺r ⫺
+                                                    2h 共 0,t 兲
+                                                                  ,        共3兲
+
+where R is the radius of the drop’s base and h(0,t) is the
+height at the center. This corresponds physically to assuming
+that R is small so that the surface tension, which tends to
+make drops spherical, is greater than the gravitational force,
+which tends to flatten drops, and that evaporation occurs
+slowly so that dynamic contributions to the pressure, such as                        FIG. 4. 共a兲 Shows how the probability of escape of an evapo-
+viscous dissipation, are negligible. In essence, we have ne-                     rating molecule is affected by its point of departure. A random walk
+glected all terms in the Navier-Stokes equation, except the                      initiated at the center of the drop results in the molecule being
+pressure term, so that ⵜp⫽0 共i.e., we are in the hydrostatic                     reabsorbed so that the final step is not completed 共indicated by the
+limit兲. The time dependence of h(0,t) will be determined                         dashed line兲. However, the same random walk initiated from the
+below when we compute the evaporation rate.                                      edge allows the evaporating molecule to escape. This demonstrates
+   With h specified we now compute J s . The functional                          why the evaporation rate is larger at the edge. 共b兲 A clover shaped
+form J s depends on whether the rate-limiting step is the                        drop of dried coffee. The extremeties of the drop have the darkest
+transfer rate across the liquid-vapor interface or is the diffu-                 deposits because the probability of escape from these regions is
+sive relaxation of the saturated vapor layer immediately                         greatest. 共c兲 Two drops dried simultaneously side by side. Region of
+above the drop. In the former case, J s is a constant, while in                  greatest proximity to each other shows the weakest deposit because,
+the later case, as will be shown below, J s is strongly en-                      again, the evaporation rate is lowest where the vapor fields of the
+hanced toward the edge of the drop.                                              two drops overlap. The scale bar in 共b兲 and 共c兲 is approximately 1
+   For the case where the limiting rate is the diffusion of the                  cm.
+liquid vapor, we assume that the evaporation of the drop
+rapidly attains a steady state so that the diffusion equation                    rating molecule’s escape when leaving from the edge than
+reduces to Laplace’s equation                                                    when leaving from the center of the drop 共see Fig. 4兲. Fur-
+                                                                                 thermore, as shown in the Appendix, the expression
+                                 ⵜ 2 u⫽D ⳵ t u⯝0,                          共4兲
+                                                                                                      J s 共 r,t 兲 ⬇J o f 共 ␭ 兲关 1⫺ 共 r/R 兲 2 兴 ⫺␭                        共6兲
+where u is the mass of vapor per unit volume of air and D is
+the diffusion constant for vapor in air. The assumption is                       is an excellent approximation to the analytic solution to the
+good for times longer than D/R 2 共e.g., for a 1-mm-sized                         boundary value problem.
+drop of water this time is 0.04 sec兲. The boundary conditions                       From J s (r,t) we can determine the time dependence of
+are that 共1兲 along the surface of the drop the air is saturated                  h(0,t). The change of the volume of the drop must be ex-
+with vapor so there u is a constant u s , 共2兲 the current normal                 actly equal to the total evaporation rate. Therefore,
+to the substrate (J•n⫽⫺D ⳵ n u) is zero because the vapor
+cannot penetrate the substrate, and 共3兲 u converges to the
+ambient vapor concentration, u ⬁ , far from the drop.
+                                                                                      dM
+                                                                                       dt
+                                                                                          ⫽␳
+                                                                                             d
+                                                                                             dt
+                                                                                                       冕 ⬘ ␲⬘ ⬘
+                                                                                                         0
+                                                                                                          R
+                                                                                                              dr 2 r h 共 r ,t 兲
+
+
+                                                                                                                                    冑 冉                        冊
+   This boundary value problem is identical to that of a
+
+                                                                                              冕
+                                                                                                                                                                   2
+charged conductor if we equate u with the electrostatic po-                                       R                                         ⳵
+tential and J with the electric field. As in the case of an                               ⫽           dr ⬘ 2 ␲ r ⬘ J s 共 r ⬘ ,t 兲    1⫹         h 共 r ⬘ ,t 兲           . 共7兲
+                                                                                               0                                          ⳵r⬘
+electric field near a sharp edge on a conductor 共e.g., a light-
+ning rod兲 the evaporation current diverges near the contact
+                                                                                 While we have assumed steady state, J s (r,t) is nonetheless
+line of the drop 共see caption for Fig. 3兲. Close to the contact
+                                                                                 time dependent because of its dependence on the contact
+line
+                                                                                 angle, which changes during the course of evaporation. The
+                            J s 共 r,t 兲 ⬃ 共 R⫺r 兲 ⫺␭ ,                     共5兲   velocity of the fluid can now be computed by combining
+                                                                                 Eqs. 共2兲, 共4兲, and 共6兲.
+where ␭⫽( ␲ ⫺2 ␪ c )/(2 ␲ ⫺2 ␪ c ) 关12兴 and ␪ c is the contact                       Given the velocity in the drop we can also compute the
+angle the liquid makes with the substrate. This edge en-                         growth of the ring. We use our knowledge of the initial dis-
+hancement arises from the greater probability of an evapo-                       tribution of solute, namely, that it is constant everywhere in
+PRE 62                                       CONTACT LINE DEPOSITS IN AN EVAPORATING DROP                                              759
+
+the drop at t⫽0, and compute the time it would take a packet
+of fluid to reach the contact line having started at some initial
+radial distance r o . Within this time all the solute that lay
+beyond r o becomes part of the ring. Therefore, the mass of
+solute in the ring m R (t) is
+
+           m R „t 共 r o 兲 …⫽2 ␲ c o   冕 ⬘⬘ ⬘
+                                      R
+
+                                      ro
+                                           dr r h 共 r ,t⫽0 兲 ,   共8兲
+                                                                          FIG. 5. Illustrates why v (R⫺r) must scale like J s (R⫺r). Near
+                                                                       the contact line, the compensation for liquid leaving by evaporation
+where c o is the mass of solute per unit volume of solution            through the interface must be increasingly shouldered by the inflow
+and t(r o ) is the time it takes to go from r⫽r o at time t⫽0 to       of liquid because the decrease in volume due to lowering the sur-
+r⫽R and can be calculated by integration of dr/dt⫽ v (r,t)             face becomes increasingly negligible near the contact line.
+with the initial condition that r(0)⫽r 0 . Since we have used
+the vertically averaged velocity in this formula we have im-           the particles that are at equal or lesser distance from the
+plicitly assumed that there is no vertical segregation of the          contact line will be swept into the ring by the time our par-
+solute.                                                                ticle reaches the edge so that the ring will increase in mass
+   Lastly, we can compute the distribution of the solute.              by m R ⬃(R⫺r) 2 . The time this takes is t⬃ 兰 rR dr ⬘ / v ⬃(R
+However, to do so, without resorting to a lengthier calcula-           ⫺r) ␭⫹1 . Therefore, at early times the ring grows in time as
+tion of the flow within the drop, we must assume something             a power law:
+about the vertical distribution. For simplicity we start with
+the assumption, used above, that the concentration, c(r), is a                                   m R ⬃t 2/(1⫹␭) .                     共10兲
+function solely of r 共i.e., at a given radial distance the con-
+centration is uniform throughout the liquid column兲. There-               There is also a late time regime in which the growth of the
+fore, the equation of solute conservation reads                        ring rapidly increases and diverges. We can demonstrate this
+                                                                       divergence by using a simplified model in which the drop is
+                   ⳵           1 ⳵                                     always thin h(0,t)ⰆR. In this limit it follows that ␭ is nearly
+                      共 ch 兲 ⫹      共 rch v 兲 ⫽0,                共9兲   constant because the contact angle does not vary much. For
+                   ⳵t          r ⳵r
+                                                                       example, for a drop starting with a contact angle of 15°, ␭
+where c is assumed to be independent of z, the vertical dis-           would increase from 0.455 to 0.5, a 10% change, over the
+tance from the substrate, and the diffusion of solute has been         entire drying time. With ␭ constant it follows from Eq. 共7兲
+neglected. The mass in the ring can also be determined from            that the height of the drop decreases linearly in time,
+the difference of the mass of solute in the drop at t⫽0 and            h(0,t)⫽h(0,0)(1⫺t/t f ), where h(0,0) is the center height at
+the mass of solute left at a later time,                               t⫽0 and t f is the total drying time. In this simplified case,
+兰 R0 dr ⬘ 2 ␲ r ⬘ h(r ⬘ ,t)c(r ⬘ ,t).                                  the integration of Eq. 共8兲 can be done because the time and
+                                                                       space components are separable. This would not be the case
+                                                                       for a thick drop where ␭ is time dependent. The result for the
+                            IV. RESULTS                                thin drop limit is
+    In Sec. III we described how to compute the various
+                                                                                    m R ⫽m o 关 1⫺ 共 1⫺t/t f 兲 (1⫹␭)/2兴 2/(1⫹␭)        共11兲
+quantities 关v (r,t), m R (t), and c(r,t)] that describe the state
+of the drop. Without simplifications, these computations can           where m o is the total mass of solute present initially in the
+only be done numerically. However, the qualitative features            drop and ␭( ␪ c )⯝␭(0)⫽1/2. At early times (tⰆt f ) m R
+of the theory can be understood without recourse to numer-             ⯝t 2/(1⫹␭) as expected from Eq. 共10兲. At late times m R ⫺m o
+ics. In this section we will highlight these features.                 ⯝(t f ⫺t) (1⫹␭)/2, which implies that the growth of the ring is
+    The velocity diverges near the edge of the drop and to-            divergent: dm R /dt⯝1/(t f ⫺t) 1/4. It is this final divergence
+wards the end of the drying time. These qualitative features           that is responsible for the observed 100% transfer of the
+can be deduced directly from Eqs. 共2兲 and 共5兲. Near the edge           solute to the edge. For a thick drop, where the contact angle
+h⯝(R⫺r), so that the contribution of the ⳵ t h term to Eq. 共2兲         varies appreciably with time as the evaporation takes place,
+is negligible in comparison with the J s term and integration          the late time result must be obtained numerically. However,
+yields v ⬃(R⫺r) ⫺␭ . What is happening physically is that              the early time results, before the contact angle changes be-
+the change of volume of the wedge near the edge 共see Fig. 5兲           come important, are the same as described above.
+becomes increasingly smaller as the contact line is ap-
+proached and therefore the outgoing vapor must be matched                              V. EXPERIMENTAL RESULTS
+by an equally strong in flow of liquid. In addition, as the
+height of the wedge decreases the amount of liquid entering                We studied a dilute colloidal suspension of surfactant-
+the wedge will not vary by much over the drying time be-               free, charge-stabilized, polystyrene microspheres in water.
+cause the amount of liquid removed from the surface of the             The mass vs time, shown in Fig. 6共a兲 for drops of various
+wedge is almost constant. Therefore, h v s must remain con-            sizes, is to good approximation linear in time and the evapo-
+stant so that v s ⬃1/h and diverges as the height goes to zero         ration rate rapidly stabilizes to its steady-state value. Thus,
+at the end of the drying.                                              the assumption that we can neglect the time dependence in
+    The ring grows initially as a power law in time. To see            the diffusion equation 共4兲 and that h(0,t)⫽h(0,0)(1⫺t/t f )
+this, consider a particle at a distance R⫺r from the edge. All         is supported by data in Fig. 6共a兲.
+760                                                   ROBERT D. DEEGAN et al.                                                        PRE 62
+
+
+
+
+                                                                          FIG. 7. Plot of the position of the interface above the substrate
+                                                                      vs distance from center in units of pixels. The data are taken at
+                                                                      equal intervals of time. The solid lines running through the data are
+                                                                      fits to a circular profile with the same value of R and t f used for all
+                                                                      fits.
+
+                                                                      their vapor fields overlap and there is less evaporation, hence
+                                                                      less deposition, in the region of greatest proximity 关see Fig.
+                                                                      4共c兲兴.
+                                                                          By photographing the drop from the side, we measured
+                                                                      the shape of the interface at various times. These data are
+                                                                      plotted in Fig. 7 for several equally spaced intervals in time.
+                                                                      The solid lines running through the data are fits to Eq. 共3兲
+    FIG. 6. 共a兲 The mass of the drop M vs time t. 共b兲 The rate of     using the same parameters R and t f for all fits. Given the
+mass loss by evaporation, dM /dt, normalized to 0% relative hu-       good agreement with the data, our assumption of Eq. 共3兲
+midity and 20 °C vs the radius of the drop. The data is well fit by   appears reasonable.
+the form ␣ R indicating that the evaporation rate is diffusion lim-       Another feature demonstrated by the data in Fig. 7, is the
+ited. The fitting parameter ␣ ⫽16.1⫾0.4 g/cm s is in excellent        duration of the pinning. A drop of pure liquid 共i.e., without
+agreement with the value of 16.5 g/cm s, calculated from Eq. 共A2兲.    solid components兲 drying on a substrate is thought to evolve
+                                                                      in two distinct modes: an initial pinned phase, in which the
+    By extracting the slope of these plots 共and others not            base of the drop stays constant and the contact angle de-
+shown兲 we can make a plot of evaporation rate vs size of the          creases, followed by a second unpinned phase, in which the
+drop. Intuition might suggest that the evaporation rate should        base shrinks but the angle remains fixed 关15,16兴. Our obser-
+vary as the surface area of the drop (⬃R 2 ). While this is the       vations of ring-forming drops indicate that the second phase
+case for drops that evaporate uniformly, it is not so for             is absent so that the addition of a solid component to the
+diffusion-limited evaporation. Consider the case of a spheri-         liquid that accumulates at the contact line alters the dynamics
+cal drop evaporating. The relative humidity around the drop           of the contact line. In this sense, we believe that the drop is
+is u⫽R/r 共just like a conductor charged to a potential of 1兲,         self-pinning: the initial roughness or chemical heterogene-
+the local evaporation rate on the surface is J⫽⫺D ⳵ r u               ities of the substrate provides a foothold on which the con-
+⫽DR/R 2 , and the total evaporation rate is J⫻(area)                  tact line first sticks; the accumulation of material at the con-
+⫽4 ␲ R, which is linear in R. In general, the evaporation rate        tact line, by the process we have been discussing, then
+in the diffusion-limited regime is proportional to R 关13兴. This       apparently strengthens the pinning, and eventually takes over
+counterintuitive result arises because the rate is lessened by        as the primary source of pinning.
+the finite probability that an evaporating molecule will return           The diffusion-limited theory predicts a velocity diver-
+to the drop if it is executing a random walk. Fig. 6共b兲 dem-          gence at the contact line that depends on the contact angle.
+onstrates the rate is linear in R and indicates that the evapo-       The velocity in the fluid was measured by tracking the mo-
+ration rate is diffusion limited 关14兴.                                tion of 1-␮ microspheres in a drying drop, a small fraction of
+    Given that the evaporation of our experimental drops is           which were fluorescent. A region extending two-thirds of the
+diffusion limited, we can immediately surmise some general            way out from the center of the drop up to the contact line
+qualitative features about the edge deposition process. For an        was imaged by fluorescent microscopy and recorded on vid-
+oddly shaped drop, such as the one that resulted in the depo-         eotape. At roughly 80% of the drying time the depth of the
+sition pattern depicted in Fig. 4共b兲, the evaporation rate is         liquid became comparable to the depth of field of the lens
+strongest where there is the lowest density of neighboring            and particles at all depths were in focus. At this stage the
+evaporation sites. The heavy deposition at tips of the ‘‘clo-         contact angle was around 0.2 rad, and the corresponding ex-
+ver’’ in Fig. 4共b兲 arises from the strong evaporation from that       ponent for the velocity was ␭⫽0.47⫾0.01. Several two-sec
+location. Also, when two drops are placed next to each other,         sequences of images were digitized at 6 Hz and processed
+PRE 62                                 CONTACT LINE DEPOSITS IN AN EVAPORATING DROP                                                         761
+
+
+
+
+    FIG. 8. The log of the velocity of solute v vs the log of the
+distance from the contact line, R⫺r. The solid line is the best fit to
+a power law and yields an exponent of 0.54.
+
+using image analysis algorithms for tracking particles 关17兴.
+The velocities were binned on a logarithmic scale and plotted
+vs log10(R⫺r) in Fig 8. We measured an exponent of 0.54
+⫾0.06 共the uncertainty arises from ⫾5 ␮ uncertainty in the
+position of the contact line兲, which is within error of the
+predicted value of 0.47⫾0.01.                                                FIG. 9. Photographs of the resulting deposit left by three iden-
+     Several morphological features of the deposition from a             tical drops dried under different conditions are shown in the left
+drying drop can be appreciated from Eq. 共10兲. Three identi-              column. The first was allowed to evaporate normally. The second
+cal drops were prepared. The first was allowed to evaporate              was mounted on a pedestal and surrounded by a bath of water such
+normally. The second was mounted on a pedestal and sur-                  that the level of the bath coincided with the base of the drop. In this
+rounded by a bath of water such that the level of the bath               case, the evaporation rate is to good approximation spatially uni-
+coincided with the base of the drop. In this case, the evapo-            form. The third drop was surrounded by a chamber with a small
+ration rate is to good spatially uniform approximation. The              hole above the center of the drop so that evaporation primarily
+third drop was surrounded by a chamber with a small hole                 occurred at the center. The radius of the initial drop was approxi-
+above the center of the drop so that evaporation primarily               mately 4 mm. The evaporation rate is plotted schematically in the
+occurred at the center. The results of the experiment are                right column. As discussed in the text, the first drop has a singular
+                                                                         profile, the second drop has a uniform profile, and the third has a
+shown in Fig. 9. The first and second drop produced ringlike
+                                                                         profile that is largest at the center and goes to zero at the edge. The
+deposits, whereas the third produced a uniform deposit. As is
+                                                                         second curve 共dashed line兲 in the right column represents the
+shown schematically to the right of each picture in Fig. 9, the
+                                                                         change of the interface height. When the change of the interface
+evaporation rates of drops 1 and 2 differ from the profile of            height is different from the evaporation profile, a ring is produced
+the drop and, therefore according to Eq. 共2兲, give rise to a             as in the first and second drop. However, if profiles are similar then
+nonzero velocity that is able to rearrange the mass within the           a uniform deposit is formed. Also note the difference in the ring’s
+drop. However, the third drop had an evaporation profile that            thickness in 共a兲 and 共b兲.
+was qualitatively similar to the profile of the drop. This pro-
+duced little redistribution of the solute.                                  Using the same experimental setup as we used to measure
+     The difference in the thickness of the rings of drop 1 and          the velocity, we counted the total number of microspheres
+2 can also be accounted for qualitatively by our theory. The             arriving at the contact line at early times. This data is plotted
+theory predicts that the first ring will grow at an early time as        in Fig. 10共a兲. The solid curve overlaying the data is a one-
+t 2/(1⫹␭) and that the second ring will grow as t 2 关because             parameter fit to Eq. 共10兲 with the exponent determined from
+J s (r,t)⫽J o is constant and therefore ␭⫽0]. Since the two              the measured contact angle. The prefactor to Eq. 共10兲 is
+curves must tend towards the same value at the end of the
+drying 共i.e., all the mass must be transferred兲 the initial
+growth rate must be larger for the singular evaporation case.
+The inner edge of the ring can be considered as a solid-liquid                              2       冉
+                                                                                      l ␾ N tan ␪ c 共 dV/dt 兲共 1⫹␭ 兲
+                                                                                                        2 ␭ ␲ R 2⫺␭ tan ␪ c
+                                                                                                                              冊   2/(1⫹␭)
+
+                                                                                                                                            共12兲
+
+interface that moves inward as material arrives. The propa-
+gation velocity of the interface is inversely proportional to            where l is the length of the contact line observed, ␾ N is the
+the height of the liquid surface there since the deposited ma-           number of microspheres per unit volume, and dV/dt is the
+terial piles up to height h at that point 共i.e., the solute piles up     evaporation rate of the drop in units of volume per unit time,
+to the maximum height allowed by the liquid surface兲. The                which can be approximated by V/t f , where V is the initial
+height is frozen in by the solute accumulated at earlier times;          mass of the drop and t f is the total drying time. Despite the
+a faster initial growth rate leads to a freezing in of a larger          excellent fit to the expected power law there is a discrepancy
+height. Therefore the interface velocity is smaller and thinner          in the value of the prefactor: given the parameters of our
+rings are grown.                                                         experiment, the predicted value of the prefactor is 3.5 but the
+762                                                          ROBERT D. DEEGAN et al.                                                       PRE 62
+
+
+
+
+                                                                                  FIG. 11. Intensity of light, I(r,t), for various times from a drop
+                                                                              containing flourescent microspheres vs the scaled radius r/R. The
+                                                                              intensity of light is proportional to h(r,t)c(r,t) and the factor of
+                                                                              proportionality is determined by comparing I(r,0) with
+                                                                              h(r,0)c(r,0). The solid lines are curves numerically calculated
+                                                                              from Eq. 共9兲 and converted into intensity curves using the propor-
+                                                                              tionality factor. The systematic bulge around r̃⯝0.8 corresponds to
+                                                                              an unanticipated congregation of solute on the surface of the drop.
+                                                                              The growth of the ring can be seen in the inset.
+
+                                                                              rate at early times 共power-law behavior兲 followed by a late-
+                                                                              time surge in the growth rate. The fit accounts well for the
+                                                                              early time behavior, as it did in Fig. 10共a兲, however, the
+                                                                              theory fails to predict a late-time surge as great as the one
+                                                                              seen experimentally. If we force the theory curve to termi-
+                                                                              nate at the same point in the (N,t) plane as the data, then the
+     FIG. 10. 共a兲 The number of microspheres 共N兲 arriving at a sec-           theory curve will be offset above the data by a multiplicative
+tion of the contact line of length l vs time t. For this particular run       factor, which for this data set is about 2. This is in agreement
+t f ⫽326 s, ␾ N ⫽5.4⫻106 mm⫺3 , l ⫽21 ␮ m, R⫽2.08 mm, and                     with the 50% shortfall we found above. To summarize, the
+␪ c ⫽0.26 rad. The solid line is a fit to N⫽N p (t/t f ) 1.38, which yields   experimental data shows and the theory predicts a complete
+a value of 1.7 for N p . As elaborated on in 关11兴, the N o and t o are        transfer of the solute to the contact line, however, the theory
+adjustments to compensate for the transients as the evaporation rate
+                                                                              predicts that the material arrives at the contact line earlier
+decays to its steady-state value. For this plot, N o was set to 2 and t 0
+                                                                              than it actually does.
+was set to 2. 共b兲 N vs t measured throughout the drying time. 共c兲
+                                                                                 The mass distribution of solute was measured throughout
+Shows a blow up of the late-time behavior 共note change to linear
+scale兲.                                                                       the drying time. A 1- ␮ l drop of 0.1-␮ m fluorescent micro-
+                                                                              spheres at 10⫺4 volume fraction was placed on a microscope
+fit in Fig. 10共a兲 gives a value of 1.7. Therefore, at early times             coverslip, isolated from ambient light sources and air cur-
+only about 50% of expected solute is reaching the edge.                       rents, and imaged using fluorescent video microscopy. The
+    Figure 10共b兲 shows data for the growth of the ring                        intensity of fluorescent light, I(r,t), was calibrated and
+throughout the drying time. Superimposed on the data is a                     found to be proportional to the number of particles present.
+one-parameter fit of the data to a curve obtained by numeri-                  A representative set of results for I(r,t) is shown in Fig. 11
+cal integration of Eq. 共11兲. The theoretical curve is as ex-                  for the drop at several stages of evaporation. The solid lines
+pected from the above analysis: a steadily increasing growth                  are the profiles for the same reduced time, t/t f , calculated by
+PRE 62                                CONTACT LINE DEPOSITS IN AN EVAPORATING DROP                                                 763
+
+                                                                       being the point of least evaporative heat loss, because it is
+                                                                       furthest from the substrate, which is the drop’s primary heat
+                                                                       source. Surface tension decreases with rising temperature,
+                                                                       and therefore the surface tension would be greatest at the
+                                                                       pole of the drop. This gradient would drive a radially inward
+                                                                       surface flow. However, it is difficult to obtain a quantitative
+                                                                       prediction of the flow speed because there are a number of
+   FIG. 12. 共a兲 The surface excess layer of solute revealed by drag-   additional effects of unknown strength—such as surface
+ging a wire through the drop. The radius of the drop was approxi-      pressure due to an adsorbed surfactant or solute, and surface
+mately 2 mm. 共b兲 Circulation pattern in drop due to temperature        viscosity in the presence of adsorbed molecules—that tend to
+driven surface flow.                                                   counteract Marangoni flows.
+                                                                           Nonetheless, the phenomena we observe in the drop are
+numerical integration of Eq. 共9兲.                                      qualitatively in agreement with what is expected given the
+   Comparison of the calculated curves with the data sug-              temperature distribution. We expect and observe an inward
+gests the presence of an extra solute around r⯝0.8R. The               flow. We also expect that there will be a stagnation point
+effect is more pronounced in drops with larger-sized micro-            beyond which the surface flow will be outward. This reversal
+spheres where we observe directly a layer of excess material           of direction would occur at the radial point at which the drag
+as shown in Fig. 12共a兲. The layer responds to mechanical               on the surface from an underlying liquid, which is diverging
+probing with a needle as though it were a solid film; it resists       with the velocity as the contact line is approached, over-
+shear and it can be fractured. Identifying the surface layer           comes the oppositely directed surface tension gradient 关see
+with the excess density in Fig. 11, we estimate from the               Fig. 12共b兲兴. We observe such a stagnation point. Further-
+integrated difference between the observed and theoretical             more, as the drop dries we expect that this point will move
+profile that the surface layer accounts for 10% of the total           towards the center of the drop because the overall scale of
+solute mass in the drop. We observe that the surface cap               the bulk flow velocity, and hence the drag on the surface,
+grows at the expense of the ring as the solute is rerouted back        increases as the height of the drop decreases. The ultimate
+to the center by a inward surface flow. At late times the              dispersal of the surface cap observed experimentally is con-
+surface cap breaks up and the particles in it are dragged to           sistent with this scenario.
+the contact line.                                                          Given the 50% shortfall measured for the ring growth, it
+                                                                       is appropriate to question the success of our theory. The
+                                                                       pragmatic answer is that the theory is an increasingly useful,
+                        VI. DISCUSSION                                 predictive tool in the limit of small solute particles. The ring
+   Additional effects not accounted for in the theory can              growth measurement was done with 1-␮ m particles and the
+modify the deposition significantly. Among these are vertical          theory could account for 50% of the observed behavior. For
+mixing, viscous stresses, effects of solute interaction, diffu-        the concentration measurement 0.1-␮ m particles were used
+sion, sedimentation, and Marangoni effects. A homogeneous              and accuracy of the theory improved significantly. For a sol-
+vertical distribution of solute was assumed for Eq. 共9兲, which         ute of molecular size there is no discernible stratification as
+is equivalent to assuming that vertical mixing is vigorous. It         is seen in drops of 1-␮ m-sized microspheres 共Fig. 12兲. An-
+is unlikely that this is physically realized, so that the theory       other answer is that our theory captures the essential mecha-
+would need to be modified to include stratification effects.           nism for ring formation and that the understanding achieved
+Viscous stresses may in principle perturb the drop away from           through it is not diminished by the presence of other types of
+the spherical-cap shape we assumed. As the velocity di-                flows that ultimately do not alter the fact that the 100% of
+verges near the edge so does the viscous term in Navier-               the solute is transferred to the edge.
+Stokes equation (ⵜ 2 v ⬃ ⳵ z2 v ⬃ v /h 2 ) so that at some finite
+distance from the edge the surface of the drop will be dis-                                 VII. CONCLUSION
+torted. For a low viscosity liquids, such as water, this length
+scale is insignificant. However, for higher viscosity liquids it          Despite its shortcomings, our theory is a useful tool for
+may become a significant fraction of the radius. For a more            understanding and predicting the ring-formation process. It
+concentrated solution the viscosity of the fluid is altered and        accounts for the widespread occurrence of solute rings, be-
+the physical dimensions of the ring may be large. Both of              cause few ingredients are required—a weakly pinning sub-
+these effects may distort the shape of the drop. If the size of        strate and evaporation—and these ingredients occur com-
+the solute particles is small, diffusive currents become com-          monly; it accounts in a natural way for nearly complete
+parable to the advective currents and Eq. 共9兲 would need to            transfer of the solute to the periphery; and it indicates how
+be modified. Finally, if the size of the solute particles be-          manipulating the vapor field around the drop provides a
+comes too large, sedimentation of the solute will affect the           means of controlling the deposition process.
+amount of material arriving at the edge. This may account                 The potential for controlling deposition on a surface using
+for some of the shortfall discussed earlier. These effects pro-        this contact line deposition remains virtually unexplored.
+vide additional avenues to be explored in surface deposition           Two aspects seem particularly promising. On the applied
+processes.                                                             side, this mechanism provides a means of concentrating a
+   We believe that Marangoni flows are a significant factor            deposit into fine lines, which may rival or exceed what is
+in our experiments. For a water drop drying on a glass sub-            currently possible using lithographic or etching processes.
+strate the apex of the drop ought to be coolest, despite it            Such lines can be useful for exploring electronic quantum
+764                                                      ROBERT D. DEEGAN et al.                                                       PRE 62
+
+confinement or for writing information at high density.
+Achieving narrow deposits requires increasing dilution of the
+depositing solute. Thus we are led to explore contact-line
+deposition when the solute becomes more and more dilute.
+On the fundamental side, our mechanism seems to rely on a
+mutual reinforcement between contact-line pinning and
+deposition. This reinforcement appears crucial to the ring-
+forming process, but has yet to be explored. This reinforce-
+ment must weaken, and ultimately fail, as the solute is di-
+luted. The mechanism of this failure would seem to have
+widespread implication of its own. Here too, the regime of
+interest is the regime of highly dilute solutes. Our studies of
+this regime are in progress.
+
+                    ACKNOWLEDGMENTS                                         FIG. 13. The value of J s calculated with the full analytic form
+   We thank H. Li, X. Shi, and M. Baildon for their early               compared to the approximate form. The two curves are approxi-
+contributions to this project; J. Crocker, D. Grier, and A.             mately equal. As is shown in the inset, the upper bound on the
+Marcus for sharing their expertise, their image analysis code,          difference is 10%.
+and their facilities; and S. Garoff, L. Mahadevan, S. Esipov,
+R. Leheny, D. Mueth, E. Ehrichs, J. Knight, S. Blanton, N.              where P ⫺1/2⫹ı ␶ (x) are Legendre functions of the first kind, ␣
+Menon, J. Cina, L. Kadanoff, T. Halsey, and H. Zhou for                 and ␤ are toroidal coordinates in which toroidal surfaces are
+valuable discussions and suggestions. This work was sup-                labeled with ␣ and spherical surfaces with ␤ , and the two
+ported by NSF Grant No. DMR-9410478 and the MRSEC                       surfaces are at ␤ 1 ⫽3 ␲ ⫺ ␪ c and ␤ 2 ⫽ ␲ ⫹ ␪ c . Since we are
+Program of the NSF under Grant No. NSF DMR-9808595.                     interested in the evaporation at the surface we calculate J
+                                                                        ⫽⫺Dⵜu normal to the surface:
+  APPENDIX: THE SOLUTION TO THE BOUNDARY                                             J s ⫽D 共 cosh ␣ ⫹cos ␤ 兲 ⳵ ␤ u 兩 ␤ ⫽3 ␲ ⫺ ␪ c
+ VALUE PROBLEM OF A LENS-SHAPED CONDUCTOR
+
+   The problem of a spherical cap on an impermeable sub-
+strate can be replaced by the problem of a lens 共as shown in
+                                                                                                           冋
+                                                                                        ⫽⫺D 共 u s ⫺u ⬁ 兲 sin共 ␪ c 兲 /2⫹ 冑2 共 x
+
+
+                                                                                                           冕 ␶
+Fig. 3兲 in free space. The general solution for the electro-                                                ⬁
+static potential of a charged conductor with a shape defined                              ⫹cos ␪ c 兲 3/2        d P ⫺1/2⫹ı ␶ 共 x 兲 ␶
+by two intersecting spheres is given in Ref. 关18兴. This solu-                                              0
+
+
+
+                                                                                                                            册
+tion for our specific problem 共translated into the language of
+diffusion兲 is                                                                                 cosh ␪ c ␶ tanh共 ␲ ⫺ ␪ c 兲 ␶
+                                                                                          ⫻                                ,             共A2兲
+                                                                                                       cosh ␲ ␶
+
+         u 共 ␣ , ␤ 兲 ⫽u ⬁ ⫹ 共 u s ⫺u ⬁ 兲 冑2 共 cosh ␣ ⫺cos ␤ 兲           where r⫽R 冑1⫺x 2 /(x⫹cos ␪c) where R is the radius of the
+
+                        冕 ␶
+                                                                        drop and x is a parameter ranging from 0 to 1.
+                          ⬁
+                    ⫻         d P ⫺1/2⫹ı ␶ 共 cosh ␣ 兲                      The value of Eq. 共A2兲 was computed numerically and
+                         0                                              compared to the approximate form given in Eq. 共6兲. In Fig.
+                                                                        13 both J exact and J approximate are plotted. The inset is a
+                        cosh ␪ c ␶ cosh共 2 ␲ ⫺ ␤ 兲 ␶                    plot of the percent difference between the two Js; as can be
+                    ⫻                                ,          共A1兲
+                         cosh ␲ ␶ cosh共 ␲ ⫺ ␪ c 兲 ␶                     seen the error is no greater than 10%.
+
+
+
+
+ 关1兴 N. D. Denkov, O. D. Velev, P. A. Kralchevsky, I. B. Ivanov,             Winnik, and M. W. Urban 共American Chemical Society,
+     H. Yoshimura, and K. Nagayama, Langmuir 8, 3183 共1992兲.                 Washington, D.C., 1996兲, p. 419.
+ 关2兴 A. S. Dimitrov, C. D. Dushkin, H. Yoshimura, and K. Na-             关9兴 E. Adachi, A. S. Dimitro, and K. Nagayama, Langmuir 11,
+     gayama, Langmuir 10, 432 共1994兲.                                        1057 共1995兲.
+ 关3兴 T. Ondarçuhu and C. Joachim, Europhys. Lett. 42, 215 共1998兲.      关10兴 J. Conway, H. Korns, and M. R. Fisch, Langmuir 13, 426
+ 关4兴 J. Boneberg, F. Burmeister, C. Shäfle, P. Leiderer, D. Reim, A.        共1997兲.
+     Fery, and S. Herminghaus, Langmuir 13, 7080 共1997兲.                关11兴 R. D. Deegan, O. Bakajin, T. F. Dupont, G. Huber, S. R.
+ 关5兴 A. B. El Bediwi, W. J. Kulnis, Y. Luo, D. Woodland, and W.              Nagel, and T. A. Witten, Nature 共London兲 389, 827 共1997兲.
+     N. Unertl, Mater. Res. Soc. Symp. Proc. 372, 277 共1995兲.           关12兴 J. D. Jackson, Classical Electrodynamics 1st ed. 共Wiley, New
+ 关6兴 F. Parisse and C. Allain, J. Phys. II 6, 1111 共1996兲.                   York, 1962兲.
+ 关7兴 F. Parisse and C. Allain, Langmuir 13, 3598 共1996兲.                关13兴 J. T. Davies and E. K. Rideal, Interfacial Phenomenon 共Aca-
+ 关8兴 E. Adachi, A. S. Dimitro, and K. Nagayama, in Film Forma-               demic Press, New York, 1963兲.
+     tion in Waterborne Coatings, edited by T. Provder, M. A.           关14兴 This is a well-known result. For example, see K. Histek et al.,
+PRE 62                           CONTACT LINE DEPOSITS IN AN EVAPORATING DROP                                                765
+
+     J. Appl. Phys. 73, 7395 共1993兲.                           关17兴 J. C. Crocker and D. G. Grier, J. Colloid Interface Sci. 179,
+关15兴 C. Bourgès-Monnier and M. E. R. Shanahan, Langmuir 11,        298 共1996兲.
+     2820 共1995兲.                                              关18兴 N. N. Lebedev, Special Functions and Their Applications
+关16兴 M. E. R. Shanahan, Langmuir 11, 1041 共1995兲.                   共Prentice-Hall, Englewood Cliffs, NJ, 1965兲.
+

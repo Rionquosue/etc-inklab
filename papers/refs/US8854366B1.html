@@ -1,0 +1,2668 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>US8854366B1 - Automated geometric representation of discrete point sets 
+        - Google Patents</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <meta name="referrer" content="origin-when-crossorigin">
+    <link rel="canonical" href="https://patents.google.com/patent/US8854366B1/en">
+    <meta name="description" content="
+     A system and method of creating a smooth analytical representation of a geometry using a discrete set of points. A meshfree representation of the geometry is generated. The representation includes a set of points. A starting point and an edge length range are then used to generate a set of vertices from the set of points. The vertices are used to generate a coarse mesh, which, in turn, is used to generate a Reproducing Kernel Element Method (RKEM) representation of the geometry. The points of the meshfree representation that were not included in the set of vertices are then applied to the RKEM representation. The quality of the RKEM representation is assessed and compared to a predetermined standard. Additional sets of vertices from the meshfree representation are generated repeatedly and all remaining operations are repeated until the quality of the RKEM at least meets the predetermined standard. This provides a smooth, analytical RKEM representation of the geometry. 
+   
+   ">
+    <meta name="DC.type" content="patent">
+    <meta name="DC.title" content="Automated geometric representation of discrete point sets 
+       ">
+    <meta name="DC.date" content="2011-03-24" scheme="dateSubmitted">
+    <meta name="DC.description" content="
+     A system and method of creating a smooth analytical representation of a geometry using a discrete set of points. A meshfree representation of the geometry is generated. The representation includes a set of points. A starting point and an edge length range are then used to generate a set of vertices from the set of points. The vertices are used to generate a coarse mesh, which, in turn, is used to generate a Reproducing Kernel Element Method (RKEM) representation of the geometry. The points of the meshfree representation that were not included in the set of vertices are then applied to the RKEM representation. The quality of the RKEM representation is assessed and compared to a predetermined standard. Additional sets of vertices from the meshfree representation are generated repeatedly and all remaining operations are repeated until the quality of the RKEM at least meets the predetermined standard. This provides a smooth, analytical RKEM representation of the geometry. 
+   
+   ">
+    <meta name="citation_patent_application_number" content="US:13/071,156">
+    <meta name="citation_pdf_url" content="https://patentimages.storage.googleapis.com/07/41/88/89ef3c59a1d9c5/US8854366.pdf">
+    <meta name="citation_patent_number" content="US:8854366">
+    <meta name="DC.date" content="2014-10-07" scheme="issue">
+    <meta name="DC.contributor" content="Daniel C. Simkins, Jr." scheme="inventor">
+    <meta name="DC.contributor" content="Nathaniel Collier" scheme="inventor">
+    <meta name="DC.contributor" content="University of South Florida St. Petersburg" scheme="assignee">
+    <meta name="DC.relation" content="US:20020025074:A1" scheme="references">
+    <meta name="DC.relation" content="US:6570568" scheme="references">
+    <meta name="DC.relation" content="US:7324103" scheme="references">
+    <meta name="DC.relation" content="US:20040197017:A1" scheme="references">
+    <meta name="DC.relation" content="US:20120095738:A1" scheme="references">
+    <meta name="citation_reference" content="Collier, N. O. 2009. The quasi-uniformity condition and three-dimensional geometry representation as it applies to the reproducing kernel element method. Theses and Dissertations. Paper 1904. http://scholarcommons.usf.edu/etd/1904." scheme="references">
+    <meta name="citation_reference" content="Li, S.; Lu, H.; Han, W.; Liu, W. K.; Simkins Jr., D. C. 2004. Reproducing Kernel Element Method: Part II. Globally Conforming Im /Cn Hierarchies. Computer Methods in Applied Mechanics and Engineering. 193:953-987." scheme="references">
+    <meta name="citation_reference" content="Liu, W. K.; Han, W.; Lu, H.; Li, S.; Cao, J. 2004. Reproducing Kernel Element Method: Part I. Theoretical Formulation. Computer Methods in Applied Mechanics and Engineering. 193:933-951." scheme="references">
+    <meta name="citation_reference" content="Lu, H.; Li, S.; Simkins Jr., D. C.; Liu, W. K.; Cao, J. 2004. Reproducing Kernel Element Method: Part III. Generalized Enrichment and Applications. Computer Methods in Applied Mechanics and Engineering. 193:989-1011." scheme="references">
+    <meta name="citation_reference" content="Simkins Jr., D. C.; Collier, N.; Juha, M.; Whitenack, L. B. 2008. A Framework for Studying the RKEM Representation of Discrete Point Sets. Meshfree Methods for Partial Differential Equations IV. Lecture Notes in Computational Science and Engineering. 65:301-314." scheme="references">
+    <meta name="citation_reference" content="Simkins Jr., D. C.; Kumar, A.; Collier, N.; Whitenack, L. B. May 24, 2007. Geometry representation, modification and iterative design using RKEM. Comput. Methods Appl. Mech. Engrg. 196:4304-4320." scheme="references">
+    <meta name="citation_reference" content="Simkins Jr., D. C.; Li, S.; Lu, H.; Liu, W. K. 2004. Reproducing Kernel Element Method: Part IV. Globally Compatible Cn (n&gt;=1) triangular hierarchy. Computer Methods in Applied Mechanics and Engineering. 193:1013-1034." scheme="references">
+    <meta name="citation_reference" content="Simkins Jr., D. C.; Li, S.; Lu, H.; Liu, W. K. 2004. Reproducing Kernel Element Method: Part IV. Globally Compatible Cn (n≧1) triangular hierarchy. Computer Methods in Applied Mechanics and Engineering. 193:1013-1034." scheme="references">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,400italic,500,500italic,700">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Product+Sans">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700">
+
+    <style>
+      
+      #gb { position: absolute; top: 6px; left: auto; right: 0; width: auto; min-width: 135px !important; }   
+      body { transition: none; }
+    </style>
+    <script></script>
+
+    <script>
+      window.version = 'patent-search.search_20261106_RC00';
+
+      function sendFeedback() {
+        userfeedback.api.startFeedback({
+          'productId': '713680',
+          'bucket': 'patent-search-web',
+          'productVersion': window.version,
+        });
+      }
+
+      window.experiments = {};
+      window.experiments.patentCountries = "ae,ag,al,am,ao,ap,ar,at,au,aw,az,ba,bb,bd,be,bf,bg,bh,bj,bn,bo,br,bw,bx,by,bz,ca,cf,cg,ch,ci,cl,cm,cn,co,cr,cs,cu,cy,cz,dd,de,dj,dk,dm,do,dz,ea,ec,ee,eg,em,ep,es,fi,fr,ga,gb,gc,gd,ge,gh,gm,gn,gq,gr,gt,gw,hk,hn,hr,hu,ib,id,ie,il,in,ir,is,it,jo,jp,ke,kg,kh,km,kn,kp,kr,kw,kz,la,lc,li,lk,lr,ls,lt,lu,lv,ly,ma,mc,md,me,mg,mk,ml,mn,mo,mr,mt,mw,mx,my,mz,na,ne,ng,ni,nl,no,nz,oa,om,pa,pe,pg,ph,pl,pt,py,qa,ro,rs,ru,rw,sa,sc,sd,se,sg,si,sk,sl,sm,sn,st,su,sv,sy,sz,td,tg,th,tj,tm,tn,tr,tt,tw,tz,ua,ug,us,uy,uz,vc,ve,vn,wo,yu,za,zm,zw";
+      
+      
+      window.experiments.keywordWizard = true;
+      
+      
+      
+      window.experiments.definitions = true;
+      window.experiments.plogs = true;
+
+      window.Polymer = {
+        dom: 'shady',
+        lazyRegister: true,
+      };
+    </script>
+
+    <script src="//www.gstatic.com/patent-search/frontend/patent-search.search_20261106_RC00/scs/compiled_dir/webcomponentsjs/webcomponents-lite.min.js"></script>
+    <link rel="import" href="//www.gstatic.com/patent-search/frontend/patent-search.search_20261106_RC00/scs/compiled_dir/search-app-vulcanized.html">
+  </head>
+  <body unresolved>
+    
+    
+    <script></script>
+    <script src="//www.gstatic.com/patent-search/frontend/patent-search.search_20261106_RC00/scs/compiled_dir/search-app-vulcanized.js"></script>
+    <search-app>
+      
+      
+
+      <article class="result" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <h1 itemprop="pageTitle">US8854366B1 - Automated geometric representation of discrete point sets 
+        - Google Patents</h1>
+  <span itemprop="title">Automated geometric representation of discrete point sets 
+       </span>
+
+  <meta itemprop="type" content="patent">
+  <a href="https://patentimages.storage.googleapis.com/07/41/88/89ef3c59a1d9c5/US8854366.pdf" itemprop="pdfLink">Download PDF</a>
+  <h2>Info</h2>
+
+  <dl>
+    <dt>Publication number</dt>
+    <dd itemprop="publicationNumber">US8854366B1</dd>
+    <meta itemprop="numberWithoutCodes" content="8854366">
+    <meta itemprop="kindCode" content="B1">
+    <meta itemprop="publicationDescription" content="Patent ( no pre-grant publication)">
+    <span>US8854366B1</span>
+    <span>US13/071,156</span>
+    <span>US201113071156A</span>
+    <span>US8854366B1</span>
+    <span>US 8854366 B1</span>
+    <span>US8854366 B1</span>
+    <span>US 8854366B1</span>
+    <span>  </span>
+    <span> </span>
+    <span> </span>
+    <span>US 201113071156 A</span>
+    <span>US201113071156 A</span>
+    <span>US 201113071156A</span>
+    <span>US 8854366 B1</span>
+    <span>US8854366 B1</span>
+    <span>US 8854366B1</span>
+
+    <dt>Authority</dt>
+    <dd itemprop="countryCode">US</dd>
+    <dd itemprop="countryName">United States</dd>
+
+    <dt>Prior art keywords</dt>
+    <dd itemprop="priorArtKeywords" repeat>points</dd>
+    <dd itemprop="priorArtKeywords" repeat>representation</dd>
+    <dd itemprop="priorArtKeywords" repeat>geometry</dd>
+    <dd itemprop="priorArtKeywords" repeat>surface point</dd>
+    <dd itemprop="priorArtKeywords" repeat>meshfree</dd>
+
+    <dt>Prior art date</dt>
+    <dd><time itemprop="priorArtDate" datetime="2010-03-24">2010-03-24</time></dd>
+
+    <dt>Legal status (The legal status is an assumption and is not a legal conclusion. Google has not performed a legal analysis and makes no representation as to the accuracy of the status listed.)</dt>
+    <dd itemprop="legalStatusIfi" itemscope>
+      <span itemprop="status">Expired - Fee Related</span>, expires <time itemprop="expiration" datetime="2033-07-25">2033-07-25</time>
+    </dd>
+  </dl>
+
+  <dt>Application number</dt>
+  <dd itemprop="applicationNumber">US13/071,156</dd>
+
+  
+
+  
+
+  <dt>Inventor</dt>
+  <dd itemprop="inventor" repeat>Daniel C. Simkins, Jr.</dd>
+  <dd itemprop="inventor" repeat>Nathaniel Collier</dd>
+
+  <dt>Current Assignee (The listed assignees may be inaccurate. Google has not performed a legal analysis and makes no representation or warranty as to the accuracy of the list.)</dt>
+  <dd itemprop="assigneeCurrent" repeat>
+    University of South Florida St. Petersburg
+  </dd>
+
+  <dt>Original Assignee</dt>
+  <dd itemprop="assigneeOriginal" repeat>University of South Florida St. Petersburg</dd>
+
+  <dt>Priority date (The priority date is an assumption and is not a legal conclusion. Google has not performed a legal analysis and makes no representation as to the accuracy of the date listed.)</dt>
+  <dd><time itemprop="priorityDate" datetime="2010-03-24">2010-03-24</time></dd>
+
+  <dt>Filing date</dt>
+  <dd><time itemprop="filingDate" datetime="2011-03-24">2011-03-24</time></dd>
+
+  <dt>Publication date</dt>
+  <dd><time itemprop="publicationDate" datetime="2014-10-07">2014-10-07</time></dd>
+
+  
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date" datetime="2011-03-24">2011-03-24</time>
+    <span itemprop="title">Application filed by University of South Florida St. Petersburg</span>
+    <span itemprop="type">filed</span>
+    <span itemprop="critical" content="true" bool>Critical</span>
+    
+    
+    
+    <span itemprop="assigneeSearch">University of South Florida St. Petersburg</span>
+  </dd>
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date" datetime="2011-03-24">2011-03-24</time>
+    <span itemprop="title">Priority to US13/071,156</span>
+    <span itemprop="type">priority</span>
+    <span itemprop="critical" content="true" bool>Critical</span>
+    
+    
+    <span itemprop="documentId">patent/US8854366B1/en</span>
+    
+  </dd>
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date" datetime="2011-06-03">2011-06-03</time>
+    <span itemprop="title">Assigned to UNIVERSITY OF SOUTH FLORIDA</span>
+    <span itemprop="type">reassignment</span>
+    
+    
+    
+    
+    <span itemprop="assigneeSearch">UNIVERSITY OF SOUTH FLORIDA</span>
+    <span itemprop="description" repeat>ASSIGNMENT OF ASSIGNORS INTEREST (SEE DOCUMENT FOR DETAILS).</span>
+    <span itemprop="description" repeat>Assignors: SIMKINS, DANIEL, COLLIER, NATHANIEL</span>
+  </dd>
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date" datetime="2014-10-07">2014-10-07</time>
+    <span itemprop="title">Application granted</span>
+    <span itemprop="type">granted</span>
+    <span itemprop="critical" content="true" bool>Critical</span>
+    
+    
+    
+    
+  </dd>
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date" datetime="2014-10-07">2014-10-07</time>
+    <span itemprop="title">Publication of US8854366B1</span>
+    <span itemprop="type">publication</span>
+    <span itemprop="critical" content="true" bool>Critical</span>
+    
+    
+    <span itemprop="documentId">patent/US8854366B1/en</span>
+    
+  </dd>
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date">Status</time>
+    <span itemprop="title">Expired - Fee Related</span>
+    <span itemprop="type">legal-status</span>
+    <span itemprop="critical" content="true" bool>Critical</span>
+    <span itemprop="current" content="true" bool>Current</span>
+    
+    
+    
+  </dd>
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date" datetime="2033-07-25">2033-07-25</time>
+    <span itemprop="title">Adjusted expiration</span>
+    <span itemprop="type">legal-status</span>
+    <span itemprop="critical" content="true" bool>Critical</span>
+    
+    
+    
+    
+  </dd>
+
+  <h2>Links</h2>
+  <ul>
+    
+        <li itemprop="links" itemscope repeat>
+          <meta itemprop="id" content="usptoLink">
+          <a href="https://patft.uspto.gov/netacgi/nph-Parser?Sect1=PTO1&Sect2=HITOFF&p=1&u=/netahtml/PTO/srchnum.html&r=1&f=G&l=50&d=PALL&s1=8854366.PN." itemprop="url" target="_blank"><span itemprop="text">USPTO</span></a>
+        </li>
+        <li itemprop="links" itemscope repeat>
+          <meta itemprop="id" content="usptoPatentCenterLink">
+          <a href="https://patentcenter.uspto.gov/applications/13071156" itemprop="url" target="_blank"><span itemprop="text">USPTO PatentCenter</span></a>
+        </li>
+        <li itemprop="links" itemscope repeat>
+          <meta itemprop="id" content="usptoAssignmentLink">
+          <a href="https://assignment.uspto.gov/patent/index.html#/patent/search/resultFilter?searchInput=8854366" itemprop="url" target="_blank"><span itemprop="text">USPTO Assignment</span></a>
+        </li>
+
+    <li itemprop="links" itemscope repeat>
+        <meta itemprop="id" content="espacenetLink">
+        <a href="https://worldwide.espacenet.com/publicationDetails/biblio?CC=US&amp;NR=8854366B1&amp;KC=B1&amp;FT=D" itemprop="url" target="_blank"><span itemprop="text">Espacenet</span></a>
+      </li>
+      
+
+    
+
+    <li itemprop="links" itemscope repeat>
+      <meta itemprop="id" content="globalDossierLink">
+      <a href="https://globaldossier.uspto.gov/result/application/US/13071156/1" itemprop="url" target="_blank"><span itemprop="text">Global Dossier</span></a>
+    </li>
+
+    
+
+      
+
+      
+
+      <li itemprop="links" itemscope repeat>
+        <meta itemprop="id" content="stackexchangeLink">
+        <a href="https://patents.stackexchange.com/questions/tagged/US8854366" itemprop="url"><span itemprop="text">Discuss</span></a>
+      </li>
+      
+  </ul>
+
+  
+
+  <section>
+    <h2>Images</h2>
+    <ul>
+      <li itemprop="images" itemscope repeat>
+        <img itemprop="thumbnail" src="https://patentimages.storage.googleapis.com/c0/2e/45/d0cb4ec7bed3b7/US08854366-20141007-D00000.png">
+        <meta itemprop="full" content="https://patentimages.storage.googleapis.com/50/9c/d7/0f75c7e5de563b/US08854366-20141007-D00000.png">
+        <ul>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="0">
+            <meta itemprop="id" content="300">
+            <meta itemprop="label" content="meshfree representation">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="961">
+              <meta itemprop="top" content="88">
+              <meta itemprop="right" content="1018">
+              <meta itemprop="bottom" content="115">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="0">
+            <meta itemprop="id" content="400">
+            <meta itemprop="label" content="method">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="84">
+              <meta itemprop="top" content="22">
+              <meta itemprop="right" content="144">
+              <meta itemprop="bottom" content="48">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="0">
+            <meta itemprop="id" content="410">
+            <meta itemprop="label" content="operations">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="176">
+              <meta itemprop="top" content="471">
+              <meta itemprop="right" content="237">
+              <meta itemprop="bottom" content="499">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="0">
+            <meta itemprop="id" content="500">
+            <meta itemprop="label" content="RKEM representation">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="338">
+              <meta itemprop="top" content="1724">
+              <meta itemprop="right" content="397">
+              <meta itemprop="bottom" content="1750">
+            </span>
+          </li>
+        </ul>
+      </li>
+      <li itemprop="images" itemscope repeat>
+        <img itemprop="thumbnail" src="https://patentimages.storage.googleapis.com/51/95/b9/0c602010f5ed94/US08854366-20141007-D00001.png">
+        <meta itemprop="full" content="https://patentimages.storage.googleapis.com/13/e4/2b/4f5626076a5e5e/US08854366-20141007-D00001.png">
+        <ul>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="1">
+            <meta itemprop="id" content="100">
+            <meta itemprop="label" content="geometry">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="143">
+              <meta itemprop="top" content="117">
+              <meta itemprop="right" content="220">
+              <meta itemprop="bottom" content="152">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="1">
+            <meta itemprop="id" content="200">
+            <meta itemprop="label" content="operation">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="284">
+              <meta itemprop="top" content="423">
+              <meta itemprop="right" content="367">
+              <meta itemprop="bottom" content="457">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="1">
+            <meta itemprop="id" content="300">
+            <meta itemprop="label" content="meshfree representation">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="553">
+              <meta itemprop="top" content="905">
+              <meta itemprop="right" content="634">
+              <meta itemprop="bottom" content="941">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="1">
+            <meta itemprop="id" content="400">
+            <meta itemprop="label" content="method">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="288">
+              <meta itemprop="top" content="1541">
+              <meta itemprop="right" content="372">
+              <meta itemprop="bottom" content="1578">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="1">
+            <meta itemprop="id" content="500">
+            <meta itemprop="label" content="RKEM representation">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="487">
+              <meta itemprop="top" content="2050">
+              <meta itemprop="right" content="568">
+              <meta itemprop="bottom" content="2086">
+            </span>
+          </li>
+        </ul>
+      </li>
+      <li itemprop="images" itemscope repeat>
+        <img itemprop="thumbnail" src="https://patentimages.storage.googleapis.com/55/b4/6c/beeb87b0756fd6/US08854366-20141007-D00002.png">
+        <meta itemprop="full" content="https://patentimages.storage.googleapis.com/ee/28/31/288ddf7ba1298f/US08854366-20141007-D00002.png">
+        <ul>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="2">
+            <meta itemprop="id" content="200">
+            <meta itemprop="label" content="operation">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="199">
+              <meta itemprop="top" content="125">
+              <meta itemprop="right" content="283">
+              <meta itemprop="bottom" content="158">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="2">
+            <meta itemprop="id" content="250">
+            <meta itemprop="label" content="operation">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="218">
+              <meta itemprop="top" content="1951">
+              <meta itemprop="right" content="301">
+              <meta itemprop="bottom" content="1985">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="2">
+            <meta itemprop="id" content="300">
+            <meta itemprop="label" content="meshfree representation">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="1457">
+              <meta itemprop="top" content="1564">
+              <meta itemprop="right" content="1538">
+              <meta itemprop="bottom" content="1599">
+            </span>
+          </li>
+        </ul>
+      </li>
+      <li itemprop="images" itemscope repeat>
+        <img itemprop="thumbnail" src="https://patentimages.storage.googleapis.com/9a/54/5a/ebb8c351d31205/US08854366-20141007-D00003.png">
+        <meta itemprop="full" content="https://patentimages.storage.googleapis.com/32/ee/87/9f70672a010fa5/US08854366-20141007-D00003.png">
+        <ul>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="3">
+            <meta itemprop="id" content="200">
+            <meta itemprop="label" content="operation">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="206">
+              <meta itemprop="top" content="129">
+              <meta itemprop="right" content="287">
+              <meta itemprop="bottom" content="164">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="3">
+            <meta itemprop="id" content="250">
+            <meta itemprop="label" content="operation">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="1485">
+              <meta itemprop="top" content="1646">
+              <meta itemprop="right" content="1568">
+              <meta itemprop="bottom" content="1681">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="3">
+            <meta itemprop="id" content="300">
+            <meta itemprop="label" content="meshfree representation">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="1519">
+              <meta itemprop="top" content="1187">
+              <meta itemprop="right" content="1600">
+              <meta itemprop="bottom" content="1223">
+            </span>
+          </li>
+        </ul>
+      </li>
+      <li itemprop="images" itemscope repeat>
+        <img itemprop="thumbnail" src="https://patentimages.storage.googleapis.com/f0/50/55/040952f10980b5/US08854366-20141007-D00004.png">
+        <meta itemprop="full" content="https://patentimages.storage.googleapis.com/48/33/58/36ccfcd6e37905/US08854366-20141007-D00004.png">
+        <ul>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="4">
+            <meta itemprop="id" content="300">
+            <meta itemprop="label" content="meshfree representation">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="1375">
+              <meta itemprop="top" content="190">
+              <meta itemprop="right" content="1456">
+              <meta itemprop="bottom" content="226">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="4">
+            <meta itemprop="id" content="400">
+            <meta itemprop="label" content="method">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="137">
+              <meta itemprop="top" content="95">
+              <meta itemprop="right" content="222">
+              <meta itemprop="bottom" content="131">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="4">
+            <meta itemprop="id" content="410">
+            <meta itemprop="label" content="operations">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="268">
+              <meta itemprop="top" content="729">
+              <meta itemprop="right" content="354">
+              <meta itemprop="bottom" content="768">
+            </span>
+          </li>
+          <li itemprop="callouts" itemscope repeat>
+            <meta itemprop="figurePage" content="4">
+            <meta itemprop="id" content="500">
+            <meta itemprop="label" content="RKEM representation">
+            <span itemprop="bounds" itemscope>
+              <meta itemprop="left" content="496">
+              <meta itemprop="top" content="2495">
+              <meta itemprop="right" content="578">
+              <meta itemprop="bottom" content="2531">
+            </span>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Classifications</h2>
+    <ul>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06T</span>&mdash;<span itemprop="Description">IMAGE DATA PROCESSING OR GENERATION, IN GENERAL</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06T17/00</span>&mdash;<span itemprop="Description">Three-dimensional [3D] modelling for computer graphics</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06T17/20</span>&mdash;<span itemprop="Description">Finite element generation, e.g. wire-frame surface description, tesselation</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="FirstCode" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06F</span>&mdash;<span itemprop="Description">ELECTRIC DIGITAL DATA PROCESSING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06F17/00</span>&mdash;<span itemprop="Description">Digital computing or data processing equipment or methods, specially adapted for specific functions</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06F17/10</span>&mdash;<span itemprop="Description">Complex mathematical operations</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06F17/50</span>&mdash;<span itemprop="Description"></span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06F</span>&mdash;<span itemprop="Description">ELECTRIC DIGITAL DATA PROCESSING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06F30/00</span>&mdash;<span itemprop="Description">Computer-aided design [CAD]</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06T</span>&mdash;<span itemprop="Description">IMAGE DATA PROCESSING OR GENERATION, IN GENERAL</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06T17/00</span>&mdash;<span itemprop="Description">Three-dimensional [3D] modelling for computer graphics</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06T</span>&mdash;<span itemprop="Description">IMAGE DATA PROCESSING OR GENERATION, IN GENERAL</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06T2210/00</span>&mdash;<span itemprop="Description">Indexing scheme for image generation or computer graphics</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06T2210/56</span>&mdash;<span itemprop="Description">Particle system, point based geometry or rendering</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="Additional" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  
+
+  
+
+  <section>
+    <h2>Definitions</h2>
+    <ul>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">This invention</span>
+        <span itemprop="definition">relates to systems and methods of using discrete point sets to create geometric models.</span>
+        <meta itemprop="num_attr" content="p-0003">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">a sequence of medical images representing three-dimensional objects</span>
+        <span itemprop="definition">such as a set of magnetic resonance imaging (MRI) or computed tomography (CT) scans are often segmented to form a surface point set representation of an organ, bone, or other object of interest.</span>
+        <meta itemprop="num_attr" content="p-0004">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">This point set</span>
+        <span itemprop="definition">often contains a very large number of points and significant noise or unwanted data is present.</span>
+        <meta itemprop="num_attr" content="p-0004">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">Available software</span>
+        <span itemprop="definition">can clean up the data and produce a surface triangularization; however, this often results in a very large number of polygons being created.</span>
+        <meta itemprop="num_attr" content="p-0004">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">FEA</span>
+        <span itemprop="definition">Finite Element Analysis</span>
+        <meta itemprop="num_attr" content="p-0005">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">a full volume mesh</span>
+        <span itemprop="definition">must be generated, and, for FEA, the mesh will also have certain restrictions applicable to FEA.</span>
+        <meta itemprop="num_attr" content="p-0005">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the process to convert from raw scans to an analysis-suitable representation</span>
+        <span itemprop="definition">can involve dozens of hours of tedious manual manipulations by a user. Further, if one desires to perform “what-if” analyses for different possible scenarios (e.g. possible surgeries) the geometry may be tedious to modify.</span>
+        <meta itemprop="num_attr" content="p-0005">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">Final model geometries</span>
+        <span itemprop="definition">contain a numerous amount of data, but not much information. Specially trained people must examine the images to extract the information desired (e.g. disease detection).</span>
+        <meta itemprop="num_attr" content="p-0005">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the present invention</span>
+        <span itemprop="definition">includes a method of creating a smooth analytical representation of a geometry.</span>
+        <meta itemprop="num_attr" content="p-0008">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the method</span>
+        <span itemprop="definition">begins by generating a meshfree representation of the geometry.</span>
+        <meta itemprop="num_attr" content="p-0008">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the meshfree representation</span>
+        <span itemprop="definition">includes a set of points.</span>
+        <meta itemprop="num_attr" content="p-0008">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">a set of vertices</span>
+        <span itemprop="definition">is generated from the set of points of the meshfree representation.</span>
+        <meta itemprop="num_attr" content="p-0008">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the set of vertices</span>
+        <span itemprop="definition">is used to create a coarse mesh and the coarse mesh, in turn, is used to generate a Reproducing Kernel Element Method (RKEM) representation of the geometry.</span>
+        <meta itemprop="num_attr" content="p-0008">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">RKEM</span>
+        <span itemprop="definition">Reproducing Kernel Element Method</span>
+        <meta itemprop="num_attr" content="p-0008">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the remaining points of the meshfree representation that were not included in the set of vertices</span>
+        <span itemprop="definition">are then applied to the RKEM representation.</span>
+        <meta itemprop="num_attr" content="p-0008">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the additional set of vertices</span>
+        <span itemprop="definition">may be generated by adjusting the range of the edge length.</span>
+        <meta itemprop="num_attr" content="p-0009">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the additional set of vertices</span>
+        <span itemprop="definition">may also be generated by adjusting the starting point, or a combination of both.</span>
+        <meta itemprop="num_attr" content="p-0009">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the generation of the meshfree representation of the geometry</span>
+        <span itemprop="definition">begins by providing a surface triangularization of the geometry.</span>
+        <meta itemprop="num_attr" content="p-0010">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the surface triangularization</span>
+        <span itemprop="definition">includes a set of points and triangular faces connecting the set of points.</span>
+        <meta itemprop="num_attr" content="p-0010">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the surface triangulation&#39;s set of points</span>
+        <span itemprop="definition">is modified to create a modified outer surface point set.</span>
+        <meta itemprop="num_attr" content="p-0010">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">An outward directed normal vector</span>
+        <span itemprop="definition">is identified at each surface point in the modified outer surface point set and offset points are generated.</span>
+        <meta itemprop="num_attr" content="p-0010">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the offset points</span>
+        <span itemprop="definition">are offset towards the interior of the modified outer surface point set along the outward directed normal vector by the amount of a specified wall thickness to create an interior surface point set. If any two points in the interior surface point set are closer than a predetermined distance, the two points are replaced with a third point, which has the average position of the two points.</span>
+        <meta itemprop="num_attr" content="p-0010">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the modified outer surface point set combined with the interior surface point set</span>
+        <span itemprop="definition">is the meshfree representation of the geometry.</span>
+        <meta itemprop="num_attr" content="p-0010">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">generation of a meshfree representation of the geometry</span>
+        <span itemprop="definition">may further include repeating the identification, generation, determination, and replacement operations to successive interior surface point sets until the addition of new points would cause the set of points to be closer than a predetermined distance threshold.</span>
+        <meta itemprop="num_attr" content="p-0011">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the modified outer surface point set combined with the interior surface point set and any successive interior surface point sets</span>
+        <span itemprop="definition">is the meshfree representation of the geometry.</span>
+        <meta itemprop="num_attr" content="p-0011">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">Modifying the set of points</span>
+        <span itemprop="definition">may include one or more of collapsing small triangles to a single point, removing all un-connected triangles, inserting a new point inside triangles that have low aspect ratios combined with large circum-radii.</span>
+        <meta itemprop="num_attr" content="p-0012">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">Generation of the meshfree representation</span>
+        <span itemprop="definition">may further include identifying triangular faces that are difficult to process using a finite element method, discarding the identified triangular faces, and retaining the points that are the vertices of the triangle faces.</span>
+        <meta itemprop="num_attr" content="p-0013">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">Generating a meshfree representation of the geometry</span>
+        <span itemprop="definition">may also be carried out using a meshfree method chosen from the following group: the Reproducing Kernel Particle Method, the Element-Free Galerkin Method, the hp-Cloud method, the Smoothed particle hydrodynamics Method, the Diffuse Element Method, the Dissipative Particle Dynamics Method, the Finite Pointset Method, the Natural Element Method, the Material Point Method, the Meshless local Petrov Galerkin Method, the Moving Particle Semi-Implicit Method, the Generalized Finite Difference Method, Particle-in-Cell Method, the Moving Particle Finite Element Method, the Finite Cloud Method, the Boundary Node Method, the Boundary Cloud Method, the Method of Fundamental Solution, the Method of Particular Solution, the Method of Finite Spheres, and the Discrete Vortex Method.</span>
+        <meta itemprop="num_attr" content="p-0014">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">a meshfree method</span>
+        <span itemprop="definition">chosen from the following group: the Reproducing Kernel Particle Method, the Element-Free Galerkin Method, the hp-Cloud method, the Smoothed particle hydrodynamics Method</span>
+        <meta itemprop="num_attr" content="p-0014">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the present invention</span>
+        <span itemprop="definition">also includes a computer system having a processor and a tangible memory storage including software instructions that cause the computer system to create a smooth analytical representation of a geometry as described in the method above.</span>
+        <meta itemprop="num_attr" content="p-0015">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">FIG. 1</span>
+        <span itemprop="definition">is a flowchart illustrating the method of creating a smooth analytical representation of a geometry according to an embodiment of the present invention.</span>
+        <meta itemprop="num_attr" content="p-0017">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">FIG. 2</span>
+        <span itemprop="definition">is a flowchart illustrating the automatic generation of a meshfree representation of a surface or three-dimensional shell geometry according to an embodiment of the present invention.</span>
+        <meta itemprop="num_attr" content="p-0018">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">FIG. 3</span>
+        <span itemprop="definition">is a flowchart illustrating the automatic generation of a full volume, meshfree representation of a geometry according to an embodiment of the present invention.</span>
+        <meta itemprop="num_attr" content="p-0019">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">FIG. 4</span>
+        <span itemprop="definition">is a flowchart illustrating the automatic generation of a RKEM representation of a geometry using a meshfree representation according to an embodiment of the present invention.</span>
+        <meta itemprop="num_attr" content="p-0020">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the present invention</span>
+        <span itemprop="definition">includes a system and method of creating smooth analytical representations of geometries based on discrete point sets.</span>
+        <meta itemprop="num_attr" content="p-0022">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the representations</span>
+        <span itemprop="definition">are suitable for direct use in solving analytical equations, modeling geometry, and developing quantitative metrics.</span>
+        <meta itemprop="num_attr" content="p-0022">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">RKEM</span>
+        <span itemprop="definition">Reproducing Kernel Element Method</span>
+        <meta itemprop="num_attr" content="p-0023">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">a mesh approximation</span>
+        <span itemprop="definition">may be created and used as the input point set to the RKEM.</span>
+        <meta itemprop="num_attr" content="p-0024">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">a discrete point set</span>
+        <span itemprop="definition">may also be used as input to the RKEM.</span>
+        <meta itemprop="num_attr" content="p-0024">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">An optimal set of Hermite-type nodal weights</span>
+        <span itemprop="definition">are computed from the RKEM functions.</span>
+        <meta itemprop="num_attr" content="p-0024">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">Such RKEM functions</span>
+        <span itemprop="definition">provide a smooth interpolated geometry.</span>
+        <meta itemprop="num_attr" content="p-0024">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the method</span>
+        <span itemprop="definition">is also capable of incorporating discontinuities or sharp features as necessary.</span>
+        <meta itemprop="num_attr" content="p-0024">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the RKEM basis functions</span>
+        <span itemprop="definition">are higher-order and thus can represent complicated geometry with fewer parameters, making each parameter more significant. This allows for the nodal weights to effectively provide a concentration (or condensed form) of the original data (the complete input point set), thereby reducing the amount of data necessary to create a geometric representation.</span>
+        <meta itemprop="num_attr" content="p-0024">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the nodal weights</span>
+        <span itemprop="definition">contain not just information on the location of the geometry points, but also information on the derivatives of the geometry. This increased fidelity (geometry and its derivatives) as well as dense concentration of information (fewer parameters used in interpolation compared to the complete input point set), provides for automated, or semi-automated, processing of surface triangulations to produce an analysis-suitable representation for disease, or other condition, assessments. Such a concentration of information may be achieved by creating a smooth analytical geometric representation from a discrete set of points. In addition, geometry modification can be easily achieved by modifying the nodal weight.</span>
+        <meta itemprop="num_attr" content="p-0024">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the analytical geometric representations</span>
+        <span itemprop="definition">also allow for the ability to compare and correlate two different geometries. For example, a patient&#39;s organ analytical geometry may be compared to a known standard organ analytical geometry and the extent of deviation from the standard organ may indicate a medical condition.</span>
+        <meta itemprop="num_attr" content="p-0025">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">a built-in error metric</span>
+        <span itemprop="definition">assesses the quality of the representation for use in automated refinement and automatic determination of geometric representations with desired quality.</span>
+        <meta itemprop="num_attr" content="p-0026">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">a built-in filtering capability</span>
+        <span itemprop="definition">significantly reduces the demands on the user to manually guide the software to produce the geometric representation.</span>
+        <meta itemprop="num_attr" content="p-0026">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">FIG. 1</span>
+        <span itemprop="definition">illustrates the general method of creating a smooth analytical representation of a geometry 100 according to an embodiment of the present invention. As shown, method 100 automatically generates meshfree representation of the geometry 300 in operation 200 .</span>
+        <meta itemprop="num_attr" content="p-0027">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the meshfree method used in operation 200 to generate meshfree representation 300</span>
+        <span itemprop="definition">can be any meshfree Galerkin method known in the art.</span>
+        <meta itemprop="num_attr" content="p-0028">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">meshfree methods</span>
+        <span itemprop="definition">include, but are not limited to the Reproducing Kernel Particle Method, the Element-Free Galerkin Method, the hp-Cloud method, the Smoothed particle hydrodynamics Method, the Diffuse Element Method, the Dissipative Particle Dynamics Method, the Finite Pointset Method, the Natural Element Method, the Material Point Method, the Meshless local Petrov Galerkin Method, the Moving Particle Semi-Implicit Method, the Generalized Finite Difference Method, Particle-in-Cell Method, the Moving Particle Finite Element Method, the Finite Cloud Method, the Boundary Node Method, the Boundary Cloud Method, the Method of Fundamental Solution, the Method of Particular Solution, the Method of Finite Spheres, and the Discrete Vortex Method.</span>
+        <meta itemprop="num_attr" content="p-0028">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">Meshfree representation 300</span>
+        <span itemprop="definition">is obtained in operation 200 , it is used to automatically generate RKEM representation of the geometry 500 in operation 400 .</span>
+        <meta itemprop="num_attr" content="p-0029">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">FIG. 2</span>
+        <span itemprop="definition">is a flowchart illustrating an exemplary embodiment of method 200 (generating meshfree representation 300 ).</span>
+        <meta itemprop="num_attr" content="p-0030">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">method 200</span>
+        <span itemprop="definition">begins by providing a surface triangularization of the geometry (operation 210 ).</span>
+        <meta itemprop="num_attr" content="p-0030">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the surface triangularization</span>
+        <span itemprop="definition">includes a set of points and triangular faces connecting the set of points. Taking advantage of the fact that meshfree methods do not need a mesh, this allows the systematic removal, addition, and modification of the point set to improve the distribution of the points. Without the requirement to keep a valid triangulation, this process is simpler than generating a suitable mesh.</span>
+        <meta itemprop="num_attr" content="p-0030">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the surface triangulation&#39;s set of points</span>
+        <span itemprop="definition">is modified to create modified outer surface point set 225 (operation 220 ).</span>
+        <meta itemprop="num_attr" content="p-0030">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">Example modifications of the surface triangulation&#39;s set of points</span>
+        <span itemprop="definition">include collapsing small triangles to a single point, removing all un-connected triangles, inserting a new point inside triangles that have low aspect ratios combined with large circum-radii. These examples are not meant to be limiting and other modifications of the surface triangulation&#39;s set of points that improve the uniformity of the point distribution may be used.</span>
+        <meta itemprop="num_attr" content="p-0030">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">Triangles that pose difficulty for finite element methods, such as sliver triangles,</span>
+        <span itemprop="definition">can simply be discarded while only retaining their vertices.</span>
+        <meta itemprop="num_attr" content="p-0030">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">a full volume point set</span>
+        <span itemprop="definition">can be generated.</span>
+        <meta itemprop="num_attr" content="p-0031">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the user</span>
+        <span itemprop="definition">can specific a wall thickness or a full volume.</span>
+        <meta itemprop="num_attr" content="p-0031">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">Wall thickness</span>
+        <span itemprop="definition">is used for organs such as the bladder, where the organ itself does not occupy the entire enclosed volume of its surface.</span>
+        <meta itemprop="num_attr" content="p-0031">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">an outward directed normal vector</span>
+        <span itemprop="definition">is identified at each surface point in modified outer surface point set 225 and offset points are generated (operation 230 ).</span>
+        <meta itemprop="num_attr" content="p-0031">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the offset points</span>
+        <span itemprop="definition">are offset towards the interior of modified outer surface point set 225 along the outward directed normal vector by the amount of a specified wall thickness to create interior surface point set 245 (operation 240 ).</span>
+        <meta itemprop="num_attr" content="p-0031">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">Interior surface point set 225</span>
+        <span itemprop="definition">is a self-similar interior surface point set.</span>
+        <meta itemprop="num_attr" content="p-0031">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">Interior surface point set 225</span>
+        <span itemprop="definition">is then checked to see if the offset process placed two point too close together. If any two points in interior surface point set 245 are closer than a predetermined distance, the two points are replaced with a third point, which has the average position of the two points (operation 250 and 260 ). This ensures that the proper point distribution is maintained. Modified outer surface point set 225 combined with interior surface point set 245 provides meshfree representation 300 .</span>
+        <meta itemprop="num_attr" content="p-0031">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">FIG. 3</span>
+        <span itemprop="definition">is a flowchart illustrating an exemplary embodiment of method 200 in which the meshfree representation generated is a full volume meshfree representation.</span>
+        <meta itemprop="num_attr" content="p-0032">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">This method</span>
+        <span itemprop="definition">follows the embodiment shown in FIG. 2 and described above except that the identification (operation 230 ), generation (operation 240 ), determination (operation 250 ), and replacement (operation 260 ) operations are repeated on successive interior surface point sets.</span>
+        <meta itemprop="num_attr" content="p-0032">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">This repetition</span>
+        <span itemprop="definition">is analogous to an onion&#39;s layering—the geometry is built layer by layer toward the center, stopping when the addition of any new points leads to points being too close together. The repetition continues until the addition of new points would cause the set of points to be closer than a predetermined distance threshold (see operation 270 ).</span>
+        <meta itemprop="num_attr" content="p-0032">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">Modified outer surface point set 225 combined with interior surface point set 245 and any successive interior surface point sets</span>
+        <span itemprop="definition">provides full volume meshfree representation 300 . It is possible to have the generated interior surface points ‘pass through’ the opposing surface as the representation is created. This can be detected using a standard contact detection algorithm for meshfree methods.</span>
+        <meta itemprop="num_attr" content="p-0032">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">Geometric modification, concentration of geometric information, and computer-aided design (CAD)-like modification capabilities available in the present invention</span>
+        <span itemprop="definition">are based on the creation of a geometric representation using RKEM.</span>
+        <meta itemprop="num_attr" content="p-0033">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">a starting point and a range of edge length</span>
+        <span itemprop="definition">are used to generate a set of vertices from the set of points of meshfree representation 300 (operation 410 ).</span>
+        <meta itemprop="num_attr" content="p-0033">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the set of vertices</span>
+        <span itemprop="definition">is used to create a coarse mesh (operation 420 ).</span>
+        <meta itemprop="num_attr" content="p-0033">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the coarse mesh</span>
+        <span itemprop="definition">can be generated by any known meshing software.</span>
+        <meta itemprop="num_attr" content="p-0033">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the coarse mesh</span>
+        <span itemprop="definition">is used to generate a Reproducing Kernel Element Method (RKEM) representation of the geometry (operation 430 ).</span>
+        <meta itemprop="num_attr" content="p-0033">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">RKEM</span>
+        <span itemprop="definition">Reproducing Kernel Element Method</span>
+        <meta itemprop="num_attr" content="p-0033">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the coarse mesh</span>
+        <span itemprop="definition">is used as the RKEM base mesh and an RKEM function space is defined on it.</span>
+        <meta itemprop="num_attr" content="p-0033">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the remaining points of the meshfree representation that were not included in the set of vertices</span>
+        <span itemprop="definition">are then applied to the RKEM representation (operation 440 ).</span>
+        <meta itemprop="num_attr" content="p-0033">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">Such application</span>
+        <span itemprop="definition">may be done according to the algorithm described in D. C. Simkins, Jr., A. Kumar, N. Collier, and L. Whitenack, “Geometry Representation, Modification, and Iterative Design using RKEM”, Computer Method in Applied Mechanics and Engineering , 196: 4304-4320 (2007), which is herein incorporation by reference.</span>
+        <meta itemprop="num_attr" content="p-0033">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the determinant of the isogeometric transformation Jacobian</span>
+        <span itemprop="definition">can be used as an error metric. It was shown in D. C. Simkins, Jr., N. Collier, M. Juha, and L. Whitenack, “A Framework for Studying the RKEM Representation of Discrete Point Sets”, Meshfree Methods for Partial Differential Equations IV (Lecture Notes in Computational Science and Engineering Vol. 65) 301-314 (2008), which is herein incorporation by reference, that this was a suitable metric and leads to convergence in the geometry representations under refinement.</span>
+        <meta itemprop="num_attr" content="p-0034">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the quality of the RKEM representation</span>
+        <span itemprop="definition">is assessed against a predetermined standard (operation 450 ). Additional sets of vertices from the meshfree representation are generated repeatedly and all remaining operations are repeated until the quality of RKEM representation 500 at least meets the predetermined standard (see operation 470 ). This provides a smooth, analytical RKEM representation of the geometry.</span>
+        <meta itemprop="num_attr" content="p-0035">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the additional set of vertices</span>
+        <span itemprop="definition">may be generated by adjusting the range of the edge length.</span>
+        <meta itemprop="num_attr" content="p-0035">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the additional set of vertices</span>
+        <span itemprop="definition">may also be generated by adjusting the starting point, or a combination of both.</span>
+        <meta itemprop="num_attr" content="p-0035">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">Method 200 for automatically generating a meshfree representation and method 400 for generating an RKEM representation</span>
+        <span itemprop="definition">can also operate completely independent of one another.</span>
+        <meta itemprop="num_attr" content="p-0036">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the meshfree representation created in method 200</span>
+        <span itemprop="definition">is useful on its own accord and has numerous applications as would be apparent to one of ordinary skill in the art.</span>
+        <meta itemprop="num_attr" content="p-0036">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">method 400</span>
+        <span itemprop="definition">can also take a discrete point set as input.</span>
+        <meta itemprop="num_attr" content="p-0036">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the set of vertices (in operations 410 and 470 )</span>
+        <span itemprop="definition">are then generated from the discrete point set instead of the meshfree representation and the remaining points of the discrete point set (in operation 440 ) are applied to the RKEM representation instead of the remaining points of the meshfree representation.</span>
+        <meta itemprop="num_attr" content="p-0036">
+      </li>
+      <li itemprop="definitions" itemscope repeat>
+        <span itemprop="subject">the present invention</span>
+        <span itemprop="definition">also includes a computer system having a processor and a tangible memory storage including software instructions that cause the computer system to create a smooth analytical representation of a geometry as described in the method above.</span>
+        <meta itemprop="num_attr" content="p-0037">
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Landscapes</h2>
+    <ul>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Engineering &amp; Computer Science</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Physics &amp; Mathematics</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Theoretical Computer Science</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">General Physics &amp; Mathematics</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Software Systems</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Geometry</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Computer Graphics</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Mathematical Physics</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">General Engineering &amp; Computer Science</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Data Mining &amp; Analysis</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Evolutionary Computation</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Algebra</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Computational Mathematics</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Mathematical Analysis</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Mathematical Optimization</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Computer Hardware Design</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Pure &amp; Applied Mathematics</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Databases &amp; Information Systems</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Architecture</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Processing Or Creating Images</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+    </ul>
+  </section>
+
+
+  <section itemprop="abstract" itemscope>
+    <h2>Abstract</h2>
+    
+    <div itemprop="content" html><abstract mxw-id="PA140612424" lang="EN" load-source="patent-office">
+    <div num="p-0001" class="abstract">A system and method of creating a smooth analytical representation of a geometry using a discrete set of points. A meshfree representation of the geometry is generated. The representation includes a set of points. A starting point and an edge length range are then used to generate a set of vertices from the set of points. The vertices are used to generate a coarse mesh, which, in turn, is used to generate a Reproducing Kernel Element Method (RKEM) representation of the geometry. The points of the meshfree representation that were not included in the set of vertices are then applied to the RKEM representation. The quality of the RKEM representation is assessed and compared to a predetermined standard. Additional sets of vertices from the meshfree representation are generated repeatedly and all remaining operations are repeated until the quality of the RKEM at least meets the predetermined standard. This provides a smooth, analytical RKEM representation of the geometry.</div>
+  </abstract>
+  </div>
+  </section>
+
+  <section itemprop="description" itemscope>
+    <h2>Description</h2>
+    
+    <div itemprop="content" html><div mxw-id="PDES79278796" lang="EN" load-source="patent-office" class="description">
+    
+    <heading>CROSS REFERENCE TO RELATED APPLICATIONS</heading>
+    <div num="p-0002" class="description-paragraph">This application claims priority to currently U.S. Provisional Patent Application No. 61/316,934, filed Mar. 24, 2010, which is herein incorporated by reference.</div>
+    
+    
+    <heading>FIELD OF INVENTION</heading>
+    <div num="p-0003" class="description-paragraph">This invention relates to systems and methods of using discrete point sets to create geometric models.</div>
+    <heading>BACKGROUND</heading>
+    <div num="p-0004" class="description-paragraph">A sequence of medical images representing three-dimensional objects, such as a set of magnetic resonance imaging (MRI) or computed tomography (CT) scans are often segmented to form a surface point set representation of an organ, bone, or other object of interest. This point set often contains a very large number of points and significant noise or unwanted data is present. Available software can clean up the data and produce a surface triangularization; however, this often results in a very large number of polygons being created.</div>
+    <div num="p-0005" class="description-paragraph">In order to perform analysis of the object, such as, for example, Finite Element Analysis (FEA), a full volume mesh must be generated, and, for FEA, the mesh will also have certain restrictions applicable to FEA. The process to convert from raw scans to an analysis-suitable representation can involve dozens of hours of tedious manual manipulations by a user. Further, if one desires to perform “what-if” analyses for different possible scenarios (e.g. possible surgeries) the geometry may be tedious to modify. Final model geometries contain a numerous amount of data, but not much information. Specially trained people must examine the images to extract the information desired (e.g. disease detection).</div>
+    <div num="p-0006" class="description-paragraph">In certain applications, such as epidemiological studies, a large number of models, perhaps hundreds or thousands, must be processed. The tedious, human-intensive process of manually modifying the surface meshing arising from the discrete point set makes such studies impractical.</div>
+    <heading>SUMMARY</heading>
+    <div num="p-0007" class="description-paragraph">By effectively concentrating the amount of information in each piece of data from a surface point set representation, the amount of data needed to form geometric representation is reduced. This allows for automated, or semi-automated, processing of surface triangulations to produce an analysis-suitable representation for disease, or other condition, assessments. Such a concentration of information may be achieved by creating a smooth analytical geometric representation from a discrete set of points.</div>
+    <div num="p-0008" class="description-paragraph">The present invention includes a method of creating a smooth analytical representation of a geometry. In an embodiment, the method begins by generating a meshfree representation of the geometry. The meshfree representation includes a set of points. Then, using a starting point and a range of edge length, a set of vertices is generated from the set of points of the meshfree representation. The set of vertices is used to create a coarse mesh and the coarse mesh, in turn, is used to generate a Reproducing Kernel Element Method (RKEM) representation of the geometry. The remaining points of the meshfree representation that were not included in the set of vertices are then applied to the RKEM representation. The quality of the RKEM representation is assessed against a predetermined standard. Additional sets of vertices from the meshfree representation are generated repeatedly and all remaining operations are repeated until the quality of the RKEM at least meets the predetermined standard. This provides a smooth, analytical RKEM representation of the geometry.</div>
+    <div num="p-0009" class="description-paragraph">The additional set of vertices may be generated by adjusting the range of the edge length. The additional set of vertices may also be generated by adjusting the starting point, or a combination of both.</div>
+    <div num="p-0010" class="description-paragraph">In an embodiment, the generation of the meshfree representation of the geometry begins by providing a surface triangularization of the geometry. The surface triangularization includes a set of points and triangular faces connecting the set of points. The surface triangulation&#39;s set of points is modified to create a modified outer surface point set. An outward directed normal vector is identified at each surface point in the modified outer surface point set and offset points are generated. The offset points are offset towards the interior of the modified outer surface point set along the outward directed normal vector by the amount of a specified wall thickness to create an interior surface point set. If any two points in the interior surface point set are closer than a predetermined distance, the two points are replaced with a third point, which has the average position of the two points. The modified outer surface point set combined with the interior surface point set is the meshfree representation of the geometry.</div>
+    <div num="p-0011" class="description-paragraph">In order to create a full volume representation, generation of a meshfree representation of the geometry may further include repeating the identification, generation, determination, and replacement operations to successive interior surface point sets until the addition of new points would cause the set of points to be closer than a predetermined distance threshold. The modified outer surface point set combined with the interior surface point set and any successive interior surface point sets is the meshfree representation of the geometry.</div>
+    <div num="p-0012" class="description-paragraph">Modifying the set of points may include one or more of collapsing small triangles to a single point, removing all un-connected triangles, inserting a new point inside triangles that have low aspect ratios combined with large circum-radii.</div>
+    <div num="p-0013" class="description-paragraph">Generation of the meshfree representation may further include identifying triangular faces that are difficult to process using a finite element method, discarding the identified triangular faces, and retaining the points that are the vertices of the triangle faces.</div>
+    <div num="p-0014" class="description-paragraph">Generating a meshfree representation of the geometry may also be carried out using a meshfree method chosen from the following group: the Reproducing Kernel Particle Method, the Element-Free Galerkin Method, the hp-Cloud method, the Smoothed particle hydrodynamics Method, the Diffuse Element Method, the Dissipative Particle Dynamics Method, the Finite Pointset Method, the Natural Element Method, the Material Point Method, the Meshless local Petrov Galerkin Method, the Moving Particle Semi-Implicit Method, the Generalized Finite Difference Method, Particle-in-Cell Method, the Moving Particle Finite Element Method, the Finite Cloud Method, the Boundary Node Method, the Boundary Cloud Method, the Method of Fundamental Solution, the Method of Particular Solution, the Method of Finite Spheres, and the Discrete Vortex Method.</div>
+    <div num="p-0015" class="description-paragraph">The present invention also includes a computer system having a processor and a tangible memory storage including software instructions that cause the computer system to create a smooth analytical representation of a geometry as described in the method above.</div>
+    
+    
+    <description-of-drawings>
+      <heading>BRIEF DESCRIPTION OF THE DRAWINGS</heading>
+      <div num="p-0016" class="description-paragraph">For a fuller understanding of the invention, reference should be made to the following detailed description, taken in connection with the accompanying drawings, in which:</div>
+      <div num="p-0017" class="description-paragraph"> <figref idrefs="DRAWINGS">FIG. 1</figref> is a flowchart illustrating the method of creating a smooth analytical representation of a geometry according to an embodiment of the present invention.</div>
+      <div num="p-0018" class="description-paragraph"> <figref idrefs="DRAWINGS">FIG. 2</figref> is a flowchart illustrating the automatic generation of a meshfree representation of a surface or three-dimensional shell geometry according to an embodiment of the present invention.</div>
+      <div num="p-0019" class="description-paragraph"> <figref idrefs="DRAWINGS">FIG. 3</figref> is a flowchart illustrating the automatic generation of a full volume, meshfree representation of a geometry according to an embodiment of the present invention.</div>
+      <div num="p-0020" class="description-paragraph"> <figref idrefs="DRAWINGS">FIG. 4</figref> is a flowchart illustrating the automatic generation of a RKEM representation of a geometry using a meshfree representation according to an embodiment of the present invention.</div>
+    </description-of-drawings>
+    
+    
+    <heading>DETAILED DESCRIPTION</heading>
+    <div num="p-0021" class="description-paragraph">In the following detailed description of the preferred embodiments, reference is made to the accompanying drawings, which form a part hereof, and within which are shown by way of illustration specific embodiments by which the invention may be practiced. It is to be understood that other embodiments may be utilized and structural changes may be made without departing from the scope of the invention.</div>
+    <div num="p-0022" class="description-paragraph">The present invention includes a system and method of creating smooth analytical representations of geometries based on discrete point sets. The representations are suitable for direct use in solving analytical equations, modeling geometry, and developing quantitative metrics.</div>
+    <div num="p-0023" class="description-paragraph">The present invention integrates the use of the Reproducing Kernel Element Method (RKEM). RKEM is a hybrid between finite elements and meshfree methods that provides shape functions of arbitrary order and continuity yet retains the Kronecker-δ property. RKEM is further explained in detail in the following references, which are all incorporated herein by reference: W. K. Liu, W. Han, H. Lu, S. Li, and J. Cao, “Reproducing Kernel Element Method: Part I. Theoretical Formulation,” <i>Computer Methods in Applied Mechanics and Engineering</i>, 193:933-951 (2004); S. Li, H. Lu, W. Han, W. K. Liu, and D. C. Simkins, Jr., “Reproducing Kernel Element Method, Part II. Global Conforming Im/Cn Hierarchy,” <i>Computer Methods in Applied Mechanics and Engineering</i>, 193:953-987 (2004); H. Lu, S. Li, D. C. Simkins, Jr., W. K. Liu, and J. Cao, “Reproducing Kernel Element Method Part III. Generalized Enrichment and Applications,” <i>Computer Methods in Applied Mechanics and Engineering</i>, 193:989-1011 (2004); and D. C. Simkins, Jr., S. Li, H. Lu, and W. K. Liu, “Reproducing Kernel Element Method Part IV. Globally Compatible C<sup>n</sup>(n&gt;1) triangular hierarchy,” <i>Computer Methods in Applied Mechanics and Engineering</i>, 193:1013-1034 (2004).</div>
+    <div num="p-0024" class="description-paragraph">A mesh approximation may be created and used as the input point set to the RKEM. A discrete point set may also be used as input to the RKEM. An optimal set of Hermite-type nodal weights are computed from the RKEM functions. Such RKEM functions provide a smooth interpolated geometry. The method is also capable of incorporating discontinuities or sharp features as necessary. The RKEM basis functions are higher-order and thus can represent complicated geometry with fewer parameters, making each parameter more significant. This allows for the nodal weights to effectively provide a concentration (or condensed form) of the original data (the complete input point set), thereby reducing the amount of data necessary to create a geometric representation. The nodal weights contain not just information on the location of the geometry points, but also information on the derivatives of the geometry. This increased fidelity (geometry and its derivatives) as well as dense concentration of information (fewer parameters used in interpolation compared to the complete input point set), provides for automated, or semi-automated, processing of surface triangulations to produce an analysis-suitable representation for disease, or other condition, assessments. Such a concentration of information may be achieved by creating a smooth analytical geometric representation from a discrete set of points. In addition, geometry modification can be easily achieved by modifying the nodal weight.</div>
+    <div num="p-0025" class="description-paragraph">The analytical geometric representations also allow for the ability to compare and correlate two different geometries. For example, a patient&#39;s organ analytical geometry may be compared to a known standard organ analytical geometry and the extent of deviation from the standard organ may indicate a medical condition.</div>
+    <div num="p-0026" class="description-paragraph">A built-in error metric assesses the quality of the representation for use in automated refinement and automatic determination of geometric representations with desired quality. A built-in filtering capability significantly reduces the demands on the user to manually guide the software to produce the geometric representation.</div>
+    <div num="p-0027" class="description-paragraph">The flowchart of <figref idrefs="DRAWINGS">FIG. 1</figref> illustrates the general method of creating a smooth analytical representation of a <figure-callout id="100" label="geometry" filenames="US08854366-20141007-D00001.png" state="{{state}}">geometry</figure-callout> <b>100</b> according to an embodiment of the present invention. As shown, <figure-callout id="100" label="method" filenames="US08854366-20141007-D00001.png" state="{{state}}">method</figure-callout> <b>100</b> automatically generates meshfree representation of the <figure-callout id="300" label="geometry" filenames="US08854366-20141007-D00000.png,US08854366-20141007-D00001.png" state="{{state}}">geometry</figure-callout> <b>300</b> in <figure-callout id="200" label="operation" filenames="US08854366-20141007-D00001.png,US08854366-20141007-D00002.png" state="{{state}}">operation</figure-callout> <b>200</b>.</div>
+    <div num="p-0028" class="description-paragraph">The meshfree method used in <figure-callout id="200" label="operation" filenames="US08854366-20141007-D00001.png,US08854366-20141007-D00002.png" state="{{state}}">operation</figure-callout> <b>200</b> to generate <figure-callout id="300" label="meshfree representation" filenames="US08854366-20141007-D00000.png,US08854366-20141007-D00001.png" state="{{state}}">meshfree representation</figure-callout> <b>300</b> can be any meshfree Galerkin method known in the art. Examples of meshfree methods include, but are not limited to the Reproducing Kernel Particle Method, the Element-Free Galerkin Method, the hp-Cloud method, the Smoothed particle hydrodynamics Method, the Diffuse Element Method, the Dissipative Particle Dynamics Method, the Finite Pointset Method, the Natural Element Method, the Material Point Method, the Meshless local Petrov Galerkin Method, the Moving Particle Semi-Implicit Method, the Generalized Finite Difference Method, Particle-in-Cell Method, the Moving Particle Finite Element Method, the Finite Cloud Method, the Boundary Node Method, the Boundary Cloud Method, the Method of Fundamental Solution, the Method of Particular Solution, the Method of Finite Spheres, and the Discrete Vortex Method.</div>
+    <div num="p-0029" class="description-paragraph">Once <figure-callout id="300" label="Meshfree representation" filenames="US08854366-20141007-D00000.png,US08854366-20141007-D00001.png" state="{{state}}">Meshfree representation</figure-callout> <b>300</b> is obtained in <figure-callout id="200" label="operation" filenames="US08854366-20141007-D00001.png,US08854366-20141007-D00002.png" state="{{state}}">operation</figure-callout> <b>200</b>, it is used to automatically generate RKEM representation of the <figure-callout id="500" label="geometry" filenames="US08854366-20141007-D00000.png,US08854366-20141007-D00001.png" state="{{state}}">geometry</figure-callout> <b>500</b> in <figure-callout id="400" label="operation" filenames="US08854366-20141007-D00000.png,US08854366-20141007-D00001.png" state="{{state}}">operation</figure-callout> <b>400</b>.</div>
+    <div num="p-0030" class="description-paragraph"> <figref idrefs="DRAWINGS">FIG. 2</figref> is a flowchart illustrating an exemplary embodiment of method <b>200</b> (generating meshfree representation <b>300</b>). In this exemplary embodiment, <figure-callout id="200" label="method" filenames="US08854366-20141007-D00001.png,US08854366-20141007-D00002.png" state="{{state}}">method</figure-callout> <b>200</b> begins by providing a surface triangularization of the geometry (operation <b>210</b>). The surface triangularization includes a set of points and triangular faces connecting the set of points. Taking advantage of the fact that meshfree methods do not need a mesh, this allows the systematic removal, addition, and modification of the point set to improve the distribution of the points. Without the requirement to keep a valid triangulation, this process is simpler than generating a suitable mesh. The surface triangulation&#39;s set of points is modified to create modified outer surface point set <b>225</b> (operation <b>220</b>). Example modifications of the surface triangulation&#39;s set of points include collapsing small triangles to a single point, removing all un-connected triangles, inserting a new point inside triangles that have low aspect ratios combined with large circum-radii. These examples are not meant to be limiting and other modifications of the surface triangulation&#39;s set of points that improve the uniformity of the point distribution may be used. Triangles that pose difficulty for finite element methods, such as sliver triangles, can simply be discarded while only retaining their vertices.</div>
+    <div num="p-0031" class="description-paragraph">Once a suitable surface point set is determined, a full volume point set can be generated. For each type of anatomical organ or feature, the user can specific a wall thickness or a full volume. Wall thickness is used for organs such as the bladder, where the organ itself does not occupy the entire enclosed volume of its surface. In this case, an outward directed normal vector is identified at each surface point in modified outer surface point set <b>225</b> and offset points are generated (operation <b>230</b>). The offset points are offset towards the interior of modified outer surface point set <b>225</b> along the outward directed normal vector by the amount of a specified wall thickness to create interior surface point set <b>245</b> (operation <b>240</b>). Interior surface point set <b>225</b> is a self-similar interior surface point set. Interior surface point set <b>225</b> is then checked to see if the offset process placed two point too close together. If any two points in interior surface point set <b>245</b> are closer than a predetermined distance, the two points are replaced with a third point, which has the average position of the two points (<figure-callout id="250" label="operation" filenames="US08854366-20141007-D00002.png,US08854366-20141007-D00003.png" state="{{state}}">operation</figure-callout> <b>250</b> and <b>260</b>). This ensures that the proper point distribution is maintained. Modified outer surface point set <b>225</b> combined with interior surface point set <b>245</b> provides <figure-callout id="300" label="meshfree representation" filenames="US08854366-20141007-D00000.png,US08854366-20141007-D00001.png" state="{{state}}">meshfree representation</figure-callout> <b>300</b>.</div>
+    <div num="p-0032" class="description-paragraph"> <figref idrefs="DRAWINGS">FIG. 3</figref> is a flowchart illustrating an exemplary embodiment of <figure-callout id="200" label="method" filenames="US08854366-20141007-D00001.png,US08854366-20141007-D00002.png" state="{{state}}">method</figure-callout> <b>200</b> in which the meshfree representation generated is a full volume meshfree representation. This method follows the embodiment shown in <figref idrefs="DRAWINGS">FIG. 2</figref> and described above except that the identification (operation <b>230</b>), generation (operation <b>240</b>), determination (operation <b>250</b>), and replacement (operation <b>260</b>) operations are repeated on successive interior surface point sets. This repetition is analogous to an onion&#39;s layering—the geometry is built layer by layer toward the center, stopping when the addition of any new points leads to points being too close together. The repetition continues until the addition of new points would cause the set of points to be closer than a predetermined distance threshold (see operation <b>270</b>). Modified outer surface point set <b>225</b> combined with interior surface point set <b>245</b> and any successive interior surface point sets provides full <figure-callout id="300" label="volume meshfree representation" filenames="US08854366-20141007-D00000.png,US08854366-20141007-D00001.png" state="{{state}}">volume meshfree representation</figure-callout> <b>300</b>. It is possible to have the generated interior surface points ‘pass through’ the opposing surface as the representation is created. This can be detected using a standard contact detection algorithm for meshfree methods.</div>
+    <div num="p-0033" class="description-paragraph">Geometric modification, concentration of geometric information, and computer-aided design (CAD)-like modification capabilities available in the present invention are based on the creation of a geometric representation using RKEM. As illustrated in the flowchart of <figref idrefs="DRAWINGS">FIG. 4</figref>, once <figure-callout id="300" label="meshfree representation" filenames="US08854366-20141007-D00000.png,US08854366-20141007-D00001.png" state="{{state}}">meshfree representation</figure-callout> <b>300</b>, is generated, a starting point and a range of edge length are used to generate a set of vertices from the set of points of meshfree representation <b>300</b> (operation <b>410</b>). The set of vertices is used to create a coarse mesh (operation <b>420</b>). The coarse mesh can be generated by any known meshing software. The coarse mesh, in turn, is used to generate a Reproducing Kernel Element Method (RKEM) representation of the geometry (operation <b>430</b>). In other words, the coarse mesh is used as the RKEM base mesh and an RKEM function space is defined on it. The remaining points of the meshfree representation that were not included in the set of vertices are then applied to the RKEM representation (operation <b>440</b>). Such application may be done according to the algorithm described in D. C. Simkins, Jr., A. Kumar, N. Collier, and L. Whitenack, “Geometry Representation, Modification, and Iterative Design using RKEM”, <i>Computer Method in Applied Mechanics and Engineering</i>, 196: 4304-4320 (2007), which is herein incorporation by reference.</div>
+    <div num="p-0034" class="description-paragraph">For volume representations, the determinant of the isogeometric transformation Jacobian can be used as an error metric. It was shown in D. C. Simkins, Jr., N. Collier, M. Juha, and L. Whitenack, “A Framework for Studying the RKEM Representation of Discrete Point Sets”, <i>Meshfree Methods for Partial Differential Equations IV </i>(Lecture Notes in Computational Science and Engineering Vol. 65) 301-314 (2008), which is herein incorporation by reference, that this was a suitable metric and leads to convergence in the geometry representations under refinement.</div>
+    <div num="p-0035" class="description-paragraph">The quality of the RKEM representation is assessed against a predetermined standard (operation <b>450</b>). Additional sets of vertices from the meshfree representation are generated repeatedly and all remaining operations are repeated until the quality of <figure-callout id="500" label="RKEM representation" filenames="US08854366-20141007-D00000.png,US08854366-20141007-D00001.png" state="{{state}}">RKEM representation</figure-callout> <b>500</b> at least meets the predetermined standard (see operation <b>470</b>). This provides a smooth, analytical RKEM representation of the geometry. The additional set of vertices may be generated by adjusting the range of the edge length. The additional set of vertices may also be generated by adjusting the starting point, or a combination of both.</div>
+    <div num="p-0036" class="description-paragraph"> <figure-callout id="200" label="Method" filenames="US08854366-20141007-D00001.png,US08854366-20141007-D00002.png" state="{{state}}">Method</figure-callout> <b>200</b> for automatically generating a meshfree representation and <figure-callout id="400" label="method" filenames="US08854366-20141007-D00000.png,US08854366-20141007-D00001.png" state="{{state}}">method</figure-callout> <b>400</b> for generating an RKEM representation can also operate completely independent of one another. The meshfree representation created in <figure-callout id="200" label="method" filenames="US08854366-20141007-D00001.png,US08854366-20141007-D00002.png" state="{{state}}">method</figure-callout> <b>200</b> is useful on its own accord and has numerous applications as would be apparent to one of ordinary skill in the art. In addition, although described above to take a meshfree representation as input, <figure-callout id="400" label="method" filenames="US08854366-20141007-D00000.png,US08854366-20141007-D00001.png" state="{{state}}">method</figure-callout> <b>400</b> can also take a discrete point set as input. The set of vertices (in <figure-callout id="410" label="operations" filenames="US08854366-20141007-D00000.png,US08854366-20141007-D00004.png" state="{{state}}">operations</figure-callout> <b>410</b> and <b>470</b>) are then generated from the discrete point set instead of the meshfree representation and the remaining points of the discrete point set (in operation <b>440</b>) are applied to the RKEM representation instead of the remaining points of the meshfree representation.</div>
+    <div num="p-0037" class="description-paragraph">The present invention also includes a computer system having a processor and a tangible memory storage including software instructions that cause the computer system to create a smooth analytical representation of a geometry as described in the method above.</div>
+    <div num="p-0038" class="description-paragraph">It will be seen that the advantages set forth above, and those made apparent from the foregoing description, are efficiently attained and since certain changes may be made in the above construction without departing from the scope of the invention, it is intended that all matters contained in the foregoing description or shown in the accompanying drawings shall be interpreted as illustrative and not in a limiting sense.</div>
+    <div num="p-0039" class="description-paragraph">It is also to be understood that the following claims are intended to cover all of the generic and specific features of the invention herein described, and all statements of the scope of the invention which, as a matter of language, might be said to fall there between.</div>
+    
+  </div>
+  </div>
+  </section>
+
+  <section itemprop="claims" itemscope>
+    <h2>Claims (<span itemprop="count">24</span>)</h2>
+    
+    <div itemprop="content" html><div mxw-id="PCLM70913430" lang="EN" load-source="patent-office" class="claims">
+    <claim-statement>What is claimed is:</claim-statement>
+    <div class="claim"> <div id="CLM-00001" num="00001" class="claim">
+      <div class="claim-text">1. A method of creating a smooth analytical representation of a geometry, comprising:
+<div class="claim-text">generating a meshfree representation of the geometry, the meshfree representation having a set of points;</div>
+<div class="claim-text">generating a set of vertices from the set of points of the meshfree representation using a starting point and a range of edge length;</div>
+<div class="claim-text">generating a coarse mesh using the set of vertices;</div>
+<div class="claim-text">generating a Reproducing Kernel Element Method (RKEM) representation of the geometry using the course mesh;</div>
+<div class="claim-text">applying the remaining points of the meshfree representation not included in the set of vertices to the RKEM representation of the geometry;</div>
+<div class="claim-text">assessing the quality of the RKEM representation of the geometry against a predetermined standard; and</div>
+<div class="claim-text">repeatedly generating an additional set of vertices from the meshfree representation and repeating all remaining operations until the quality of the RKEM representation of the geometry at least meets the predetermined standard;</div>
+<div class="claim-text">wherein generating a meshfree representation of the geometry comprises:
+<div class="claim-text">providing a surface triangularization of the geometry, the surface triangularization having a set of points and triangular faces connecting the set of points;</div>
+<div class="claim-text">modifying the surface triangularization&#39;s set of points to create a modified outer surface point set;</div>
+<div class="claim-text">identifying an outward directed normal vector at each surface point in the modified outer surface point set;</div>
+<div class="claim-text">generating a plurality of offset points, wherein the plurality of offset points are offset towards the interior of the modified outer surface point set along the outward directed normal vector by the amount of a specified wall thickness to create an interior surface point set;</div>
+<div class="claim-text">determining if any two points in the interior surface point set are closer than a predetermined distance; and</div>
+<div class="claim-text">replacing any two points determined to be closer than the predetermined distance with a third point, the third point having the average position of the two points;</div>
+<div class="claim-text">whereby the modified outer surface point set combined with the interior surface point set is the meshfree representation of the geometry.</div>
+</div>
+</div>
+    </div>
+    </div> <div class="claim-dependent"> <div id="CLM-00002" num="00002" class="claim">
+      <div class="claim-text">2. The method of <claim-ref idref="CLM-00001">claim 1</claim-ref>, wherein generating a meshfree representation of the geometry further comprises:
+<div class="claim-text">repeating the identification, generation, determination, and replacement operations to successive interior surface point sets until the addition of new points would cause the set of points to be closer than a predetermined distance threshold;</div>
+<div class="claim-text">whereby the modified outer surface point set combined with the interior surface point set and any successive interior surface point sets is the meshfree representation of the geometry.</div>
+</div>
+    </div>
+    </div> <div class="claim-dependent"> <div id="CLM-00003" num="00003" class="claim">
+      <div class="claim-text">3. The method of <claim-ref idref="CLM-00001">claim 1</claim-ref>, wherein modifying the set of points includes collapsing small triangles to a single point.</div>
+    </div>
+    </div> <div class="claim-dependent"> <div id="CLM-00004" num="00004" class="claim">
+      <div class="claim-text">4. The method of <claim-ref idref="CLM-00001">claim 1</claim-ref>, wherein modifying the set of points includes removing all un-connected triangles.</div>
+    </div>
+    </div> <div class="claim-dependent"> <div id="CLM-00005" num="00005" class="claim">
+      <div class="claim-text">5. The method of <claim-ref idref="CLM-00001">claim 1</claim-ref>, wherein modifying the set of points includes inserting a new point inside triangles that have low aspect ratios combined with large circum-radii.</div>
+    </div>
+    </div> <div class="claim-dependent"> <div id="CLM-00006" num="00006" class="claim">
+      <div class="claim-text">6. The method of <claim-ref idref="CLM-00001">claim 1</claim-ref>, further comprising:
+<div class="claim-text">identifying triangular faces that are difficult to process using a finite element method;</div>
+<div class="claim-text">discarding the identified triangular faces; and retaining the points that are the vertices of the triangle faces.</div>
+</div>
+    </div>
+    </div> <div class="claim"> <div id="CLM-00007" num="00007" class="claim">
+      <div class="claim-text">7. A computer system adapted to create a smooth analytical representation of a geometry, the computer system comprising:
+<div class="claim-text">a processor; and a tangible memory storage including software instructions that cause the computer system to perform:
+<div class="claim-text">generating a meshfree representation of the geometry, the meshfree representation having a set of points,</div>
+<div class="claim-text">generating a set of vertices from the set of points of the meshfree representation using a starting point and a range of edge length,</div>
+<div class="claim-text">generating a coarse mesh using the set of vertices,</div>
+<div class="claim-text">generating a Reproducing Kernel Element Method (RKEM) representation of the geometry using the course mesh,</div>
+<div class="claim-text">applying the remaining points of the meshfree representation not included in the set of vertices to the RKEM representation of the geometry,</div>
+<div class="claim-text">assessing the quality of the RKEM representation of the geometry against a predetermined standard, and</div>
+<div class="claim-text">repeatedly generating an additional set of vertices from the meshfree representation and repeating all remaining operations until the quality of the RKEM representation of the geometry at least meets the predetermined standard;</div>
+<div class="claim-text">wherein generating a meshfree representation of the geometry comprises:
+<div class="claim-text">providing a surface triangularization of the geometry, the surface triangularization having a set of points and triangular faces connecting the set of points;</div>
+<div class="claim-text">modifying the surface triangularization&#39;s set of points to create a modified outer surface point set;</div>
+<div class="claim-text">identifying an outward directed normal vector at each surface point in the modified outer surface point set;</div>
+<div class="claim-text">generating a plurality of offset points, wherein the plurality of offset points are offset towards the interior of the modified outer surface point set along the outward directed normal vector by the amount of a specified wall thickness to create an interior surface point set;</div>
+<div class="claim-text">determining if any two points in the interior surface point set are closer than a predetermined distance; and</div>
+<div class="claim-text">replacing any two points determined to be closer than the predetermined distance with a third point, the third point having the average position of the two points;</div>
+<div class="claim-text">whereby the modified outer surface point set combined with the interior surface point set is the meshfree representation of the geometry;</div>
+</div>
+<div class="claim-text">whereby the computer system creates the smooth analytical representation of the geometry.</div>
+</div>
+</div>
+    </div>
+    </div> <div class="claim-dependent"> <div id="CLM-00008" num="00008" class="claim">
+      <div class="claim-text">8. The computer system of <claim-ref idref="CLM-00007">claim 7</claim-ref>, wherein generating a meshfree representation of the geometry further comprises:
+<div class="claim-text">repeating the identification, generation, determination, and replacement operations to successive interior surface point sets until the addition of new points would cause the set of points to be closer than a predetermined distance threshold;</div>
+<div class="claim-text">whereby the modified outer surface point set combined with the interior surface point set and any successive interior surface point sets is the meshfree representation of the geometry.</div>
+</div>
+    </div>
+    </div> <div class="claim-dependent"> <div id="CLM-00009" num="00009" class="claim">
+      <div class="claim-text">9. The computer system of <claim-ref idref="CLM-00007">claim 7</claim-ref>, wherein modifying the set of points includes collapsing small triangles to a single point.</div>
+    </div>
+    </div> <div class="claim-dependent"> <div id="CLM-00010" num="00010" class="claim">
+      <div class="claim-text">10. The computer system of <claim-ref idref="CLM-00007">claim 7</claim-ref>, wherein modifying the set of points includes removing all un-connected triangles.</div>
+    </div>
+    </div> <div class="claim-dependent"> <div id="CLM-00011" num="00011" class="claim">
+      <div class="claim-text">11. The computer system of <claim-ref idref="CLM-00007">claim 7</claim-ref>, wherein modifying the set of points includes inserting a new point inside triangles that have low aspect ratios combined with large circum-radii.</div>
+    </div>
+    </div> <div class="claim-dependent"> <div id="CLM-00012" num="00012" class="claim">
+      <div class="claim-text">12. The computer system of <claim-ref idref="CLM-00007">claim 7</claim-ref>, wherein the tangible memory storage further includes software instructions that cause the computer system to perform:
+<div class="claim-text">identifying triangular faces that are difficult to process using a finite element method,</div>
+<div class="claim-text">discarding the identified triangular faces; and retaining the points that are the vertices of the triangle faces.</div>
+</div>
+    </div>
+    </div> <div class="claim"> <div id="CLM-00013" num="00013" class="claim">
+      <div class="claim-text">13. A method of generating a meshfree representation of a geometry, comprising:
+<div class="claim-text">providing a surface triangularization of the geometry, the surface triangularization having a set of points and triangular faces connecting the set of points;</div>
+<div class="claim-text">modifying the surface triangularization&#39;s set of points to create a modified outer surface point set;</div>
+<div class="claim-text">identifying an outward directed normal vector at each surface point in the modified outer surface point set;</div>
+<div class="claim-text">generating a plurality of offset points, wherein the plurality of offset points are offset towards the interior of the modified outer surface point set along the outward directed normal vector by the amount of a specified wall thickness to create an interior surface point set;</div>
+<div class="claim-text">determining if any two points in the interior surface point set are closer than a predetermined distance; and</div>
+<div class="claim-text">replacing any two points determined to be closer than the predetermined distance with a third point, the third point having the average position of the two points;</div>
+<div class="claim-text">whereby the modified outer surface point set combined with the interior surface point set is the meshfree representation of the geometry.</div>
+</div>
+    </div>
+    </div> <div class="claim-dependent"> <div id="CLM-00014" num="00014" class="claim">
+      <div class="claim-text">14. The method of <claim-ref idref="CLM-00013">claim 13</claim-ref>, further comprises:
+<div class="claim-text">repeating the identification, generation, determination, and replacement operations to successive interior surface point sets until the addition of new points would cause the set of points to be closer than a predetermined distance threshold;</div>
+<div class="claim-text">whereby the modified outer surface point set combined with the interior surface point set and any successive interior surface point sets is the meshfree representation of the geometry.</div>
+</div>
+    </div>
+    </div> <div class="claim-dependent"> <div id="CLM-00015" num="00015" class="claim">
+      <div class="claim-text">15. The method of <claim-ref idref="CLM-00013">claim 13</claim-ref>, wherein modifying the set of points includes collapsing small triangles to a single point.</div>
+    </div>
+    </div> <div class="claim-dependent"> <div id="CLM-00016" num="00016" class="claim">
+      <div class="claim-text">16. The method of <claim-ref idref="CLM-00013">claim 13</claim-ref>, wherein modifying the set of points includes removing all un-connected triangles.</div>
+    </div>
+    </div> <div class="claim-dependent"> <div id="CLM-00017" num="00017" class="claim">
+      <div class="claim-text">17. The method of <claim-ref idref="CLM-00013">claim 13</claim-ref>, wherein modifying the set of points includes inserting a new point inside triangles that have low aspect ratios combined with large circum-radii.</div>
+    </div>
+    </div> <div class="claim-dependent"> <div id="CLM-00018" num="00018" class="claim">
+      <div class="claim-text">18. The method of <claim-ref idref="CLM-00013">claim 13</claim-ref>, further comprising:
+<div class="claim-text">identifying triangular faces that are difficult to process using a finite element method;</div>
+<div class="claim-text">discarding the identified triangular faces; and retaining the points that are the vertices of the triangle faces.</div>
+</div>
+    </div>
+    </div> <div class="claim"> <div id="CLM-00019" num="00019" class="claim">
+      <div class="claim-text">19. A computer system adapted to generate a meshfree representation of the geometry, the computer system comprising:
+<div class="claim-text">a processor; and</div>
+<div class="claim-text">a tangible memory storage including software instructions that cause the computer system to perform:
+<div class="claim-text">providing a surface triangularization of the geometry, the surface triangularization having a set of points and triangular faces connecting the set of points,</div>
+<div class="claim-text">modifying the surface triangularization&#39;s set of points to create a modified outer surface point set,</div>
+<div class="claim-text">identifying an outward directed normal vector at each surface point in the modified outer surface point set,</div>
+<div class="claim-text">generating a plurality of offset points, wherein the plurality of offset points are offset towards the interior of the modified outer surface point set along the outward directed normal vector by the amount of a specified wall thickness to create an interior surface point set,</div>
+<div class="claim-text">determining if any two points in the interior surface point set are closer than a predetermined distance, and</div>
+<div class="claim-text">replacing any two points determined to be closer than the predetermined distance with a third point, the third point having the average position of the two points,</div>
+</div>
+<div class="claim-text">whereby the computer system generates the meshfree representation of the geometry comprising the modified outer surface point set combined with the interior surface point set.</div>
+</div>
+    </div>
+    </div> <div class="claim-dependent"> <div id="CLM-00020" num="00020" class="claim">
+      <div class="claim-text">20. The computer system of <claim-ref idref="CLM-00019">claim 19</claim-ref>, wherein the tangible memory storage further includes software instructions that cause the system to perform:
+<div class="claim-text">repeating the identification, generation, determination, and replacement operations to successive interior surface point sets until the addition of new points would cause the set of points to be closer than a predetermined distance threshold;</div>
+<div class="claim-text">whereby the modified outer surface point set combined with the interior surface point set and any successive interior surface point sets is the meshfree representation of the geometry.</div>
+</div>
+    </div>
+    </div> <div class="claim-dependent"> <div id="CLM-00021" num="00021" class="claim">
+      <div class="claim-text">21. The computer system of <claim-ref idref="CLM-00019">claim 19</claim-ref>, wherein modifying the set of points includes collapsing small triangles to a single point.</div>
+    </div>
+    </div> <div class="claim-dependent"> <div id="CLM-00022" num="00022" class="claim">
+      <div class="claim-text">22. The computer system of <claim-ref idref="CLM-00019">claim 19</claim-ref>, wherein modifying the set of points includes removing all un-connected triangles.</div>
+    </div>
+    </div> <div class="claim-dependent"> <div id="CLM-00023" num="00023" class="claim">
+      <div class="claim-text">23. The computer system of <claim-ref idref="CLM-00019">claim 19</claim-ref>, wherein modifying the set of points includes inserting a new point inside triangles that have low aspect ratios combined with large circum-radii.</div>
+    </div>
+    </div> <div class="claim-dependent"> <div id="CLM-00024" num="00024" class="claim">
+      <div class="claim-text">24. The computer system of <claim-ref idref="CLM-00019">claim 19</claim-ref>, wherein the tangible memory storage further includes software instructions that cause the computer system to perform:
+<div class="claim-text">identifying triangular faces that are difficult to process using a finite element method,</div>
+<div class="claim-text">discarding the identified triangular faces; and retaining the points that are the vertices of the triangle faces.</div>
+</div>
+    </div>
+  </div> </div>
+  </div>
+  </section>
+
+  <section itemprop="application" itemscope>
+
+    <section itemprop="metadata" itemscope>
+      <span itemprop="applicationNumber">US13/071,156</span>
+      <span itemprop="priorityDate">2010-03-24</span>
+      <span itemprop="filingDate">2011-03-24</span>
+      <span itemprop="title">Automated geometric representation of discrete point sets 
+       </span>
+      <span itemprop="ifiStatus">Expired - Fee Related</span>
+      
+      <a href="/patent/US8854366B1/en">
+        <span itemprop="representativePublication">US8854366B1</span>
+        (<span itemprop="primaryLanguage">en</span>)
+      </a>
+    </section>
+
+    <h2>Priority Applications (1)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Application Number</th>
+          <th>Priority Date</th>
+          <th>Filing Date</th>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="priorityApps" itemscope repeat>
+          <td>
+            <span itemprop="applicationNumber">US13/071,156</span>
+            
+            <a href="/patent/US8854366B1/en">
+              <span itemprop="representativePublication">US8854366B1</span>
+                (<span itemprop="primaryLanguage">en</span>)
+            </a>
+          </td>
+          <td itemprop="priorityDate">2010-03-24</td>
+          <td itemprop="filingDate">2011-03-24</td>
+          <td itemprop="title">Automated geometric representation of discrete point sets 
+       </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Applications Claiming Priority (2)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Application Number</th>
+          <th>Priority Date</th>
+          <th>Filing Date</th>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="appsClaimingPriority" itemscope repeat>
+          <td>
+            <span itemprop="applicationNumber">US31693410P</span>
+            
+          </td>
+          <td itemprop="priorityDate">2010-03-24</td>
+          <td itemprop="filingDate">2010-03-24</td>
+          <td itemprop="title"></td>
+        </tr>
+        <tr itemprop="appsClaimingPriority" itemscope repeat>
+          <td>
+            <span itemprop="applicationNumber">US13/071,156</span>
+            <a href="/patent/US8854366B1/en">
+              <span itemprop="representativePublication">US8854366B1</span>
+                (<span itemprop="primaryLanguage">en</span>)
+            </a>
+          </td>
+          <td itemprop="priorityDate">2010-03-24</td>
+          <td itemprop="filingDate">2011-03-24</td>
+          <td itemprop="title">Automated geometric representation of discrete point sets 
+       </td>
+        </tr>
+      </tbody>
+    </table>
+
+    
+
+    
+
+    <h2>Publications (1)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Publication Number</th>
+          <th>Publication Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="pubs" itemscope repeat>
+          <td>
+            <span itemprop="publicationNumber">US8854366B1</span>
+            
+            <span itemprop="thisPatent">true</span>
+            <a href="/patent/US8854366B1/en">
+              US8854366B1
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+          </td>
+          <td itemprop="publicationDate">2014-10-07</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </section>
+
+  <section itemprop="family" itemscope>
+    <h1>Family</h1>
+    <h2>ID=51626965</h2>
+
+    <h2>Family Applications (1)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Application Number</th>
+          <th>Title</th>
+          <th>Priority Date</th>
+          <th>Filing Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="applications" itemscope repeat>
+          <td>
+            <span itemprop="applicationNumber">US13/071,156</span>
+            <span itemprop="ifiStatus">Expired - Fee Related</span>
+            
+            <a href="/patent/US8854366B1/en">
+              <span itemprop="representativePublication">US8854366B1</span>
+                (<span itemprop="primaryLanguage">en</span>)
+            </a>
+          </td>
+          <td itemprop="priorityDate">2010-03-24</td>
+          <td itemprop="filingDate">2011-03-24</td>
+          <td itemprop="title">Automated geometric representation of discrete point sets 
+       </td>
+        </tr>
+      </tbody>
+    </table>
+
+    
+
+    
+
+    <h2>Country Status (1)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Country</th>
+          <th>Link</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="countryStatus" itemscope repeat>
+          <td>
+            <span itemprop="countryCode">US</span>
+            (<span itemprop="num">1</span>)
+            <meta itemprop="thisCountry" content="true">
+          </td>
+          <td>
+            <a href="/patent/US8854366B1/en">
+              <span itemprop="representativePublication">US8854366B1</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Cited By (4)</h2>
+    <table>
+      <caption>* Cited by examiner, † Cited by third party</caption>
+      <thead>
+        <tr>
+          <th>Publication number</th>
+          <th>Priority date</th>
+          <th>Publication date</th>
+          <th>Assignee</th>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="forwardReferencesOrig" itemscope repeat>
+          <td>
+            <a href="/patent/CN109685147A/en">
+              <span itemprop="publicationNumber">CN109685147A</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">2018-12-27</td>
+          <td itemprop="publicationDate">2019-04-26</td>
+          <td><span itemprop="assigneeOriginal">武汉益模科技股份有限公司</span></td>
+          <td itemprop="title">A kind of otherness control methods based on threedimensional model 
+       </td>
+        </tr>
+        <tr itemprop="forwardReferencesOrig" itemscope repeat>
+          <td>
+            <a href="/patent/US11790562B2/en">
+              <span itemprop="publicationNumber">US11790562B2</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">2018-01-19</td>
+          <td itemprop="publicationDate">2023-10-17</td>
+          <td><span itemprop="assigneeOriginal">Interdigital Vc Holdings, Inc.</span></td>
+          <td itemprop="title">Method and apparatus for encoding and decoding three-dimensional scenes in and from a data stream 
+       </td>
+        </tr>
+        <tr itemprop="forwardReferencesOrig" itemscope repeat>
+          <td>
+            <a href="/patent/US11864978B2/en">
+              <span itemprop="publicationNumber">US11864978B2</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">2017-09-07</td>
+          <td itemprop="publicationDate">2024-01-09</td>
+          <td><span itemprop="assigneeOriginal">Versitech Limited</span></td>
+          <td itemprop="title">Bone model, modelling process and system therefor 
+       </td>
+        </tr>
+        <tr itemprop="forwardReferencesOrig" itemscope repeat>
+          <td>
+            <a href="/patent/CN118627366A/en">
+              <span itemprop="publicationNumber">CN118627366A</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">2024-08-12</td>
+          <td itemprop="publicationDate">2024-09-10</td>
+          <td><span itemprop="assigneeOriginal">浙江大学</span></td>
+          <td itemprop="title">
+        A physics-based, uniform, meshless, high-performance point distribution method
+       
+       </td>
+        </tr>
+      </tbody>
+    </table>
+
+    
+
+    <h2>Citations (5)</h2>
+    <table>
+      <caption>* Cited by examiner, † Cited by third party</caption>
+      <thead>
+        <tr>
+          <th>Publication number</th>
+          <th>Priority date</th>
+          <th>Publication date</th>
+          <th>Assignee</th>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="backwardReferencesOrig" itemscope repeat>
+          <td>
+            <a href="/patent/US20020025074A1/en">
+              <span itemprop="publicationNumber">US20020025074A1</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            
+            
+          </td>
+          <td itemprop="priorityDate">2000-08-28</td>
+          <td itemprop="publicationDate">2002-02-28</td>
+          <td>
+            <span itemprop="assigneeOriginal">Wilhelm Robert G.</span>
+          </td>
+          <td itemprop="title">Systems and methods for adaptive sampling and estimating a systematic relationship between a plurality of points 
+       </td>
+        </tr>
+        <tr itemprop="backwardReferencesOrig" itemscope repeat>
+          <td>
+            <a href="/patent/US6570568B1/en">
+              <span itemprop="publicationNumber">US6570568B1</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            
+            
+          </td>
+          <td itemprop="priorityDate">2000-10-10</td>
+          <td itemprop="publicationDate">2003-05-27</td>
+          <td>
+            <span itemprop="assigneeOriginal">International Business Machines Corporation</span>
+          </td>
+          <td itemprop="title">System and method for the coordinated simplification of surface and wire-frame descriptions of a geometric model 
+       </td>
+        </tr>
+        <tr itemprop="backwardReferencesOrig" itemscope repeat>
+          <td>
+            <a href="/patent/US20040197017A1/en">
+              <span itemprop="publicationNumber">US20040197017A1</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            
+            
+          </td>
+          <td itemprop="priorityDate">2003-04-05</td>
+          <td itemprop="publicationDate">2004-10-07</td>
+          <td>
+            <span itemprop="assigneeOriginal">Leica Microsystems Heidelberg Gmbh</span>
+          </td>
+          <td itemprop="title">Method for performing interactions on microscopic subjects that change in space and time, and system therefor 
+       </td>
+        </tr>
+        <tr itemprop="backwardReferencesOrig" itemscope repeat>
+          <td>
+            <a href="/patent/US7324103B2/en">
+              <span itemprop="publicationNumber">US7324103B2</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            
+            
+          </td>
+          <td itemprop="priorityDate">2001-10-30</td>
+          <td itemprop="publicationDate">2008-01-29</td>
+          <td>
+            <span itemprop="assigneeOriginal">Ford Motor Company</span>
+          </td>
+          <td itemprop="title">System and method of direct mesh manipulation 
+       </td>
+        </tr>
+        <tr itemprop="backwardReferencesOrig" itemscope repeat>
+          <td>
+            <a href="/patent/US20120095738A1/en">
+              <span itemprop="publicationNumber">US20120095738A1</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">2009-06-25</td>
+          <td itemprop="publicationDate">2012-04-19</td>
+          <td>
+            <span itemprop="assigneeOriginal">Asahi Glass Company Limited</span>
+          </td>
+          <td itemprop="title">Calculation method for physical value, numerical analysis method, calculation program for physical value, numerical analysis program, calculation device for physical value, and numerical analysis device 
+       </td>
+        </tr>
+      </tbody>
+    </table>
+
+    
+
+    <ul>
+      <li itemprop="applicationsByYear" itemscope repeat>
+        <span itemprop="year">2011</span>
+        <ul>
+          <li itemprop="application" itemscope repeat>
+            <span itemprop="filingDate">2011-03-24</span>
+            <span itemprop="countryCode">US</span>
+            <span itemprop="applicationNumber">US13/071,156</span>
+            <a href="/patent/US8854366B1/en"><span itemprop="documentId">patent/US8854366B1/en</span></a>
+            <span itemprop="legalStatusCat">not_active</span>
+            <span itemprop="legalStatus">Expired - Fee Related</span>
+            <span itemprop="thisApp" content="true" bool></span>
+          </li>
+        </ul>
+      </li>
+    </ul>
+
+    </section>
+
+  <section>
+    <h2>Patent Citations (5)</h2>
+    <table>
+      <caption>* Cited by examiner, † Cited by third party</caption>
+      <thead>
+        <tr>
+          <th>Publication number</th>
+          <th>Priority date</th>
+          <th>Publication date</th>
+          <th>Assignee</th>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="backwardReferences" itemscope repeat>
+          <td>
+            <a href="/patent/US20020025074A1/en">
+              <span itemprop="publicationNumber">US20020025074A1</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            
+            
+          </td>
+          <td itemprop="priorityDate">2000-08-28</td>
+          <td itemprop="publicationDate">2002-02-28</td>
+          <td><span itemprop="assigneeOriginal">Wilhelm Robert G.</span></td>
+          <td itemprop="title">Systems and methods for adaptive sampling and estimating a systematic relationship between a plurality of points 
+       </td>
+        </tr>
+        <tr itemprop="backwardReferences" itemscope repeat>
+          <td>
+            <a href="/patent/US6570568B1/en">
+              <span itemprop="publicationNumber">US6570568B1</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            
+            
+          </td>
+          <td itemprop="priorityDate">2000-10-10</td>
+          <td itemprop="publicationDate">2003-05-27</td>
+          <td><span itemprop="assigneeOriginal">International Business Machines Corporation</span></td>
+          <td itemprop="title">System and method for the coordinated simplification of surface and wire-frame descriptions of a geometric model 
+       </td>
+        </tr>
+        <tr itemprop="backwardReferences" itemscope repeat>
+          <td>
+            <a href="/patent/US7324103B2/en">
+              <span itemprop="publicationNumber">US7324103B2</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            
+            
+          </td>
+          <td itemprop="priorityDate">2001-10-30</td>
+          <td itemprop="publicationDate">2008-01-29</td>
+          <td><span itemprop="assigneeOriginal">Ford Motor Company</span></td>
+          <td itemprop="title">System and method of direct mesh manipulation 
+       </td>
+        </tr>
+        <tr itemprop="backwardReferences" itemscope repeat>
+          <td>
+            <a href="/patent/US20040197017A1/en">
+              <span itemprop="publicationNumber">US20040197017A1</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            
+            
+          </td>
+          <td itemprop="priorityDate">2003-04-05</td>
+          <td itemprop="publicationDate">2004-10-07</td>
+          <td><span itemprop="assigneeOriginal">Leica Microsystems Heidelberg Gmbh</span></td>
+          <td itemprop="title">Method for performing interactions on microscopic subjects that change in space and time, and system therefor 
+       </td>
+        </tr>
+        <tr itemprop="backwardReferences" itemscope repeat>
+          <td>
+            <a href="/patent/US20120095738A1/en">
+              <span itemprop="publicationNumber">US20120095738A1</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">2009-06-25</td>
+          <td itemprop="publicationDate">2012-04-19</td>
+          <td><span itemprop="assigneeOriginal">Asahi Glass Company Limited</span></td>
+          <td itemprop="title">Calculation method for physical value, numerical analysis method, calculation program for physical value, numerical analysis program, calculation device for physical value, and numerical analysis device 
+       </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Non-Patent Citations (8)</h2>
+    <table>
+      <caption>* Cited by examiner, † Cited by third party</caption>
+      <thead>
+        <tr>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="detailedNonPatentLiterature" itemscope repeat>
+          <td>
+            <span itemprop="title">Collier, N. O. 2009. The quasi-uniformity condition and three-dimensional geometry representation as it applies to the reproducing kernel element method. Theses and Dissertations. Paper 1904. http://scholarcommons.usf.edu/etd/1904.</span>
+            
+            
+          </td>
+        </tr>
+        <tr itemprop="detailedNonPatentLiterature" itemscope repeat>
+          <td>
+            <span itemprop="title">Li, S.; Lu, H.; Han, W.; Liu, W. K.; Simkins Jr., D. C. 2004. Reproducing Kernel Element Method: Part II. Globally Conforming Im /Cn Hierarchies. Computer Methods in Applied Mechanics and Engineering. 193:953-987.</span>
+            
+            
+          </td>
+        </tr>
+        <tr itemprop="detailedNonPatentLiterature" itemscope repeat>
+          <td>
+            <span itemprop="title">Liu, W. K.; Han, W.; Lu, H.; Li, S.; Cao, J. 2004. Reproducing Kernel Element Method: Part I. Theoretical Formulation. Computer Methods in Applied Mechanics and Engineering. 193:933-951.</span>
+            
+            
+          </td>
+        </tr>
+        <tr itemprop="detailedNonPatentLiterature" itemscope repeat>
+          <td>
+            <span itemprop="title">Lu, H.; Li, S.; Simkins Jr., D. C.; Liu, W. K.; Cao, J. 2004. Reproducing Kernel Element Method: Part III. Generalized Enrichment and Applications. Computer Methods in Applied Mechanics and Engineering. 193:989-1011.</span>
+            
+            
+          </td>
+        </tr>
+        <tr itemprop="detailedNonPatentLiterature" itemscope repeat>
+          <td>
+            <span itemprop="title">Simkins Jr., D. C.; Collier, N.; Juha, M.; Whitenack, L. B. 2008. A Framework for Studying the RKEM Representation of Discrete Point Sets. Meshfree Methods for Partial Differential Equations IV. Lecture Notes in Computational Science and Engineering. 65:301-314.</span>
+            
+            
+          </td>
+        </tr>
+        <tr itemprop="detailedNonPatentLiterature" itemscope repeat>
+          <td>
+            <span itemprop="title">Simkins Jr., D. C.; Kumar, A.; Collier, N.; Whitenack, L. B. May 24, 2007. Geometry representation, modification and iterative design using RKEM. Comput. Methods Appl. Mech. Engrg. 196:4304-4320.</span>
+            
+            
+          </td>
+        </tr>
+        <tr itemprop="detailedNonPatentLiterature" itemscope repeat>
+          <td>
+            <span itemprop="title">Simkins Jr., D. C.; Li, S.; Lu, H.; Liu, W. K. 2004. Reproducing Kernel Element Method: Part IV. Globally Compatible Cn (n&gt;=1) triangular hierarchy. Computer Methods in Applied Mechanics and Engineering. 193:1013-1034.</span>
+            
+            
+          </td>
+        </tr>
+        <tr itemprop="detailedNonPatentLiterature" itemscope repeat>
+          <td>
+            <span itemprop="title">Simkins Jr., D. C.; Li, S.; Lu, H.; Liu, W. K. 2004. Reproducing Kernel Element Method: Part IV. Globally Compatible Cn (n≧1) triangular hierarchy. Computer Methods in Applied Mechanics and Engineering. 193:1013-1034.</span>
+            
+            
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <h2>Cited By (7)</h2>
+  <table>
+    <caption>* Cited by examiner, † Cited by third party</caption>
+    <thead>
+      <tr>
+        <th>Publication number</th>
+        <th>Priority date</th>
+        <th>Publication date</th>
+        <th>Assignee</th>
+        <th>Title</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr itemprop="forwardReferences" itemscope repeat>
+        <td>
+          <a href="/patent/US11864978B2/en">
+            <span itemprop="publicationNumber">US11864978B2</span>
+            (<span itemprop="primaryLanguage">en</span>)
+          </a>
+          <span itemprop="examinerCited">*</span>
+          
+        </td>
+        <td itemprop="priorityDate">2017-09-07</td>
+        <td itemprop="publicationDate">2024-01-09</td>
+        <td><span itemprop="assigneeOriginal">Versitech Limited</span></td>
+        <td itemprop="title">Bone model, modelling process and system therefor 
+       </td>
+      </tr>
+      <tr itemprop="forwardReferences" itemscope repeat>
+        <td>
+          <a href="/patent/US20240325155A1/en">
+            <span itemprop="publicationNumber">US20240325155A1</span>
+            (<span itemprop="primaryLanguage">en</span>)
+          </a>
+          <span itemprop="examinerCited">*</span>
+          
+        </td>
+        <td itemprop="priorityDate">2017-09-07</td>
+        <td itemprop="publicationDate">2024-10-03</td>
+        <td><span itemprop="assigneeOriginal">Versitech Limited</span></td>
+        <td itemprop="title">Bone model, modelling process and system therefor 
+       </td>
+      </tr>
+      <tr itemprop="forwardReferences" itemscope repeat>
+        <td>
+          <a href="/patent/US11790562B2/en">
+            <span itemprop="publicationNumber">US11790562B2</span>
+            (<span itemprop="primaryLanguage">en</span>)
+          </a>
+          <span itemprop="examinerCited">*</span>
+          
+        </td>
+        <td itemprop="priorityDate">2018-01-19</td>
+        <td itemprop="publicationDate">2023-10-17</td>
+        <td><span itemprop="assigneeOriginal">Interdigital Vc Holdings, Inc.</span></td>
+        <td itemprop="title">Method and apparatus for encoding and decoding three-dimensional scenes in and from a data stream 
+       </td>
+      </tr>
+      <tr itemprop="forwardReferences" itemscope repeat>
+        <td>
+          <a href="/patent/US12249107B2/en">
+            <span itemprop="publicationNumber">US12249107B2</span>
+            (<span itemprop="primaryLanguage">en</span>)
+          </a>
+          
+          
+        </td>
+        <td itemprop="priorityDate">2018-01-19</td>
+        <td itemprop="publicationDate">2025-03-11</td>
+        <td><span itemprop="assigneeOriginal">Interdigital Vc Holdings, Inc.</span></td>
+        <td itemprop="title">Method and apparatus for encoding and decoding three-dimensional scenes in and from a data stream 
+       </td>
+      </tr>
+      <tr itemprop="forwardReferences" itemscope repeat>
+        <td>
+          <a href="/patent/CN109685147A/en">
+            <span itemprop="publicationNumber">CN109685147A</span>
+            (<span itemprop="primaryLanguage">en</span>)
+          </a>
+          <span itemprop="examinerCited">*</span>
+          
+        </td>
+        <td itemprop="priorityDate">2018-12-27</td>
+        <td itemprop="publicationDate">2019-04-26</td>
+        <td><span itemprop="assigneeOriginal">武汉益模科技股份有限公司</span></td>
+        <td itemprop="title">A kind of otherness control methods based on threedimensional model 
+       </td>
+      </tr>
+      <tr itemprop="forwardReferences" itemscope repeat>
+        <td>
+          <a href="/patent/CN109685147B/en">
+            <span itemprop="publicationNumber">CN109685147B</span>
+            (<span itemprop="primaryLanguage">en</span>)
+          </a>
+          <span itemprop="examinerCited">*</span>
+          
+        </td>
+        <td itemprop="priorityDate">2018-12-27</td>
+        <td itemprop="publicationDate">2023-08-11</td>
+        <td><span itemprop="assigneeOriginal">武汉益模科技股份有限公司</span></td>
+        <td itemprop="title">
+        A Method of Difference Comparison Based on 3D Model
+       
+       </td>
+      </tr>
+      <tr itemprop="forwardReferences" itemscope repeat>
+        <td>
+          <a href="/patent/CN118627366A/en">
+            <span itemprop="publicationNumber">CN118627366A</span>
+            (<span itemprop="primaryLanguage">en</span>)
+          </a>
+          <span itemprop="examinerCited">*</span>
+          
+        </td>
+        <td itemprop="priorityDate">2024-08-12</td>
+        <td itemprop="publicationDate">2024-09-10</td>
+        <td><span itemprop="assigneeOriginal">浙江大学</span></td>
+        <td itemprop="title">
+        A physics-based, uniform, meshless, high-performance point distribution method
+       
+       </td>
+      </tr>
+    </tbody>
+  </table>
+
+  
+
+  <section>
+    <h2>Similar Documents</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Publication</th>
+          <th>Publication Date</th>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            
+            <meta itemprop="isScholar" content="true">
+              <meta itemprop="scholarID" content="5771577132125346542">
+              <a href="/scholar/5771577132125346542"><span itemprop="scholarAuthors">Song et al.</span></a>
+            
+          </td>
+          <td>
+            
+            <time itemprop="publicationDate" datetime="2009">2009</time>
+            
+          </td>
+          <td itemprop="title">A progressive point cloud simplification algorithm with preserved sharp edge data</td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/US8384716B2/en">
+                <span itemprop="publicationNumber">US8384716B2</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2013-02-26">2013-02-26</time>
+            
+            
+          </td>
+          <td itemprop="title">Image processing method 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            
+            <meta itemprop="isScholar" content="true">
+              <meta itemprop="scholarID" content="5523060994366914675">
+              <a href="/scholar/5523060994366914675"><span itemprop="scholarAuthors">Chan et al.</span></a>
+            
+          </td>
+          <td>
+            
+            <time itemprop="publicationDate" datetime="2017">2017</time>
+            
+          </td>
+          <td itemprop="title">Volumetric parametrization from a level set boundary representation with PHT-splines</td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN102812463A/en">
+                <span itemprop="publicationNumber">CN102812463A</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2012-12-05">2012-12-05</time>
+            
+            
+          </td>
+          <td itemprop="title">Method And System Enabling 3D Printing Of Three-dimensional Object Models 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            
+            <meta itemprop="isScholar" content="true">
+              <meta itemprop="scholarID" content="9799553975049783344">
+              <a href="/scholar/9799553975049783344"><span itemprop="scholarAuthors">Zachow et al.</span></a>
+            
+          </td>
+          <td>
+            
+            <time itemprop="publicationDate" datetime="2007">2007</time>
+            
+          </td>
+          <td itemprop="title">3D reconstruction of individual anatomy from medical image data: Segmentation and geometry processing</td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/WO2018097880A1/en">
+                <span itemprop="publicationNumber">WO2018097880A1</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2018-05-31">2018-05-31</time>
+            
+            
+          </td>
+          <td itemprop="title">Systems and methods for an integrated system for visualizing, simulating, modifying and 3d printing 3d objects 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/EP3852023A1/en">
+                <span itemprop="publicationNumber">EP3852023A1</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2021-07-21">2021-07-21</time>
+            
+            
+          </td>
+          <td itemprop="title">Machine learning device, inference device, program, and learned model 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            
+            <meta itemprop="isScholar" content="true">
+              <meta itemprop="scholarID" content="14938099434857349328">
+              <a href="/scholar/14938099434857349328"><span itemprop="scholarAuthors">Ito et al.</span></a>
+            
+          </td>
+          <td>
+            
+            <time itemprop="publicationDate" datetime="2006">2006</time>
+            
+          </td>
+          <td itemprop="title">Robust generation of high‐quality unstructured meshes on realistic biomedical geometry</td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            
+            <meta itemprop="isScholar" content="true">
+              <meta itemprop="scholarID" content="5878658555036578604">
+              <a href="/scholar/5878658555036578604"><span itemprop="scholarAuthors">Kirilov et al.</span></a>
+            
+          </td>
+          <td>
+            
+            <time itemprop="publicationDate" datetime="2025">2025</time>
+            
+          </td>
+          <td itemprop="title">High-order curvilinear mesh generation from third-party meshes</td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            
+            <meta itemprop="isScholar" content="true">
+              <meta itemprop="scholarID" content="4520258392300609327">
+              <a href="/scholar/4520258392300609327"><span itemprop="scholarAuthors">Solomon et al.</span></a>
+            
+          </td>
+          <td>
+            
+            <time itemprop="publicationDate" datetime="2014">2014</time>
+            
+          </td>
+          <td itemprop="title">Design of anthropomorphic textured phantoms for CT performance evaluation</td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN104952068B/en">
+                <span itemprop="publicationNumber">CN104952068B</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2017-11-21">2017-11-21</time>
+            
+            
+          </td>
+          <td itemprop="title">A kind of vertebra characteristic point automatic identifying method 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN121837537A/en">
+                <span itemprop="publicationNumber">CN121837537A</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2026-04-10">2026-04-10</time>
+            
+            
+          </td>
+          <td itemprop="title">Geometric materialization method and system for organ model 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            
+            <meta itemprop="isScholar" content="true">
+              <meta itemprop="scholarID" content="18097444528617088172">
+              <a href="/scholar/18097444528617088172"><span itemprop="scholarAuthors">Liu et al.</span></a>
+            
+          </td>
+          <td>
+            
+            <time itemprop="publicationDate" datetime="2025">2025</time>
+            
+          </td>
+          <td itemprop="title">Fast intersection-free remeshing of triangular meshes</td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN111402221A/en">
+                <span itemprop="publicationNumber">CN111402221A</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2020-07-10">2020-07-10</time>
+            
+            
+          </td>
+          <td itemprop="title">Image processing method and device and electronic equipment 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/EP4104141B1/en">
+                <span itemprop="publicationNumber">EP4104141B1</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2025-07-16">2025-07-16</time>
+            
+            
+          </td>
+          <td itemprop="title">Apparatus and method for image processing 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/JP3928016B2/en">
+                <span itemprop="publicationNumber">JP3928016B2</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2007-06-13">2007-06-13</time>
+            
+            
+          </td>
+          <td itemprop="title">
+        Triangular mesh generation method and program using maximum angle method
+       
+     </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            
+            <meta itemprop="isScholar" content="true">
+              <meta itemprop="scholarID" content="8340189130082409086">
+              <a href="/scholar/8340189130082409086"><span itemprop="scholarAuthors">Foteinos et al.</span></a>
+            
+          </td>
+          <td>
+            
+            <time itemprop="publicationDate" datetime="2013">2013</time>
+            
+          </td>
+          <td itemprop="title">High-quality multi-tissue mesh generation for finite element analysis</td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            
+            <meta itemprop="isScholar" content="true">
+              <meta itemprop="scholarID" content="6786405702662611902">
+              <a href="/scholar/6786405702662611902"><span itemprop="scholarAuthors">Shepherd et al.</span></a>
+            
+          </td>
+          <td>
+            
+            <time itemprop="publicationDate" datetime="2009">2009</time>
+            
+          </td>
+          <td itemprop="title">Hexahedral mesh generation for biomedical models in SCIRun</td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN101331524A/en">
+                <span itemprop="publicationNumber">CN101331524A</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2008-12-24">2008-12-24</time>
+            
+            
+          </td>
+          <td itemprop="title">
+        Surface Tessellation of Shape Models
+       
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            
+            <meta itemprop="isScholar" content="true">
+              <meta itemprop="scholarID" content="17566639642188584835">
+              <a href="/scholar/17566639642188584835"><span itemprop="scholarAuthors">Klaas et al.</span></a>
+            
+          </td>
+          <td>
+            
+            <time itemprop="publicationDate" datetime="2013">2013</time>
+            
+          </td>
+          <td itemprop="title">Construction of models and meshes of heterogeneous material microstructures from image data</td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            
+            <meta itemprop="isScholar" content="true">
+              <meta itemprop="scholarID" content="12970210265924557123">
+              <a href="/scholar/12970210265924557123"><span itemprop="scholarAuthors">Rohleder et al.</span></a>
+            
+          </td>
+          <td>
+            
+            <time itemprop="publicationDate" datetime="2022">2022</time>
+            
+          </td>
+          <td itemprop="title">Cross-domain metal segmentation for CBCT metal artifact reduction</td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN117635810A/en">
+                <span itemprop="publicationNumber">CN117635810A</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2024-03-01">2024-03-01</time>
+            
+            
+          </td>
+          <td itemprop="title">
+        Three-dimensional model processing methods, devices, equipment and media
+       
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/JPWO2017043503A1/en">
+                <span itemprop="publicationNumber">JPWO2017043503A1</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2018-06-28">2018-06-28</time>
+            
+            
+          </td>
+          <td itemprop="title">
+        Structure estimation device, structure estimation method, and program
+       
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN114549791B/en">
+                <span itemprop="publicationNumber">CN114549791B</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2022-07-12">2022-07-12</time>
+            
+            
+          </td>
+          <td itemprop="title">Automatic matching method and device for attributes of blood vessel component materials 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            
+            <meta itemprop="isScholar" content="true">
+              <meta itemprop="scholarID" content="14712202388384510406">
+              <a href="/scholar/14712202388384510406"><span itemprop="scholarAuthors">Cristea et al.</span></a>
+            
+          </td>
+          <td>
+            
+            <time itemprop="publicationDate" datetime="2025">2025</time>
+            
+          </td>
+          <td itemprop="title">Automated Mesh Repair for Medical Model 3D Printing: A Robust Algorithm for Geometry Correction and Internal Cavity Elimination</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Legal Events</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Code</th>
+          <th>Title</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="legalEvents" itemscope repeat>
+          <td><time itemprop="date" datetime="2011-06-03">2011-06-03</time></td>
+          <td itemprop="code">AS</td>
+          <td itemprop="title">Assignment</td>
+          <td>
+            <p itemprop="attributes" itemscope repeat>
+              <strong itemprop="label">Owner name</strong>:
+              <span itemprop="value">UNIVERSITY OF SOUTH FLORIDA, FLORIDA</span>
+            </p>
+            <p itemprop="attributes" itemscope repeat>
+              <strong itemprop="label">Free format text</strong>:
+              <span itemprop="value">ASSIGNMENT OF ASSIGNORS INTEREST;ASSIGNORS:SIMKINS, DANIEL;COLLIER, NATHANIEL;SIGNING DATES FROM 20110528 TO 20110602;REEL/FRAME:026384/0050</span>
+            </p>
+          </td>
+        </tr>
+        <tr itemprop="legalEvents" itemscope repeat>
+          <td><time itemprop="date" datetime="2014-09-17">2014-09-17</time></td>
+          <td itemprop="code">STCF</td>
+          <td itemprop="title">Information on status: patent grant</td>
+          <td>
+            <p itemprop="attributes" itemscope repeat>
+              <strong itemprop="label">Free format text</strong>:
+              <span itemprop="value">PATENTED CASE</span>
+            </p>
+          </td>
+        </tr>
+        <tr itemprop="legalEvents" itemscope repeat>
+          <td><time itemprop="date" datetime="2018-04-05">2018-04-05</time></td>
+          <td itemprop="code">MAFP</td>
+          <td itemprop="title">Maintenance fee payment</td>
+          <td>
+            <p itemprop="attributes" itemscope repeat>
+              <strong itemprop="label">Free format text</strong>:
+              <span itemprop="value">PAYMENT OF MAINTENANCE FEE, 4TH YR, SMALL ENTITY (ORIGINAL EVENT CODE: M2551)</span>
+            </p>
+            <p itemprop="attributes" itemscope repeat>
+              <strong itemprop="label">Year of fee payment</strong>:
+              <span itemprop="value">4</span>
+            </p>
+          </td>
+        </tr>
+        <tr itemprop="legalEvents" itemscope repeat>
+          <td><time itemprop="date" datetime="2022-05-30">2022-05-30</time></td>
+          <td itemprop="code">FEPP</td>
+          <td itemprop="title">Fee payment procedure</td>
+          <td>
+            <p itemprop="attributes" itemscope repeat>
+              <strong itemprop="label">Free format text</strong>:
+              <span itemprop="value">MAINTENANCE FEE REMINDER MAILED (ORIGINAL EVENT CODE: REM.); ENTITY STATUS OF PATENT OWNER: SMALL ENTITY</span>
+            </p>
+          </td>
+        </tr>
+        <tr itemprop="legalEvents" itemscope repeat>
+          <td><time itemprop="date" datetime="2022-11-14">2022-11-14</time></td>
+          <td itemprop="code">LAPS</td>
+          <td itemprop="title">Lapse for failure to pay maintenance fees</td>
+          <td>
+            <p itemprop="attributes" itemscope repeat>
+              <strong itemprop="label">Free format text</strong>:
+              <span itemprop="value">PATENT EXPIRED FOR FAILURE TO PAY MAINTENANCE FEES (ORIGINAL EVENT CODE: EXP.); ENTITY STATUS OF PATENT OWNER: SMALL ENTITY</span>
+            </p>
+          </td>
+        </tr>
+        <tr itemprop="legalEvents" itemscope repeat>
+          <td><time itemprop="date" datetime="2022-11-14">2022-11-14</time></td>
+          <td itemprop="code">STCH</td>
+          <td itemprop="title">Information on status: patent discontinuation</td>
+          <td>
+            <p itemprop="attributes" itemscope repeat>
+              <strong itemprop="label">Free format text</strong>:
+              <span itemprop="value">PATENT EXPIRED DUE TO NONPAYMENT OF MAINTENANCE FEES UNDER 37 CFR 1.362</span>
+            </p>
+          </td>
+        </tr>
+        <tr itemprop="legalEvents" itemscope repeat>
+          <td><time itemprop="date" datetime="2022-12-06">2022-12-06</time></td>
+          <td itemprop="code">FP</td>
+          <td itemprop="title">Lapsed due to failure to pay maintenance fee</td>
+          <td>
+            <p itemprop="attributes" itemscope repeat>
+              <strong itemprop="label">Effective date</strong>:
+              <span itemprop="value">20221007</span>
+            </p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</article>
+
+    </search-app>
+    
+    <script></script>
+    <script type="text/javascript" src="//www.gstatic.com/feedback/api.js"></script>
+    <script type="text/javascript" src="//www.gstatic.com/feedback/js/help/prod/service/lazy.min.js"></script>
+    <script type="text/javascript">
+      if (window.help && window.help.service) {
+        helpApi = window.help.service.Lazy.create(0, {apiKey: 'AIzaSyDTEI_0tLX4varJ7bwK8aT-eOI5qr3BmyI', locale: 'en-US'});
+        window.requestedSurveys = new Set();
+        window.requestSurvey = function(triggerId) {
+          if (window.requestedSurveys.has(triggerId)) {
+            return;
+          }
+          window.requestedSurveys.add(triggerId);
+          helpApi.requestSurvey({
+            triggerId: triggerId,
+            enableTestingMode: false,
+            callback: (requestSurveyCallbackParam) => {
+              if (!requestSurveyCallbackParam.surveyData) {
+                return;
+              }
+              helpApi.presentSurvey({
+                productData: {
+                  productVersion: window.version,
+                  customData: {
+                    "experiments": "",
+                  },
+                },
+                surveyData: requestSurveyCallbackParam.surveyData,
+                colorScheme: 1,
+                customZIndex: 10000,
+              });
+            }
+          });
+        };
+
+        window.requestSurvey('YXTwAsvoW0kedxbuTdH0RArc9VhT');
+      }
+    </script>
+    <script src="/sw/null_loader.js"></script>
+  </body>
+</html>

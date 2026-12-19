@@ -1,0 +1,9 @@
+
+running 1 test
+test replay::t::video_replay has been running for over 60 seconds
+d1: 6521 dabs, 1162 steps + 856 drying, tau 0.481, 542.855891368s
+test replay::t::video_replay ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 542.87s
+
+{"name": "d1", "score": 0.8425, "iou": 0.7825, "tone": 0.7577, "edge": 0.8693, "diffusion": 0.9606, "specks_video": 0.0149, "specks_lab": 0.0115, "lum_lab": 0.413, "lum_video": 0.415, "delay_med_video": 0.0, "delay_med_lab": -2.0, "prof_video": [0.572, 0.566, 0.562, 0.561, 0.567, 0.579, 0.549, 0.464, 0.0, 0.351, 0.274, 0.22, 0.17, 0.129, 0.109, 0.095, 0.088, 0.08, 0.073, 0.068], "prof_lab": [0.585, 0.582, 0.58, 0.579, 0.575, 0.567, 0.55, 0.466, 0.0, 0.26, 0.124, 0.104, 0.096, 0.089, 0.078, 0.065, 0.049, 0.036, 0.028, 0.023]}

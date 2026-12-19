@@ -1,0 +1,402 @@
+    PRESSURE BASED INK DIFFUSION MODEL FOR REAL-TIME
+           SIMULATION OF CHINESE CALLIGRAPHY
+
+
+                                                         Ye Wang and Jon Rokne
+                                   Department of Computer Science, University of Calgary, Canada
+
+
+
+
+Keywords:        Non-Photorealistic Rendering, Chinese Calligraphy and Ink Painting, Simulation of Ink Diffusion, Pressure
+                 Based Modeling.
+
+Abstract:        This paper describes a novel approach to simulating Chinese calligraphy for digital image purposes. The
+                 approach includes an ink diffusion model, a multi-layer paper model, a brush model, and the simulation
+                 of special effects. Special attention is given to the ink diffusion effect which is of importance in Chinese
+                 calligraphy. When the ink is deposited onto absorbent paper, it spreads outside the original border of a stroke
+                 since the flow of water will transport carbon particles along the capillary tubes found in the paper. The ink flow
+                 model is based on a new algorithm simulating dynamic ink diffusion into absorbent paper. In this capillary
+                 network based paper model, the pressure at each node can be obtained from Darcy’s law applied to the ink
+                 used in the calligraphy on each edge and it is proportional to the density of capillaries. The deposition layer of
+                 the paper is furthermore used to simulate the deposition of carbon particles into the paper and it is also used to
+                 simulate the washing out effects. Ink effects such as irregular edges and back run effect can also be simulated.
+                 The system is efficient and can create realistic Chinese calligraphy in real-time.
+
+
+
+1    INTRODUCTION                                                                2     RELATED WORK
+Chinese calligraphy and Chinese painting have been                               Simulating Chinese calligraphy and Chinese painting
+refined over thousands of years into distinctly Orien-                           on a computer is an interesting topic which has at-
+tal artforms. In the past, these artforms could only                             tracted a number of researchers. One of the earliest
+be practiced using traditional tools and instruments.                            attempts is that of Strassmanns (Strassmann, 1986)
+With the advent of the computer, a powerful tool                                 who simulated the calligraphy brush as a 1D array of
+that can be adapted to a variety of simulation tasks,                            bristles. Following this Guo and Kunii (Guo and Ku-
+these artistic expressions can be simulated in a very                            nii, 1991) proposed a model to simulate rice paper
+realistic manner. Since these artforms are artistic                              which consisted of a mesh with randomly distributed
+expressions of reality they can be considered to be                              fibers. They divided the simulation into small regions
+non-photorealistic expressions, although calligraphy                             and distributed the fibers so that the local fiber dis-
+might also be considered to be a photorealistic expres-                          tribution was random and the global distribution uni-
+sion since the desired results shown should be as close                          form. However, the complex mechanisms of ink dif-
+to the real ones as possible.                                                    fusion and water percolation were not simulated ad-
+    In this paper, an efficient novel approach to simu-                          equately. This meant that the characteristics of the
+late ink diffusion and percolation based on the phys-                            calligraphic brush interaction with the paper through
+ical mechanism of ink diffusion in rice paper is pre-                            diffusion of the ink could not be simulated sufficiently
+sented. Together with simulation of ink dispersion,                              realistically.
+paper and ink interaction and Chinese calligraphy                                    Kunii et al. (Kunii et al., 1995) later proposed a
+brush techniques, this forms a complete system con-                              multidimensional diffusion model including three dis-
+sisting of four main parts: the brush model, the ink                             tinct zones (initial zone, black border, and gray zone).
+and water transfer model, the virtual paper simulation                           Their model simulated ink diffusion, and it can also
+and special effects simulation.                                                  be applied to black ink rendering. However, the dif-
+
+
+
+
+     Wang Y. and Rokne J. (2007).
+                                                                                                                                     271
+     PRESSURE BASED INK DIFFUSION MODEL FOR REAL-TIME SIMULATION OF CHINESE CALLIGRAPHY.
+     In Proceedings of the Second International Conference on Computer Graphics Theory and Applications - GM/R, pages 271-276
+     DOI: 10.5220/0002071902710276
+     Copyright c SciTePress
+GRAPP 2007 - International Conference on Computer Graphics Theory and Applications
+
+
+
+
+fusion rate was a constant in his model, which is not         ing cell values in the same layer, and possibly in a
+realistic when ink is deposited on the highly absorbent       layer above and below. They have to distribute the
+rice paper.                                                   system by breaking up the whole grid in smaller sub-
+    A paper model consisting of three layers was in-          grids that are simulated on separate processing units.
+troduced by Curtis et al. (Curtis et al., 1997). They         The results are sent back to the parent application and
+use a cellular automaton to simulate fluid flow and           combined with the results of other subpapers to pro-
+pigment dispersion and the layering to simulate vari-         duce the final image. Tsai et al. (Tsai et al., 2005)
+ous watercolor effects, such as edge-darking, granula-        discussed diffusion rendering of ink painting and fo-
+tion, back runs, separation of pigments, and glazing.         cussed on synthesizing artistic effects of ink-refusal
+Their approach did not include the permeability ef-           and stroke-trace-reservation. This was the first paper
+fect, which means that the subtle ink patterns of Chi-        to take the quantity of glue in the paper as one im-
+nese calligraphy and painting can not be simulated by         portant parameters of the structure of paper in the ink
+their model. Lee (Lee, 2001) improved Kunii’s (Ku-            diffusion simulation.
+nii et al., 1995) model by using a two perpendicular              Chu and Tai (Chu and Tai, 2005) presented a fluid
+directions model that includes a texture structure and        flow model based on the lattice Boltzmann equation
+sinusoidal variations to simulate rice paper. In this         (LBE) (Succi, 2001) for simulating percolation in ab-
+paper model, the paper is divided into square regions         sorbent paper. Instead of starting with a macroscopic
+called ”papels”. They developed the sinusoidal wave           description of the fluid, the LBE modeled the physics
+schema for representing the flow of ink through a fiber       of fluid particles at a macroscopic level. They adapted
+mesh. However, the fiber mesh model used in the pa-           the basic LBE method to incorporate various features
+per is quite different from the fiber structure in real pa-   needed for the special case of percolation. The pa-
+per and the wave algorithm for the diffusion process          per thickness patterns obtained by scanning the paper
+is different from the real physical diffusion process.        against a dark background were stored aa a texture
+This means that the model only simulates processes            map.
+of this kind which do not conform closely to the phys-
+ical processes for ink flow in paper. Based on Lee’s
+(Lee, 2001) fiber mesh structure and layer structure          3 CHINESE INK AND PAPER
+for each paper cell, Yu et al. (Yu et al., 2003) pre-
+sented a local equilibrium model (LEM) which sim-             Chinese ink is a mixture of soot and glue which is
+ulated the movement of water and ink on and in pa-            ground together with water to get black liquid ink.
+per. Their modified layer model simulated overlapped          The soot is composed of carbon particles which are
+strokes successfully. However, without the physical           easily dissolved in water. The dimension of a carbon
+process based simulation, the simulation of the ink           particle is in the range of 10-150 nm, thus it can seep
+diffusion phenomenon was not realistic. Xiaofeng              into the paper easily and produce the extraordinary
+(Xiaofeng Mi, 2004) used different droplet models             rendering effects of the Chinese calligraphy.
+to simulate the tangent area between brush and pa-                Rice paper is often used in Chinese calligraphy. It
+per and based on these models they developed a vir-           is highly absorbent because of the special materials
+tual brush model which is inspired by calligraphy and         used and the very thin fiber structures. To reduce its
+painting experience. Their models were able to create         absorbency, the paper can be soaked with alum water.
+realistic looking results in real time.                       The higher the density of the alum water, the lower
+    Huang et al. (Huang et al., 2003) presented a             the absorbency of the paper will be. So the rendering
+method which can simulate a variety of tones on dif-          effect is mainly determined by paper absorbency and
+ferent types of paper. Both a regular fiber mesh whose        fiber structure.
+fibers are uniformly aligned and an irregularly dis-              The simulation of Chinese calligraphy includes
+tributed fiber mesh consisting of randomly positioned         three parts:
+fibers were simulated in this paper. The diffusion of         1) Paper model: The paper consists of a mesh with
+brush strokes can be easily controlled, according to             randomly distributed fibers. To model this fiber
+experimental data and users can specify parameters               structure, the paper is divided into small square
+to get the desired effects. Van et al. (T. V. Laer-              cells. Each cell has four neighbors which are con-
+hoven, 2004) developed a layered paper model which               nected with fibers and each cell of the paper is
+divides the paper into a grid of small subpapers. Each           simulated as a network flow model with a node
+layer is implemented as a two-dimensional grid of                and four edges. Each edge represents a bundle of
+cells that exchange certain amounts of water with ink.           capillaries and the node acts as a reservoir which
+It updates all cell values according to their neighbor-          stores the water flowing into it. The water will
+
+
+
+272
+        PRESSURE BASED INK DIFFUSION MODEL FOR REAL-TIME SIMULATION OF CHINESE CALLIGRAPHY
+
+
+
+
+      flow out the cell along the edges only when it is        5 INK FLOW MODEL
+      full of water.
+2) Ink flow model: The two layer model, a diffu-               A network based flow model can be used in the diffu-
+   sion layer and a deposition layer, will be used to          sion layer.
+   simulate the ink flow on the rice paper. The net-
+   work based flow model will be used in the diffu-            5.1    Darcy’s law
+   sion layer to model the water flow in the paper and
+   also to determine the final region of the ink marks.        Darcy’s law is commonly used to study the flow in
+   The deposition layer can model the carbon parti-            porous media in groundwater hydrology. As a macro-
+   cles deposited into the paper. It is also used to           scopic law, it doesn’t tell us about the flow through
+   simulate the washing out effects when the area is           individual pores. Since paper is a typical porous
+   painted later.                                              medium, the water diffusion in it can also be mod-
+                                                               eled by Darcy’s law. As the flow through the indi-
+3) Absorption: As the ink flows in the paper, the
+                                                               vidual pores formed by the fibers of the paper is not
+   carbon particles will be absorbed by the fibers and
+                                                               important, we mainly consider the flow through the
+   deposited into the paper. Thus the density of the
+                                                               capillary bundles from one cell to another. According
+   ink changes as it flows along the fiber network.
+                                                               to Darcy’s law, the flow through the pipe composed of
+   These effects are considered in our simulation as
+                                                               capillary bundle is
+   they affect the final rendering result.
+                                                                                      Q = KJS                       (2)
+                                                               where Q(m3 /s) is the flux of the diffusion, S(m2 ) is
+4      PAPER MODEL                                             the area of the cross section of the pipe which is con-
+                                                               sist of a bundle of capillaries, J is the gradient of the
+To simulate the texture of the paper, we add a uni-            pressure of the flow(the pressure on unit length of the
+formly distributed random number for modeling the              pipe along the flow direction), and K(m/s)is the dif-
+fiber density of each edge.                                    fusion coefficient of the pipe.
+    If the average fiber density is Denave , the standard
+deviation of the uniform distribution is Stddev , then         5.2    Flow in Capillary Networks
+the fiber density of each edge will be:
+Denedge = Denave + 2 ∗ Xtddev ∗ [rand(Xp , Xp−1 − 0.5]         For two nodes connected with capillaries as shown
+                                                     (1)       in Figure 1(a), if the pressure at nodes m and m + 1
+where Yp and Xp is the size of the fiber mesh of the           are pm and pm+1 , the length of the edge is Lm , the
+paper. rand(M, N) is an M × N matrix with random               diffusion coefficient is Km and the cross-section is Sm ,
+entries chosen from a uniform distribution on the in-          then, the flux will be
+terval (0.0, 1.0).                                                                          pm − pm+1
+    After the fiber densities of all edges of each node                       Qm = Km Sm                            (3)
+                                                                                               Lm
+were generated, the fiber density of each cell, Dencell ,
+could be obtained by averaging the densities of all            according to Darcy’s law, so the flux can be derived if
+edges:                                                         the pressure at each node is known.
+                                                                   For the capillary network with nodes M × N as
+        Dencell = (Denedge1 + Denedge2 + · · · )/n.            shown in Figure 1(c), the pressure at each node can
+where n is the number of edge connected with this              be obtained by applying Darcy’s law on each edge.
+cell.                                                          For one node (m, n) in the network, if the pressure at
+    In our programme, Denave = 1Stddev = 0.2                   this node is pm,n , and the pressures at the four neigh-
+                                                               boring nodes are pm+1,n , pm,n−1 , pm−1,n and pm,n+1 ,
+    - The edge is modeled as a pipe which consists of          then the flux on the four edges are Q1 ,Q2 ,Q3 and Q4 ,
+      a bundle of capillaries. The cross section area S        and
+      and the diffusion coefficient K of each of the four
+                                                                                           p̂i
+      edges is a function of the local fiber density ρe . It           Qim,n = Km,n
+                                                                                  i   i
+                                                                                     Sm,n  i
+                                                                                               ;    i = 1, ..., 4   (4)
+      is assumed that K and S are linear with ρe .                                        Lm,n
+    - All cells have the same volume and the fiber den-        where p̂i is the difference of the pressure on the edge,
+      sity ρcm,n of the cell (m, n) is random. The fiber
+      density of each cell is obtained by using the aver-                        pˆ1 = pm+1,n − pm,n                (5)
+      age value of the four edges.                                               pˆ2 = pm,n+1 − pm,n                (6)
+
+
+
+                                                                                                                    273
+GRAPP 2007 - International Conference on Computer Graphics Theory and Applications
+
+
+
+
+                                                                        Figure 2: Diagram of the diffusion.
+
+
+
+                                                              and AMN×MN is a coefficient matrix which is deter-
+                                                              mined only by the properties of the paper.
+                                                                   The initial region of the ink is simulated as a reser-
+                                                              voir, and for those nodes within this region, the pres-
+                                                              sures can be assumed to be zero. Since the flow is
+                                                              caused by the capillary attraction, it is also assumed
+       Figure 1: Nodes and edges in the networks.             that the flow is driven by pressures on the front (the
+                                                              boundary of the diffused area) nodes. The pressure at
+                                                              the nodes on the front can be assumed to be a constant
+                                                              p0 .
+                   pˆ3 = pm−1,n − pm,n               (7)
+                                                                   When the ink is diffusing, the front is moving out-
+                   pˆ4 = pm,n−1 − pm,n               (8)      wards. Therefore, at each step of the diffusion, only
+Since the flux is conservative, the flux flow into node       pressures of the nodes in the diffused region have to
+(m, n) is zero, that is                                       be calculated because pressures of the nodes in the
+                         ∑ Qim,n = 0                    (9)   initial region and at the front are already given as
+                                                              shown in Figure 2. Furthermore, pressures of the
+                          i
+                                                              nodes outside the diffusion region are not needed as
+Let
+                       i Si
+                      Km,n                                    there is no ink there, and the matrix A can be sim-
+                           m,n
+            cim,n =      i
+                               ;       i = 1, ..., 4   (10)   plified when the corresponding components in P are
+                        Lm,n                                  deleted from the equation. Now by replacing the com-
+Then                                                          ponents corresponding to the pressures at the nodes in
+       c1m,n pm+1,n + c2m,n pm,n+1 + c3m,n pm−1,n             the initial region and at the front in P with their val-
+                                                              ues, eq. (12) can be written as
+              +c4m,n pm,n−1 − ∑ cim,n pm,n = 0         (11)
+                                   i                                                   ÂP̂ = B                     (14)
+   The same equation can be derived for each node,            where P̂ is the pressures of the nodes within the dif-
+and the following equation can be obtained                    fused region.
+                                                                  Since the pressure at nodes within the diffusion
+               AMN×MN PMN×1 = 0                        (12)   region is varying as the ink is diffusing, Â and P̂ are
+where PMN×1 is the pressure vector                            varying with time. However, at each time step, the
+                        
+                             p1,1
+                                                             pressure P̂ can be obtained by eq. (14). With the
+                         ..                                 pressure at each node, the flux can be then derived
+                         .                                  with eq. (4) .
+                                  
+                         pM,1                                   In this model, fiber texture is denoted by param-
+                                  
+              PMN×1 =  ...                           (13)   eters Km,n and Sm,n , which will affect the percolation
+                                  
+                        
+                         p1,N 
+                                                             effect of the final rendering result. If the average val-
+                        
+                         .. 
+                                                             ues of Km,n and Sm,n are K0 and S0 . So the three factors
+                         .                                  K0 , S0 and the pressure p0 at the front will determine
+                            pM,N                              the diffusion speed. So in order to simulate the phys-
+
+
+
+274
+        PRESSURE BASED INK DIFFUSION MODEL FOR REAL-TIME SIMULATION OF CHINESE CALLIGRAPHY
+
+
+
+
+ical process of the ink diffusion in a paper, K0 , S0 and       - The absorption rate of the paper is proportional to
+p0 are determined by experiments.                                 the local fiber density of each cell.
+                                                                - The color intensity of the image is a proportional
+5.3      Algorithm                                                to the carbon density at each cell.
+                                                                   Since the source region is modeled as a reservoir,
+    - Step 1: find the source region of the ink. The pres-
+                                                               the ink is uniformly distributed in this region and flow
+      sure of the nodes in this region can be assumed to
+                                                               out from its boundary. As the ink flows out and the
+      be zero or a function of the amount of ink remain-
+                                                               carbon particles deposit in the paper, there will be
+      ing in this area.
+                                                               a deep dark edge at the initial boundary if the ab-
+    - Step 2: find the front nodes. The pressure of the        sorbency of the paper is high. This is because the
+      node on the front is a function of the fiber density     ink flow in the initial region is ignored. In order to
+      of the cell. For simplicity, a constant pressure of      avoid this unrealistic phenomena, the carbon particles
+      the node in the front can also be assumed.               deposited in the diffusion region is re-distributed by
+    - Step 3: find the mid-nodes of the diffusion net-         subtracting parts of the particles proportionally from
+      work and form the coefficient matrix A to obtain         each cell and averagely putting them into the source
+      pressures of these nodes.                                region to make the density of the deposited particles
+                                                               continuous in the initial boundary.
+    - Step 4: solve the linear equation ÂP̂ = B to get the        If the density of the deposited carbon particles in
+      pressures.                                               the diffusion region is dm,n and the average value at
+    - Step 5: calculate the flux of each edge. The evap-       the initial boundary is d0 , the number of cells and the
+      oration of water can be considered in this step by       average density in the source region are Ns and ds .
+      subtracting it from the flux of each edge.               Then
+    - Step 6: calculate the time when a front cell is full                                       1
+      of ink and the amount of ink flows into each cell                    d0 β = ds + (1 − β)      ∑ dm,n
+                                                                                                 Ns m,n
+                                                                                                                  (15)
+      on the front.
+    - Step 7: calculate the amount of the carbon parti-        where
+      cles deposited in the deposition layer.
+                                                                                    ds + N1s ∑m,n dm,n
+    - Step 8: update the amount of ink in the source re-                       β=                                 (16)
+      gion. If there is no ink left then stop the diffusion,                        d0 + N1s ∑m,n dm,n
+      else go to step 2.                                       is the coefficient to balance the dark edge,
+                                                                   Therefore, the carbon density at each cell in the
+                                                               diffusion region can be balanced by multiplying β to
+6      ABSORPTION                                              correct the dark edge problems.
+
+The size of the carbon particles in the ink is random
+with a probability distribution. However, in order to          7 EXPERIMENTS
+simplify the calculation, it is assumed that the carbon
+particles all have the same size and all have the mean
+dimension value. Thus the density of the ink is only           7.1     Rendering of a Circular Region
+determined by the number of the particles in it.
+    The rendering effect can be calculated directly            For a drop of ink diffusing in a paper, the image is a
+from the carbon particles deposited in the paper. It is        circle. The result is shown in Figure 3.
+assumed that the absorption rate is independent of the           Paper size:       100 by 100 cells
+velocity of the flow and only related to the local fiber         Paper texture:    Uniform distribution on
+density of the paper and the diameters of the particles.                           the interval (0.8,1.2)
+As the ink flows in the paper, the carbon particles will         Original region: a circle at the center,
+be absorbed by the fibers and deposited into the paper.                            diameter 40
+Thus the density of the ink changes as it flows along            Amount of ink:    1200
+the fiber network. At the end of the diffusion, all par-         Ink density:      1
+ticles in the ink remaining in each cell will deposit on         Brightness of the ink:    0.8(Maximum:1)
+the paper after the water is evaporated. Furthermore,            Average absorption rate: 0.2
+following assumptions are made in our simulaition:
+
+
+
+                                                                                                                   275
+GRAPP 2007 - International Conference on Computer Graphics Theory and Applications
+
+
+
+
+                                                           we can simulate the physical process of ink diffusion
+                                                           and percolation unlike many other methods which can
+                                                           only simulate the effect of the diffusion but can not
+                                                           simulate the physical process. The experiments show
+                                                           that our new method can give very satisfied result in-
+                                                           cluding to simulate the irregular edge and fiber struc-
+                                                           ture in a realistic way. In addition, compared to the
+                                                           fluid model, there is no need to solve the partial dif-
+                                                           ferential equations. This means that the calculations
+Figure 3: Diffusion from a circular region   (a) region
+                                                           are fast. There are some other effects like wash out,
+diffused; (b) rendering effect.
+                                                           ink draw back which will be added into our model
+                                                           later.
+
+7.2    Rendering of a Chinese Character
+                                                           REFERENCES
+Using the Chinese character ”ZHONG” as a sample to
+show the rendering effect of our method. The result is     Chu, N. S.-H. and Tai, C.-L. (2005). MoXi: Real-Time
+shown in Figure 4.                                              Ink Dispersion in Absorbent Paper. SIGGRAPH 2005,
+  Paper size:             150 by 150 cells                      24(3):504–511.
+  Paper texture:          Uniform distribution             Curtis, C. J., Anderson, S. E., Seims, J. E., Fleischer, K. W.,
+                        interval (0.8,1.2)                      and Salesin, D. H. (1997). Computer-Generated Wa-
+                                                                tercolor. In Whitted, T., editor, SIGGRAPH97, CG-
+  Original region: Chinese character
+                                                                PACS, pages 421–430, New York.
+                           "ZHONG"
+  Amount of ink:          2000                             Guo, Q. and Kunii, T. L. (1991). Modeling the diffuse paint-
+                                                                ing of sumie. IFIP Modeling in Computer Graphics,
+  Ink density:            1                                     pages 329–338.
+  Brightness of the ink:            0.8(Max:1)
+                                                           Huang, S., Way, D., and Shih, Z. C. (2003). Physical-Based
+  Average absorption rate: 0.2                                 Model of Ink Diffusion in Chinese Ink Paintings. In
+                                                               Proceedings of WSCG 2003, volume 10, pages 520–
+                                                               527.
+                                                           Kunii, T. L., Nosovskij, G. V., and Hayashi, T. (1995). A
+                                                                diffusion model for computer animation of diffuse ink
+                                                                painting. pages 98–102, Geneva, Switzerland.
+                                                           Lee, J. (2001). Diffusion Rendering of Black Ink Paintings
+                                                                 Using New Paper and Ink Models. j-CAG, 25(2):295–
+                                                                 308.
+                                                           Strassmann, S. (1986). Hairy brush. Proc. of SIGGRAPH
+Figure 4: Diffusion of a Chinese character ”Zhong”               ’86, pages 225–232.
+(a) original character; (b) region diffused; (c) render-   Succi, S. (2001). Lattice Boltzmann equation for fluid dy-
+ing effect.                                                     namics and beyond. Oxford University Press.
+                                                           T. V. Laerhoven, J.Liesenborgs, F. R. (2004). Real-time wa-
+                                                                 tercolor painting on a distributed paper model. pages
+    The results of the two case studies showed that our          640–643, Crete, Greece.
+method can simulate the ink diffusion in the rice pa-      Tsai, C., Liaw, C., Huang, C., and Lee, J. (2005). Syn-
+per very well. The effect of the paper texture on the            thesizing the artistic effects of ink painting. Optical
+diffusion can be considered by randomized fiber den-             engineering, pages 359–368.
+sity. The percolation effect can also be modeled in our    Xiaofeng Mi, Min Tang, J. D. (2004). Droplet: A virtual
+model by the randomized fiber density and absorption            brush model to simulate chinese calligraphy and paint-
+                                                                ing. Journal of Computer Science and Technology,
+rate of the paper.                                              19(3):393–404.
+                                                           Yu, Y. J., Lee, D. H., Lee, Y. B., and Cho, H. G. (2003). In-
+                                                                teractive Rendering Technique for Realistic Oriental
+8     CONCLUSION                                                Painting. Journal of WSCG, 11:538–545.
+
+Our ink flow model is based on the Darcy’s law. By
+calculating the pressure of each node on the paper
+
+
+
+276
+

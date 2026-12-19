@@ -1,0 +1,1085 @@
+Capillary transport in paper porous materials at low saturation levels.
+Alex V. Lukyanov∗
+School of Mathematical and Physical Sciences, University of Reading, Reading, RG6 6AX, UK and
+P.N. Lebedev Physical Institute of RAS, 119991, Moscow, Russia
+
+Vladimir V. Mitkin
+Aerospace Research Laboratory, University of Virginia, Charlottesville, VA 22903, USA
+
+Tristan Pryer
+
+arXiv:2006.12419v1 [physics.flu-dyn] 22 Jun 2020
+
+Department of Mathematical Sciences, University of Bath, Bath, BA2 7AY, UK
+
+Penpark Sirimark
+Department of Science and Mathematics, Rajamangala University of Technology Isan, Surin, Thailand
+
+Theo G. Theofanous
+University of California, Santa Barbara, CA 93106, USA
+The problem of capillary transport in fibrous porous materials at low levels of liquid saturation
+has been addressed. It has been demonstrated, that the process of liquid spreading in this type of
+porous materials at low saturation can be described macroscopically by a similar super-fast, nonlinear diffusion model as that, which had been previously identified in experiments and simulations
+in particulate porous media. The macroscopic diffusion model has been underpinned by simulations
+using a microscopic network model. The theoretical results have been qualitatively compared with
+available experimental observations within the witness card technique using persistent liquids.
+
+I.
+
+INTRODUCTION
+
+Liquid distributions and transport in particulate
+porous media, such as clay, loam and sand, at low saturation levels was found to have very distinctive features
+resulting in a special class of mathematical problems, superfast non-linear diffusion [1–4]. It has been established, both experimentally and theoretically, that any
+time any wetting liquid naturally (that is when there is
+no force wetting regime involved) spreads in a dry (or a
+nearly dry) porous particulate matrix, the moving front
+dynamics follows, after some time, the power evolution
+law dictated by the super-fast non-linear diffusion mechanisms.
+The special character of this non-linear diffusion
+process is caused by the loss of global, pore-scale connectivity at low levels of saturation. In this case the
+liquid transport only occurs over the surface elements of
+the porous matrix, sand particles for example, while the
+liquid is mostly located in the capillary bridges formed
+at the point of particle contacts.
+Apparently, liquid spreading in dry porous materials
+is not just characteristic for particulate porous media,
+such as sand, but also frequently occurs in other porous
+materials. Therefore, in this paper, the previously developed model is generalised to another fairly common type
+of porous materials consisting of fibre elements, such as
+papers and textiles, where a similar kind of non-linear
+
+∗ corresponding author,
+
+a.lukyanov@reading.ac.uk
+
+diffusion process is anticipated. We would like to understand how general and universal the super-fast mechanism, first discovered in particulate porous media [1],
+actually is. We note that this transport regime is important for many medical applications, since it commonly
+occurs in chromatographic flows and lateral flow
+test setups widely used in the infectious disease testing [5–7].
+
+II. MACROSCOPIC AND MICROSCOPIC
+MODELS OF CAPILLARY TRANSPORT IN
+FIBER POROUS MATERIALS
+
+The structure of fibrous porous materials is quite different from that of particulate porous media [8–13]. Yet,
+all the main elements of the super-fast diffusion model
+can be identified here too.
+At low saturation levels, the liquid is only located on
+the surfaces of the fibres (including intrafibre pores) and
+in the liquid bridges formed at the intersections of the
+fibres [14–16]. The microscopic surface details, such as
+roughness, generate the capillary pressure to drive the
+liquid flow through the network, where the liquid bridges,
+as in the case of particulate media, play the role of variable volume reservoirs. We further assume that the liquid
+at least partially wets the fibres, so that the contact angle
+on the rough surfaces of the fibres would be small (close
+to zero) or zero.
+As in the previous case of particulate porous media [4],
+we first consider the morphology of the liquid distribution in fibrous materials at low saturation levels to for-
+
+2
+mulate a pressure-saturation relationship, which will be
+further used to obtain a macroscopic, average model. The
+macroscopic model will be compared with a microscopic
+network setup. In the end, we consider a set of available experimental data, and compare the general trends
+expected from the macroscopic formulation with the experimental results.
+A.
+
+Quasi-steady liquid distribution in fibrous
+materials at low saturation levels
+
+The morphology of the liquid structures formed between the crossing fibres in the wetting case is found to
+be in general more complex than that observed between
+the particles [13–18].
+In particulate porous media, isolated bridges only exist below a certain critical level of saturation s ≤ sc ≈
+8 − 10%, where the saturation s is defined as the ratio of
+the liquid volume VL to the available volume of voids VE ,
+VL
+s=
+in a sample volume V . Above the critical level,
+VE
+isolated bridges coalescence into larger clusters, such as
+trimmers, pentamers and more complex agglomerates.
+This trend has been observed for idealized systems consisting of spherical grains and for non-spherical particle
+media, like real sand [17].
+In fibrous porous media, the liquid volume at the crossing of two rigid fibres can take under the action of surface
+tension forces several distinct morphologies depending on
+the amount of the liquid VB , the separation distance and
+the angle between the fibres θf , Fig. 1: a long liquid column, a mixed morphology state that consists of a drop
+on one side together with a small amount of liquid on the
+other side and a drop or a compact hemispherical drop or
+a pendular ring [14–16]. In general, the elongated liquid
+columns are only formed at small angles θf ≤ 20◦ between the crossing fibres [15]. So the predominant shape
+of the liquid volumes in randomly oriented fibrous materials appears to be either a drop or a pendular ring at
+small volumes VB  VE .
+The shape of an isolated bridge (a pendular ring) can
+be determined analytically in a closed form only in quasistatic conditions and in a simplified geometry, for example in the case of two spheres in contact or at small
+separating distances [19]. The analytic forms are quite
+lengthy, but approximately results in the following scaling of the capillary pressure in the liquid bridge p as a
+function of its volume VB
+ 3 γp
+R
+p ≈ −p0
+, γp ≈ 1/2.
+(1)
+VB
+Here, the length scaling parameter R could be either the
+diameter of the spherical particle (in particulate porous
+media) or the characteristic fibre thickness, p0 = 4γ
+R and
+γ is the coefficient of surface tension of the liquid [1, 4,
+17, 20]. The scaling law can be applied at low levels of
+saturation s ≤ sc , even for particulate media consisting of
+
+non-spherical particles, such as sand, before the capillary
+pressure saturates at a universal critical value [17]. As
+a result, in what follows, relationship (1) is taken as the
+main pressure scaling law in capillary bridges at fibre
+crossings in our model. The scaling law is expected to be
+violated only if the dominant morphology of the liquid
+volumes would change from a drop (or a pendular ring)
+to elongated columns.
+
+B.
+
+Macroscopic and microscopic parameters of
+fibrous materials
+
+We note that the connectivity of fibres in a porous
+material (the main morphology of the crossings) can be
+also in a form of a branch, when each crossing has three
+links coming out instead of four as in the case of normal
+crossing, Fig. 1.
+The porosity of fibrous materials φ is highly variable
+(one can easily change paper porosity by applying moderate mechanical pressure to a sample), and, in general,
+it is much higher than that of particulate porous media.
+The typical porosity values for most paper grades are
+found to be around φ = 0.7 (sand porosity, in comparison, is around φ = 0.3) [12]. The larger porosity values
+imply that overlapping (coalescence) of the liquid volumes attached to different crossings (the effect observed
+in particulate porous media [13, 17]) may only occur at
+much larger values of saturation.
+It is well known that the structure of fibrous materials is effectively two-dimensional, that is the fibres are
+roughly oriented in the paper sheet plane. The main
+characteristics of the paper materials are therefore also
+two-dimensional, such as the total length of fibres Lq per
+unit area of a paper sheet. Typically, it takes the values
+in between 200 ≤ Lq ≤ 400 mm−1 at the characteristic
+paper thickness around 50 µm [11]. Given the characteristic fibre thickness R in the range 4 µm ≤ R ≤ 10 µm,
+one can define the total length of fibres Le per unit area
+in a layer of thickness R, which is expected in the range
+of 16 ≤ Le ≤ 80 mm−1 . The so-obtained typical range
+is consistent with the typical paper porosity levels. Indeed, φ = VVE , that is φ = 1 − πLe R/4 in a sample
+volume V of thickness R assuming circular fibre crosssection area πR2 /4. The estimate then gives φ ≈ 0.7, if
+we take parameters in the middle of their expected, estimated intervals, that is Le = 50 mm−1 and R = 7 µm.
+This implies that parameters φ, Le and R characterising
+porous network are always interrelated.
+
+C.
+
+Macroscopic model
+
+To characterise liquid distributions macroscopically,
+one needs to introduce quantities averaged over a sufficiently large volume element. In what follows, we will
+briefly follow the procedure similar to that in [4], while
+
+3
+binding parameters to the specific case of fibrous materials and defining their characteristic values.
+First, an average coordination number, that is the average number of crossings per unit volume Nc is to be
+defined. The value of Le in a random paper network allows to estimate the mean distance lf between the nearest
+2
+. That is, typical valfibre crossings, as in [11], lf ≈ πL
+e
+ues of lf are expected in the range 8 µm ≤ lf ≤ 13 µm.
+Using R = 7 µm and Le = 50 mm−1 , one can obtain an
+estimate of the coordination number with a typical value
+πL2
+Nc = 2Re ≈ 5.6 × 105 mm−3 .
+To parametrize saturation, we split, similar to [4], average liquid content in a sample volume V = S0 R of
+thickness R and surface area S0 into two parts: the liquid contained on the rough surface of fibres and in the
+2
+intrafibre pores of volume Vr = Le S0 δR
+and the liquid
+contained in the capillary bridges at the fibre crossings
+Vc = VB Nc V . The parameter δR has the dimension of
+length and can be interpreted as the characteristic length
+scale of the surface roughness (intrafibre pore size), which
+could be considered as the fitting parameter of the model.
+We further assume that the smaller details (on the length
+scale L  R) of fibres are fully saturated, as it is commonly found on the rough surfaces [21], such that the
+amount of the liquid stored on the rough surface of fibres
+and in the intrafibre pores is independent of the liquid
+pressure, that is constant. This approximation is well
+fulfilled if the capillary pressure is on the scale of p ≈ p0 .
+Combining both contributions, saturation
+s=
+
+rough surfaces made of microscopic grooves of various
+shapes and dimensions [21], obeys a Darcy-like law
+q=−
+
+where µ is liquid viscosity, ψ is local pressure in the liquid
+2
+averaged within the surface roughness and κm = κ0 δR
+is the effective coefficient of permeability of the surface
+roughness, which is proportional to the square of the
+length scale parameter δR . In the assumption of fully
+saturated fibres, κm = const.
+According to the spatial averaging theorem [22], applying intrinsic liquid averaging < ... >l
+
+
+Z
+κm
+−
+∇ < ψ >l +Vl−1
+ψ n dS =< q >l , (5)
+µ
+Sl
+where Sl is the area of liquid interface with normal vector
+n. The surface integral in the creeping flow conditions,
+when the pressure variations acrossRthe liquid layer are
+insignificant, can be neglected Vl−1 Sl ψ n dS ≈ 0 and
+−
+
+∂(φs)
+=∇·
+∂t
+φ
+,
+Nc
+
+
+
+R3
+V0
+
+1
+,
+(s − s0 )1/2
+
+K
+∇P
+µ
+
+
+.
+
+(7)
+
+Here,
+Q=
+
+2
+Le δR
+φR
+
+1/2
+
+
+
+(2)
+
+is the saturation level when all liquid bridges cease to
+exist.
+Then, using (2), the average capillary bridge pressure
+P =< p >l
+P = −p0
+
+(6)
+
+∂(φs)
++∇·Q=0
+∂t
+
+where
+s0 =
+
+κm
+∇ < ψ >l =< q >l .
+µ
+
+Now, one can cast the continuity equation, in the absence
+of evaporation,
+
+can be presented as
+V0 =
+
+(4)
+
+into
+
+Vc + Vr
+φV
+
+s = VB V0−1 + s0 ,
+
+κm
+∇ψ,
+µ
+
+(3)
+
+R
+where < ... >l = Vl−1 Vl d3 x is intrinsic liquid averaging,
+Vl is liquid volume within the sample volume V . Using
+Le = 50 mm−1 , δR = 1 µm, R = 7 µm and φ = 0.7 as the
+typical parameters, one can estimate that the residual
+saturation level s0 ≈ 10−2 , that is about 1% as expected.
+Consider now local transport on the surface of fibres
+and in the intrafibre pores. The surface flux density q,
+according to the previous study of liquid spreading on
+
+Se
+< q >l ,
+S
+
+(8)
+
+S is the surface area of the sample volume V with the
+effective area of entrances and exits Se and coefficient
+K = κm SSe . Also, it has been assumed that in the creeping flow conditions P =< p >l ≈< ψ >l . Note, that
+the ratio Se /S is not strictly speaking just a geometric
+factor. It is an average quantity defined by (8), which
+incorporates connectivity and the shape of the surface
+elements.
+Assuming further that porosity φ is constant and using
+expression (3) for the average pressure, one can transform the governing equation (7) into a non-linear diffusion equation for the saturation s(x, t)
+
+
+∂s
+D0 ∇s
+,
+(9)
+=∇·
+∂t
+(s − s0 )3/2
+where
+1 K p0
+D0 =
+2µ φ
+
+
+
+R3
+V0
+
+1/2
+.
+
+4
+The resultant non-linear diffusion equation (9) has a
+similar form as that studied in [1, 4] in the case of particulate porous media. The main difference at this point
+is that the equation in the bulk has a constant coefficient
+of diffusion D0 , which is defined by the connectivity of
+the porous network of fibres, while in particulate porous
+media, there is a weak logarithmic dependence on saturation, and the diffusivity is driven by the shape of the
+particles and their contact area, details can be found [1–
+4]. In a way, the situation is simpler in the case of fibrous
+materials than that in particulate media, since the connectivity parameter can be quite accurately found via a
+network model. This will be done in the next part of
+this study. On the other hand, the question of the liquid
+amount stored in the intrafibre space is still open, and
+down to simplifying assumptions at this stage.
+To address a moving boundary value problem set in an
+open domain with a smooth boundary ∂Ω moving with
+velocity v, the governing equation (9) can be complemented with the boundary conditions
+s|∂Ω = sf ,
+
+sf > s0
+
+(10)
+
+n · ∇s
+,
+s(s − s0 )3/2
+
+(11)
+
+still exist, so that the minimal level s0 is defined by fully
+saturated intrafibre structure. The boundary value then
+is always supposed to be larger then the minimal value
+sf > s0 and should be defined by the length scale of the
+fibre details, δR .
+To get an estimate of the typical values of the boundary
+pressure and the saturation, we assume that the pressure
+is generated by the capillaries with characteristic size of
+the order of δR . Then, for example for water, taking
+characteristic value of the surface tension γ = 72 mN/m
+at 25◦ C, one can obtain that at δR = 1 µm the capillary
+2γ
+pressure P =
+≈ 1.4 × 105 Pa. As a result, from
+δR
+(3), taking typical parameter values Le = 50 mm−1 , R =
+7 µm and φ = 0.7, parameter sf = 0.022, that is sf ≈
+2.2 s0 at similar values of parameters.
+One needs to note though, that in general the capillary
+pressure at the moving front may be generated by the
+fibre irregularities of smaller length scale than the average
+typical values responsible for the liquid accumulation in
+the fibres, that is contributing into the value of parameter
+s0 . So that parameters sf and s0 strictly speaking can
+be regarded as independent.
+
+and
+v · n = −D0
+
+where n is the normal vector to the boundary ∂Ω.
+
+D.
+
+The boundary value of saturation and steady
+states
+
+The existence of a sharp boundary during the wetting
+of a dry porous material has been established experimentally in the case of particulate porous media [1, 4], in the
+experiments with the paper porous materials, a sharp
+boundary was also observed, though there are some differences discussed below.
+As we have shown previously, the boundary value of
+saturation sf is defined by the capillary pressure developed at the moving front, which in turn is conditioned
+in particulate porous media by the formation of bottleneck regions at the point of particle contacts [4]. In the
+fibrous porous media, such clear separation of the length
+scales generating the capillary pressure is not expected
+in a general case. Indeed, while the contact area between
+two particles vanishes when the bridge size shrinks and
+bottleneck regime of the contacts is achieved, the contact area between the fibres is expected to be still of the
+order of the fibre diameter R. In particulate porous media, this leads to a sharp cut off when propagation of the
+moving front practically stops. In the fibrous materials,
+this transition should be smoother to the mode, when
+the transport will be mostly conditioned by the smaller
+details of the fibres, for example intrafibre pores or other
+smaller elements of a fibre. Further in the model development, we consider only the regime when the liquid bridges
+
+E.
+
+Microscopic model
+
+As it follows from the macroscopic formulation (9), to
+accurately predict liquid spreading at low saturation levels, one needs to know the main parameter K = κm SSe
+contributing into the diffusivity, which, in turn, is defined
+by the connectivity of the porous paper network, that is
+by the parameter Se /S. Connectivity is essentially a microscopic quantity, which can be only obtained using a
+microscopic network model.
+Another reason to turn to a microscopic view, that
+is to a network model here is to underpin the macroscopic formulation and, what’s more important, to establish sensitivity of the connectivity factor Se /S to the
+conducting properties of the fibres and their distribution.
+While modeling the transport in porous media using network models has shown, in general, that the methodology is stable and reliable, and is able to converge to the
+macroscopic results [23–25], the super-fast diffusion has
+anomalous properties, such as a divergent coefficient of
+diffusion, so that this would be interesting and informative to verify the macroscopic formulation in this case.
+The microscopic network model, we use here, is based
+on some simplifying assumptions. First of all, the microscopic network is essentially two-dimensional and consists
+of two elements: randomly placed nodes corresponding to
+the liquid bridges at the paper fibre crossings or at the
+branch points and the links corresponding to the fibres
+connecting the bridges, see Fig. 1. The random distribution of nodes has been generated using Voronoi algorithm and Delaunay triangulations [26], when the original
+domain of simulations is tessellated into either triangles
+(three neighbours per node) or quadrilaterals (four neigh-
+
+5
+bours per node), Fig. 1.
+
+pm
+pn
+n
+Fibre
+branch
+
+m
+
+I mn
+
+θf
+
+Fibre
+crossing
+
+Liquid
+bridge
+
+FIG. 1. Illustration of the fibre crossing and the microscopic
+network.
+
+To obtain an equivalent to a three-dimensional case
+distribution of nodes in the two-dimensional network,
+the total number of nodes per unit area Ns in the twodimensional case is set to be the same as the total number
+of crossings per unit area in a porous layer of thickness
+R, that is Ns = Nc R.
+In what follows, we will use non-dimensional forms
+by normalizing distance, pressure, flux density and flux
+m p0
+by R, p0 , q0 = δRR kµR
+and I0 = πδR kmµp0 respectively. Then in non-dimensional form, designating nondimensional variables by a bar, N̄s = N̄c = π8 (1 − φ)2 .
+We further assume, according to (1), that at any node
+the liquid pressure is defined by the amount of the liquid
+in the bridge, that is
+
+p̄m = −
+
+1
+V̄Bm
+
+The coefficient of proportionality here is a nondimensional adjusting parameter αmn , which takes into
+account the average shape of the fibres and their average ability to transport the liquid. In our simulations,
+parameter αmn is either a constant, αmn = 1, or is
+a random number uniformly distributed in the interval
+0 ≤ αmn ≤ 1, such that the average < αmn >= 1/2.
+Note, if all links would be of a cylindrical shape of diameter D̄R = 1 having a uniform liquid layer of thickness
+δR /R carrying the liquid flux, then all αmn = 1.
+Liquid saturation can then be calculated as an average over some representative (that is containing many
+nodes) surface element with surface area S̄0 . Since our
+prime concern here is permeability of the network, we
+will neglect the amount of the liquid stored in the links.
+That is,
+P
+V̄ k
+s= k B,
+φS̄0
+where the summation is over all nodes within the surface
+element.
+In a non-equilibrium state, the distribution of liquid in
+the network evolves in time with a time step ∆t chosen
+to achieve numerical stability. After each time step, the
+total amount of the liquid at every node is calculated
+according to the mass balance, that is the mass change
+due to the total flux through the links connected to the
+node and the amount at the previous time step.
+Our prime concern here is a steady state when the flux
+density is constant. To obtain informative data, we setup
+a quasi one-dimensional problem. In the setup, the twodimensional square area (side size X̄ = 100) is divided
+into equidistant strips in the x-direction (the direction of
+the diffusion) of a fixed width ∆x = 2.5. The nodes in
+the first and in the last strip are kept at a fixed liquid
+volume to emulate fixed boundary saturation levels. In
+the perpendicular to the x-direction, the y-direction, zero
+flux boundary condition is set. The setup is supposed to
+be equivalent to a one dimensional problem for (9) with
+Dirichlet type boundary conditions, that is in a steady
+state
+
+
+∂
+∂s −3/2
+s
+= 0, x ∈ (0, X̄)
+∂ x̄ ∂ x̄
+s(0) = s1 > 0,
+
+1/2
+,
+
+The differential equation has a general solution
+s=
+
+where V̄Bm is the normalized liquid volume at node m.
+At the same time, at non-equilibrium, the liquid flux between the nodes connected through the links is defined
+by the pressure difference. That is the liquid flux from
+node m to node n connected by the filament of length
+L̄mn is proportional to the pressure difference between
+the nodes
+p̄n − p̄m
+I¯mn = −αmn
+.
+L̄mn
+
+s(X̄) = s2 > 0.
+
+1
+,
+(C̄0 + C̄1 x̄)2
+
+(12)
+
+where
+1
+C̄0 = √ ,
+s1
+
+1
+C̄1 =
+X̄
+
+
+
+1
+1
+√ −√
+s2
+s1
+
+
+.
+
+The constant flux density then
+D0 φ 1 ∂s
+R Se
+q̄s = −
+= C̄1
+3/2
+q0 R s ∂ x̄
+δR S
+
+s
+
+N̄c
+φ
+
+(13)
+
+6
+
+Steady state distributions and the network connectivity factor
+
+In the simulations, the quasi one-dimensional network setup corresponding to the macroscopic model (12)
+evolved in time till the flux density arrived at a uniform
+distribution in the bulk within the tolerance of 5 − 10%.
+We used different total number of points in the fixed simulation domain (side size X̄ = 100) nT and two types of
+networks, with three neighbours (triangular tessellation)
+and four neighbours (quadrilateral tessellation) per each
+node, namely, nT = 2300, N̄c = 0.23 and φ = 0.7, and
+nT = 6400 , N̄c = 0.64 and φ = 0.5. The boundary
+values of saturation have been set to s1 = 0.1% and to
+s2 = 20% to cover the whole range, where the super-fast
+regime may be expected. We have also used two different
+models for the link permeability parametrised by the nondimensional coefficients αij , when either all αij = 1 or
+they were randomly, but uniformly distributed in the interval 0 ≤ αij ≤ 1, such that the average < αij >= 1/2.
+What do we observe in simulations with the microscopic model? After reaching a steady state, when the
+flux density is constant in the flow domain, the distribution of pressure as a function of saturation, Fig. 2,
+was found to be in very good agreement with that anticipated in the macroscopic model (3), which is in a
+non-dimensional form
+s
+N̄c 1
+√ .
+P̄ = −
+(14)
+φ s
+As one can observe, Fig. 3, the saturation profiles s(x̄)
+are in accord with those anticipated from the macroscopic model (12). One can conclude that on average
+the behaviour of the network model can be adequately
+described by the macroscopic equations.
+The results of simulations involving network models
+with different parameters are summarized in Tables I and
+II. The connectivity factor Se /S obtained in the simulations strongly depends (non-linearly) on the assumptions
+made about the conductivity of the links αmn and, of
+course, on the node density N̄c , that is on the porosity
+φ. In general, the lower the porosity, the larger the conductivity, since more links are available to transfer the
+liquid.
+The non-trivial behaviour is observed when at a fixed
+value of N̄c , the conductivity of the links becomes a random distribution. One can see from the tables, that while
+the mean value of < αmn >= 0.5, the connectivity factor
+Se /S changes almost three times. Natural paper materials have rather random structures on the microscopic
+
+Nc=0.64 ij=1
+
+Pressure |P|/p0
+
+If the flux density is known in a steady state, the coefficient of diffusion can be obtained by fitting the observed
+profiles of s(x̄) to get C̄1 . So that the ratio of the area of
+entrances and exits Se /S, the main connectivity parameter, is parametrized by the non-dimensional parameters
+δR /R and φ, since N̄c = N̄c (φ).
+
+Nc=0.64 ij Random
+Nc=0.23 ij=1
+Nc=0.23 ij Random
+
+10
+
+1
+-3
+10
+
+-2
+
+-1
+
+10
+
+10
+
+Saturation s
+FIG. 2. Averaged, reduced capillary pressure |P |/p0 as a
+function of saturation s in the model set-up with three nodal
+neighbours at s1 = 0.001 and s2 = 0.2, and at different values
+of N̄c , φ = 0.5, N̄c = 0.64 and φ = 0.7 and N̄c = 0.23, and
+different distributions of αij . The numerical data are shown
+by symbols and the solid linesq(brown) indicate the fitting
+|
+= Af s−1/2 , Af =
+function |P
+p0
+
+N̄c
+.
+φ
+
+level, so that such changes should be taken into account.
+The result also implies that a small number of impurities
+obstructing the capillary flow may substantially reduce
+permeability of textured materials, as the super-fast diffusion mechanism is particularly sensitive to the tortuosity of the pathways.
+At the same time, the scaling factor of about 2, which
+is expected to occur in different microscopic connectivity
+models, that is when changing from the triangular tessellation (three neighbours per a node) to the quadrilateral
+one (four neighbours per a node), is clearly observed in
+the average flux density values, Tables I and II.
+
+III.
+
+OBSERVATION OF LIQUID SPREADING
+IN PAPER POROUS MATERIALS
+A.
+
+Experimental procedures
+
+The experiments were designed to study interaction of
+a single liquid drop with a porous matrix, its subsequent
+penetration and spreading in the porous material within
+the framework of the witness card technique, which is
+widely used for accurate determination of the particle size
+distributions to assess the effectiveness of spraying in applications [27]. The emphasis in the current research was
+on the analysis of the general trends of liquid spreading
+at low saturation levels.
+Our previous study of liquid dispersion in particulate
+porous media has shown that evolution of the wetting
+front in the later stages of the spreading, when the saturation level is below a critical value sc ≈ 10%, follows
+a universal power law, when the wetting spot diameter
+
+7
+Number of nodes nT
+αmn
+φ N̄c
+q̄s
+Se /S
+6400
+1
+0.5 0.64 −0.15 ± 0.008 0.49 δRR
+6400
+Random 0.5 0.64 −0.056 ± 0.005 0.17 δRR
+2300
+1
+0.7 0.23 −0.038 ± 0.004 0.25 δRR
+2300
+Random 0.7 0.23 −0.015 ± 0.001 0.1 δRR
+TABLE I. Simulation results in the steady state of the quasi-one-dimensional microscopic network model with triangular
+tessellation (three neighbours per a node) at different node densities, total number of nodes nT . The saturation levels at the
+interval ends are fixed at s1 = 0.1% and s2 = 20%. All data has been averaged over five independent simulations.
+
+Number of nodes nT
+αmn
+φ N̄c
+q̄s
+Se /S
+6400
+1
+0.5 0.64 −0.27 ± 0.01 0.88 δRR
+6400
+Random 0.5 0.64 −0.11 ± 0.005 0.36 δRR
+2300
+1
+0.7 0.23 −0.075 ± 0.004 0.49 δRR
+2300
+Random 0.7 0.23 −0.03 ± 0.002 0.19 δRR
+
+Function s
+
+-1/2
+
+TABLE II. Simulation results in the steady state of the quasi-one-dimensional microscopic network model with quadrilateral
+tessellation (four neighbours per a node) at different node densities, total number of nodes nT . The saturation levels at the
+interval ends are fixed at s1 = 0.1% and s2 = 20%. All data has been averaged over five independent simulations.
+
+30
+
+Nc=0.64 ij=1
+Nc=0.64 ij Random
+Nc=0.23 ij=1
+Nc=0.23 ij Random
+
+20
+10
+0
+
+0
+
+50
+Distance x/R
+
+100
+
+FIG. 3. Average saturation s−1/2 as a function of the reduced
+distance x̄ = x/R in the model set-up with three nodal neighbours at s1 = 0.001 and s2 = 0.2, and at different values of N̄c ,
+φ = 0.5, N̄c = 0.64 and φ = 0.7 and N̄c = 0.23, and different
+distributions of αij . The numerical data are shown by symbols and the solid lines (brown) indicate the fitting function
+s−1/2 = As + Bs x̄ at As = 29.2 ± 0.2 and Bs = −0.27 ± 0.004.
+
+D(t) as a function of time t obeys D(t) ∝ tβ , where the
+time is measured from the onset of the low saturation
+regime and the exponent β = 1/(Nd + 1) is a function of
+the dimension Nd of the spreading domain only [4]. In
+particular, in our case, the spreading geometry in papers
+is two-dimensional, Nd = 2, so that it is anticipated that
+β = 1/3.
+We note here that the power law dependencies have
+been observed in both the experiments in particulate
+porous media and the numerical and asymptotic analysis of the superfast diffusion model. Therefore, the power
+
+law dependence with the exponent β = 1/(Nd +1) is very
+characteristic for the low saturation regime of spreading, when the non-linear dynamics is governed by the socalled super-fast non-linear diffusion mechanism, details
+can be found in [4]. Consequently, observation of the wetting spot evolution can reveal, in principle, the character
+of the diffusion process, and indicate that the diffusion
+process at low saturation levels in fibrous materials is also
+driven by the super-fast diffusion mechanisms, as that in
+the particulate porous media.
+Note, the exponent is a very good indicator. One can
+easily distinguish between the power law expected in fully
+saturated porous matrices and that in the case of the
+super-fast diffusion at low saturation values. For example, β = 1/2 in two-dimensional fully saturated cases [28].
+On the other hand, as previous studies of liquid spreading in particulate porous media had clearly demonstrated, any detailed quantitative characterisation of
+the dispersion process at low saturation levels requires
+very detailed information about the porous media structure [2–4]. Therefore, there was no any detailed characterisation of the paper material itself in the current study,
+such as their micro-structure. This will be the subject of
+future research, which may require a completely different
+approach.
+In the experiments, a single liquid drop of a controlled
+volume has been dispatched from the drop generator
+whose position was adjustable. After separation from
+the generator head, the drop was accelerated by gravity
+up to its terminal velocity in the air. The variable positioning of the drop generator allowed for easy control of
+the drop impact velocity. The process of the falling drop
+splashing and spreading over the substrate was recorded
+by a high-speed video camera with the frame rate up
+to 20000 fps and a spatial resolution 50 pixel/mm. The
+
+8
+2-D spreading in paper porous materials
+18
+
+Diameter, D [mm]
+
+recording was synchronized with a system of drop detection, which also made it possible to accurately measure
+the velocity at the time of the impact, Fig. 4. In the
+current study, we used two characteristic values of the
+impact velocity u = 0.2 m/s and u = 3.1 m/s.
+The test liquid was neat tributyl phosphate (TBP, molar weight 266.32 g/mol), a low-volatility organophosphate compound, dyed with Calco red or blue oil
+(0.11% − 0.5% mass concentration respectively). To introduce non-Newtonian effects and variations of viscosity,
+the neat (dyed) TBP solution was mixed with 3.8% (mass
+concentration) of Poly(Styrene-Butyl Methacrylate) (PSBMA).
+
+15
+
+Epson paper, TBP-PSBMA(3.8%)
+blue dye u=0.2 m/s
+blue dye u=3.1 m/s
+red dye u=0.2 m/s
+
+12
+
+Watercolor paper, TBP-PSBMA(3.8%)
+red dye u=0.2 m/s
+blue dye u=0.2 m/s
+blue dye u=3.1 m/s
+Filter paper, TBP-PSBMA(3.8%)
+red dye u=0.2 m/s
+blue dye u=0.2 m/s
+blue dye u=3.1 m/s
+
+9
+
+The fit D=A(t/t0-tC)1/3 + D0
+
+6
+
+Filter paper, neat TBP
+blue dye u=0.2 m/s
+blue dye u=3.1 m/s
+
+10
+
+3
+
+4
+
+10
+
+10
+
+5
+
+10
+
+6
+
+10
+
+7
+
+Time, t/t0
+
+(a)
+
+(b)
+
+FIG. 4. Drop impact at t = 1.6 ms after the initial contact
+at the impact velocity 3.1 m/s: (a) neat TBP (b) TBP with
+3.8% of PSBMA.
+
+The neat TBP solution has liquid viscosity µ =
+3.88 mPa · s and surface tension γ = 28 ± 1 mN/m measured in our laboratory at 20◦ C. The addition of the
+polymer into the pure TBP liquid resulted in substantial
+increase in the liquid viscosity µP ≈ 340 mPa·s at practically identical values of the surface tension γ ≈ 27 mN/m,
+basically introducing non-Newtonian behaviour during
+the first, short lasting stage of the impact to avoid formation of satellite droplets, the so-called corona of the
+splashing droplet, Fig. 4. The details of the properties
+of the polymer solution, also used in viscoelastic aerobreakup studies, can be found in [29].
+
+B.
+
+Results and discussions
+
+As we have already discussed, the detailed description
+of the liquid dispersion process in the papers, which requires microscopic information on the porous paper matrix, will be the subject of future research, so that here,
+we only analyse the general trend by observing the wetting spot diameter D(t) as a function of time. Our prime
+concern is the long-time evolution of the spot diameter,
+which is shown in Fig. 5.
+
+FIG. 5. The spot diameter D as a function of the reduced
+time t/t0 . Experimental data are shown by symbols at different impact velocities (u = 0.2 m/s and u = 3.1 m/s), for
+different liquids (neat TBP and TBP with 3.8% PSBMA),
+different dyes (the Calco blue and red oils at 0.5% and 0.11%
+mass concentrations respectively) and different paper matrices (Epson, Filter and Watercolor papers). The solid line
+(brown) is the power-law fit D = A(t/t0 − tC )1/3 + D0 at
+A = 0.16 mm, tC = 103 and D0 = 5.2 mm. The data collapsed into a master curve by using the characteristic time
+scale: for the Filter paper and TBP+PSBMA t0 = 1/9 s, the
+Watercolor paper and TBP+PSBMA t0 = 2 s, for the Epson
+paper and TBP+PSBMA t0 = 1 s and for the Filter paper
+and neat TBP t0 = 1/900 s.
+
+In the experiments, all drops were of a fixed volume of
+2.2 µL. There were three different fibrous substrates: Epson paper (80g/m2 ), Watercolour paper (300g/m2 ) and
+Filter paper (70g/m2 ). It appears, though not surprisingly, that the long-time evolution of the wetting spot
+diameter (after some initial relaxation time tC , that is at
+t > tC ) on all samples in different conditions can be effectively reduced to a single master curve by renormalizing
+time t/t0 , where the characteristic time t0 only depends
+on the liquid viscosity and the substrate material, Fig. 5,
+but, essentially, is independent of the initial conditions,
+such as the impact velocity, and the visualization materials (red or/and blue oils).
+As one can clearly see from the figure, the spreading
+law D(t/t0 ) ∝ (t/t0 − tC )1/3 is well observed at t/t0 ≥ tC
+indicating that indeed the process of spreading after some
+initiation time tC follows the super-fast non-linear diffusion model. As one can also observe, the long-time evolution characteristic behaviour (the exponent β) is insensitive to the impact drop velocity, the type and concentration of the visualization liquid (red or blue Calco
+dyes), the substrate and liquid properties despite obvious
+difference in the initial conditions and the substrate and
+liquid properties, Fig 4. One may also note that in spite
+of the non-Newtonian character of the polymer solution,
+the observed effect while switching from the neat TBP to
+
+9
+its 3.8% polymer solution is simply down to the change
+in the zero shear rate viscosity from µ = 3.88 mPa · s to
+µP ≈ 340 mPa · s, corresponding to the change in t0 from
+t0 = 1/900 s to t0 = 1/8 s, assuming t0 ∝ µ.
+
+CONCLUSIONS
+
+In conclusion, the diffusion process at low saturation
+levels in fibrous porous materials is shown to be fully
+compatible with that anticipated from the macroscopic
+super-fast diffusion model. The long-time behaviour is
+well consistent with the model predictions, but further
+
+[1] A.V. Lukyanov, M.M Sushchikh, M.J. Baines and T.G
+Theofanous, Superfast Nonlinear Diffusion: Capillary
+Transport in Particulate Porous Media Phys. Rev. Lett.
+109, 214501, (2012)
+[2] Sirimark, P.; Lukyanov, A.V. and Pryer, T., Surface permeability of porous media particles and capillary transport Eur. Phys. J. E 41, 106, (2018)
+[3] Sirimark, P.; Lukyanov, A.V. and Pryer, T., Surface
+permeability of particulate porous media Transport in
+Porous Media 130, 637–654, (2019)
+[4] Lukyanov, A.V.; Mitkin, V.V.; Theofanous, T.G. and
+Baines, M.J., Capillary transport in particulate porous
+media at low levels of saturation J. Appl. Phys. 125,
+185301, (2019)
+[5] G.A. Posthuma-Trumpie; J. Korf and A. van Amerongen, Lateral flow (immuno)assay: its strengths, weaknesses, opportunities and threats. A literature survey
+Anal. Bioanal. Chem. 393, 569–582, (2009)
+[6] K. Yamada, H. Shibata, K. Suzuki and D. Citterio, Toward practical application of paper-based microfluidics
+for medical diagnostics: state-of-the-art and challenges
+Lab Chip 17, 1206–1249, (2017)
+[7] L.-L. Shen, G.-R. Zhang and B.J.M. Etzold, Paper-Based
+Microfluidics for Electrochemical Applications ChemElectroChem 7, 10–30, (2020)
+[8] K.J. Niskanen and M.J. Alava, Planar Random Networks
+with Flexible Fibers Phys. Rev. Lett. 73, 3475, (1994)
+[9] W.W. Sampson, The Statistical Geometry of Fractional
+Surface Area in Random Fibre Networks J. Pulp Paper
+Sci. 29, 412, (2003)
+[10] S.J. Eichhorn and W.W. Sampson, Statistical geometry
+of pores and statistics of porous nanofibrous assemblies
+J. R. Soc. Interface 2, 309–318, (2005)
+[11] M. Alava and K. Niskanen, The physics of paper Rep.
+Prog. Phys. 69, 669-723, (2006)
+[12] M. Rasi, Permeability properties of paper materials
+Research report. Department of Physics, University of
+Jyväskylä no. 13/2013 (2013)
+[13] S. Herminghaus, Dynamics of wet granular matter Adv.
+Phys. 54, 221, (2005)
+[14] A. Sauret, A.D. Bick, C. Duprat and H.A. Stone, Wetting
+of crossed fibers: Multiple steady states and symmetry
+breaking EPL 105, 56006, (2014)
+
+work is required to link microscopic parameters of the
+fibrous porous matrix with the macroscopic parameters
+of the evolution to enhance the predictive power of the
+model. What’s important for applications is that the
+long-time behaviour is insensitive to the initial conditions
+(impact velocity and the character of the initial splash),
+but only depends on the liquid properties (viscosity) and
+the properties of the substrate through a single parameter
+t0 . It is important, that the character of the evolution
+law is universal, such that the exponent β = 1/3, and it
+can only be influenced by the geometry of the diffusion
+domain, its dimension Nd , β = 1/(Nd + 1).
+
+[15] A. Sauret, F. Boulogne, B. Soh, E. Dressaire and H.A.
+Stone, Wetting morphologies on randomly oriented fibers
+Eur. Phys. J. E 38, 62, (2015)
+[16] M. Soleimani, R.J. Hill and T.G.M. van de Ven, Capillary Force between Flexible Filaments Langmuir 31,
+8328–8334, (2015)
+[17] M. Scheel, R. Seemann, M. Brinkmann, M. D.I. Michiel,
+A. Sheppard, B. Breidenbach and S. Herminghaus, Morphological clues to wet granular pile stability Nature
+Mater. 7, 189, (2008)
+[18] M. Scheel, R. Seemann, M. Brinkmann, M. D.I. Michiel,
+A. Sheppard and S. Herminghaus, Liquid distribution
+and cohesion in wet granular assemblies beyond the capillary bridge regime J. Phys. Condens. Matter 20, 494236,
+(2008)
+[19] F.M. Orr, L.E. Scriven and A.P. Rivas, Pendular rings
+between solids: meniscus properties and capillary force
+J. Fluid Mech. 67, 723-742, (1975)
+[20] Halsey, T.C. and Levine, A.J., How Sandcastles Fall
+Phys. Rev. Lett. 80, 3141-3144, (1998)
+[21] R.R. Rye, F.G. Yost and E.J. O’Toole, Capillary flow in
+irregular surface grooves Langmuir 14, 3937, (1998)
+[22] S. Whitaker, Advances in Theory of Fluid Motion in
+Porous Media Ind. Eng. Chem. 61, 14–28, (1969)
+[23] J.J. Meyers and A.I. Liapis, Network Modeling of the
+Convective Flow and Diffusion of Molecules Adsorbing
+in Monoliths and in Porous Particles Packed in a Chromatographic Column J. Chromatogr. A 852, 3–23, (1999)
+[24] M.J. Blunt, Flow in porous media pore-network models and multiphase flow Current Opinion in Colloid &
+Interface Science 6, 197–207, (2001)
+[25] A. Nabovati, E.W. Llewellin, A.C.M. Sousa, A general
+model for the permeability of fibrous porous media based
+on fluid flow simulations using the lattice Boltzmann
+method Composites: Part A 40, 860–869, (2009)
+[26] Fortune, S., Voronoi diagrams and Delaunay triangulations Computing in Euclidean geometry (World Scientific,
+Amsterdam, 1995)
+[27] A. Sundaram, K.M.S. Sundaram and J.M. Leung,
+Droplet spreading and penetration of non-aqueous pesticide formulations and spray diluents in Kromekote cards
+Transactions of the ASAE 34, 1941–1951, (1991)
+
+10
+[28] J. Xiao, H.A. Stone and D. Attinger, Source-like Solution
+for Radial Imbibition into a Homogeneous Semi-infinite
+Porous Medium Langmuir 28, 4208–4212, (2012)
+[29] T.G. Theofanous, V.V. Mitkin, and C.L. Ng, The physics
+of aerobreakup. III. Viscoelastic liquids Phys. Fluids 25,
+
+032101, (2013)
+
+

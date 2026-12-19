@@ -1,0 +1,718 @@
+                              MITSUBISHI ELECTRIC RESEARCH LABORATORIES
+                                            http://www.merl.com
+
+
+
+
+                            Kizamu: A System For Sculpting Digital
+                                         Characters
+
+
+                                              Ronald N. Perry, Sarah F. Frisken
+
+
+
+                                                 TR2001-08        December 2001
+
+
+
+
+                                                              Abstract
+       This paper presents Kizamu, a computer-based sculpting system for creating digital characters
+       for the entertainment industry. Kizamu incorporates a blend of new algorithms, significant tech-
+       nical advances, and novel user interaction paradigms into a system that is both powerful and
+       unique. At the heart of the Kizamu system are Adaptively Sampled Distance Fields (ADFs), a
+       volumetric shape representation with the characteristics required for digital clay. In this paper,
+       we describe the system and present the major research advances in ADFs that were required to
+       make Kizamu a reality.
+
+       SIGGRAPH 2001 Conference Proceedings
+
+
+
+
+This work may not be copied or reproduced in whole or in part for any commercial purpose. Permission to copy in whole or in part
+without payment of fee is granted for nonprofit educational and research purposes provided that all such whole or partial copies include
+the following: a notice that such copying is by permission of Mitsubishi Electric Research Laboratories, Inc.; an acknowledgment of
+the authors and individual contributions to the work; and all applicable portions of the copyright notice. Copying, reproduction, or
+republishing for any other purpose shall require a license with payment of fee to Mitsubishi Electric Research Laboratories, Inc. All
+rights reserved.
+
+                                  Copyright c Mitsubishi Electric Research Laboratories, Inc., 2001
+                                          201 Broadway, Cambridge, Massachusetts 02139
+MERLCoverPageSide2
+                Kizamu: A System For Sculpting Digital Characters
+                                                    Ronald N. Perry and Sarah F. Frisken
+                                                   Mitsubishi Electric Research Laboratories
+
+
+
+
+   Figure 1. 3D models created with Kizamu (“to carve” in Japanese) and rendered with simple Phong illumination; all texture is purely geometric. On the left − a slab carved
+   with 2000 random chisel strokes (level-12 ADF, 124 MB); in the center − a procedurally sculpted cow; on the right − flowers carved in bas-relief from a slab.
+
+
+ABSTRACT                                                                                    1. MOTIVATION
+This paper presents Kizamu, a computer-based sculpting system                               Creating convincing digital character models is a major challenge
+for creating digital characters for the entertainment industry.                             for the entertainment industry. Animation artists generally employ
+Kizamu incorporates a blend of new algorithms, significant tech-                            two methods: models are either sculpted from a traditional medi-
+nical advances, and novel user interaction paradigms into a system                          um like clay and then digitized, or they are constructed using one
+that is both powerful and unique.                                                           of several commercial (or custom) modeling systems such as
+      To meet the demands of high-end digital character design,                             MAYA or SoftImage.
+Kizamu addresses three requirements posed to us by a major pro-                                   Because clay can be directly molded and carved to create
+duction studio. First, animators and artists want digital clay − a                          both smooth surfaces and fine detail, it is the medium of choice for
+medium with the characteristics of real clay and the advantages of                          most artists. However, sculpting with clay and then digitizing the
+being digital. Second, the system should run on standard hardware                           clay model (i.e., maquette) has several limitations for digital ani-
+at interactive rates. Finally, the system must accept and generate                          mation. For example, much detail can be lost in the digitizing
+standard 3D representations thereby enabling integration into an                            process and long-term storage of clay maquettes is difficult.
+existing animation production pipeline.                                                           Alternatively, commercial modeling systems have been
+      At the heart of the Kizamu system are Adaptively Sampled                              developed which use polygons, NURBS, and subdivision surfaces
+Distance Fields (ADFs), a volumetric shape representation with                              to represent shape. However, all three representations have limita-
+the characteristics required for digital clay. In this paper, we                            tions. Polygon models require many vertices to represent detailed
+describe the system and present the major research advances in                              surfaces which makes creation and editing cumbersome. Because
+ADFs that were required to make Kizamu a reality.                                           NURBS are topologically restricted, they must be patched togeth-
+                                                                                            er to form complex shapes, thus presenting numerous technical
+CR Categories: I.3.8 [Computer Graphics]: Applications; I.3.4                               and interface challenges [9]. While subdivision surfaces do not
+Graphics Utilities − Graphics Editors; I.3.5 Computational                                  suffer from the same topological restrictions as NURBS, control-
+Geometry and Object Modeling − Object Modeling, I.3.3 Image                                 ling shape changes and adding fine detail during editing are diffi-
+Generation − Display Algorithms                                                             cult. These three representations are all edited by manipulating
+                                                                                            control vertices, requiring significant skill and patience as well as
+Keywords: digital sculpting, graphics systems, character design,                            foresight and careful planning to ensure that models have enough
+rendering, ADFs, distance fields, volume modeling, triangulation.                           control vertices where detail is desired. For these reasons, object
+                                                                                            representations used in existing commercial modeling systems do
+{perry,frisken}@merl.com                                                                    not rival the intuitive and expressive nature of clay.
+                                                                                                  Because sampled volumes represent object interiors and can
+                                                                                            be sculpted directly by changing sample values near the
+                                                                                            tool/object interface, they appear to hold more promise as a data
+                                                                                            structure for digital clay. However, existing volumetric sculpting
+                                                                                            systems have large memory requirements and a fixed resolution
+                                                                                            determined by the volume size, resulting in models with limited
+                                                                                            detail (e.g., rounded corners). As a result, such systems are not
+                                                                                            used in the high-end digital animation industry. The limitations of
+                                                                                            volume representations were recently addressed by the introduc-
+                                                                                            tion of Adaptively Sampled Distance Fields (ADFs) [12]. In that
+paper, Frisken et al. introduced ADFs, outlined basic algorithms               While Kizamu was designed to meet the demands of a high-
+for generating, rendering, and sculpting ADFs, and briefly                end production studio like ILM, the system has exciting potential
+described a number of applications for ADFs.                              in other areas of the entertainment industry such as character
+      We were recently challenged by Industrial Light and Magic           design for games and for virtual reality. The ability to generate
+(ILM) to explore the use of ADFs for sculpting digital characters;        LOD models with low polygon counts, as required by these appli-
+Kizamu is the result. Digital production studios such as ILM have         cations, enables easy integration of ADF-based characters into
+three fundamental requirements for a sculpting system: 1) anima-          existing polygon engines.
+tors and artists want digital clay − a medium with the characteris-
+tics of real clay (e.g., expressive in its ability to represent both      2. BACKGROUND
+smooth surfaces and very fine detail, intuitive to sculpt, easy to        2.1 ADFs
+manipulate, and responsive to user input) and the advantages of           A distance field is a scalar field that specifies the minimum dis-
+being digital (e.g., ability to undo, script, duplicate, integrate into   tance to the surface of a shape. When the distance field is signed,
+digital animation systems, and store permanently), 2) the system          the sign can be used to distinguish between the inside and outside
+should run on standard hardware at interactive rates and 3) the sys-      of the shape. ADFs adaptively sample the shape’s distance field
+tem must fit into an existing production pipeline for animation           and store the sampled distance values in a spatial hierarchy for
+(e.g., the system must accept standard 3D representations or 3D           efficient processing. Distances at arbitrary points in the field can
+scanned data from clay maquettes and output models compatible             then be reconstructed from the sampled values and used for pro-
+with that pipeline).                                                      cessing such as rendering and sculpting. The use of adaptive sam-
+      During discussions with ILM it became apparent that ADFs            pling permits high sampling rates in regions of fine detail and low
+have other advantages for the entertainment industry [18]. For            sampling rates where the distance field varies smoothly, allowing
+example, ADFs integrate volumes and surfaces into a single rep-           very high accuracy without excessive memory requirements.
+resentation, thereby potentially reducing the number of independ-               Frisken et al. discussed a basic sculpting procedure for ADFs
+ent representations in their production system. In addition, ADFs         and outlined algorithms for generating and rendering ADFs . Like
+can be combined by simple CSG operations so that individual               [12], Kizamu uses octree-based ADFs with trilinear distance and
+parts of a character can be modeled separately and later joined           gradient reconstruction functions. However, when building
+together. This feature could increase productivity in character           Kizamu, we found the algorithms presented in [12] to be inade-
+design: libraries of body parts or facial features could be main-         quate for a production-level system. Specifically, for generation,
+tained and used to produce new characters quickly and easily.             the proposed bottom-up algorithm requires too much memory and
+      Given these requirements, we set out to design and build            too many distance computations while the top-down algorithm
+Kizamu based on the ideas presented in [12]. We quickly found             requires expensive octree neighbor searches and unnecessary
+that the algorithms and methods for working with ADFs presented           repeated recomputation of distance values. Both approaches
+in that paper were inadequate for the demands of a production-            exhibit poor memory coherence for cells and distance values.
+level system. In this paper, we describe the Kizamu system and            These memory and processing limitations place practical restric-
+present the major research advances in ADFs that were required to         tions on the maximum ADF level that can be generated with those
+build it. The contributions fall into 4 major areas:                      algorithms (see Section 5.1). For rendering, while the ray casting
+                                                                          algorithm is sufficiently fast for small local updates on a desktop
+  1. Innovations in the volumetric sculpting interface that take          Pentium system, it is too slow for local updates on low-end sys-
+  advantage of the distance field to provide more control to the          tems and woefully inadequate for global view changes such as
+  artist such as using the distance field to orient and position the      rotating the object. Finally, in [12], there is no consideration of
+  sculpting tool relative to the surface, using distance values to        user interfaces for digital sculpting, no method for conversion to
+  constrain sculpting tools, and region-based conversion to trian-        standard representations, no method for correcting distance values
+  gle patches for editing via control vertices                            away from the surface, no hardware acceleration, and only dis-
+                                                                          crete steps are supported during editing.
+  2. Advances in ADF generation and editing such as a new gen-
+  eration algorithm with reduced memory requirements, better
+  memory coherency, and reduced computation, as well as a                 2.2 Related Work
+  method for correcting distance values far from the surface dur-         There are several commercial systems for creating character mod-
+  ing sculpting                                                           els such as MAYA, SoftImage, 3DStudioMax, FormZ, and
+                                                                          Houdini. In these systems, polygons, NURBS, and subdivision
+  3. Several new ADF rendering approaches that take advantage             surfaces are constructed by the artist or generated from 3D
+  of hardware acceleration in standard PCs, including fast gener-         scanned data. The surface models are edited by moving control
+  ation of triangles and surface points                                   vertices, a process that can be tedious and time consuming. To
+                                                                          make this manipulation more intuitive, most of these systems
+  4. Methods for inputting and outputting models from the system          allow the user to interact with groups of control vertices using a
+  including an improved technique for generating ADFs from                sculpting metaphor. For example, in MAYA Artisan, NURBS
+  scanned range images and a very fast new algorithm for gener-           models are modified via a brush-based interface that manipulates
+  ating topologically consistent (i.e., orientable and closed) trian-     groups of control vertices. Operations for pushing, pulling,
+  gle models from ADFs at various levels of detail (LOD)                  smoothing, and erasing the surface are supported where the brush
+                                                                          tool affects control vertices in a region of diminishing influence
+     In Kizamu, we provide artists with an interactive tool for           around the tool’s center, resulting in a softening of the sculpted
+sculpting which: 1) incorporates the ideal interface (digital clay),      shape. The amount of detail in the sculpted surface depends on the
+2) represents very high resolution shapes, 3) has a relatively small      number of control vertices in the region of the sculpting tool −
+memory footprint, 4) runs on standard hardware, and 5) provides           finer control requires finer subdivision of the NURBS surface,
+input and output methods for easy integration into existing anima-        resulting in a less responsive system and a larger model. The mesh
+tion pipelines. To our knowledge, no other system provides this           subdivision is user controlled and is preset − it does not adapt to
+unique blend of features.                                                 tool selection or the detail of the sculpted surface. Achieving fine
+                                                             3D model, range data                                                     Volume tile
+                                                                                              Tiled Generator
+    User:                                                        Generation
+     - Set parameters for generation,                            parameters
+                                                                                                      Local regeneration
+       editing, rendering, and conversion.
+                                                                                                      (tool path + geometry)
+     - Input 3D model or range data.
+     - Edit ADF.                                               Edit parameters
+     - Convert ADF to triangles.                                                                  Editor
+                                                                                                                                         Script
+                                                                  Tool path
+                                                                                                                                      (tool paths)
+                                                                                                      Refine edits
+
+
+              Application/User                                                         Idle Processing:
+                 Requests                                                               - Refine edits.                                                             ADF
+                                                                                        - Refine rendered image.
+                                                                                        - Correct remote distances.     Correct remote distances
+
+
+                 Dispatcher                                                                           Refine rendered image
+
+
+                                                                                         Renderer:                            Image tiles
+                                                                   Render                 - Adaptive ray casting.        (adaptive ray casting)
+                                                                 parameters               - Point generation.
+                                                                                          - Triangulation.
+                                                                                                                               Image, points,
+                                                                                                                                                         OpenGL
+                                                                                                                               and triangles
+
+
+                                                                 Conversion                                                                             Animation
+                                                                                                Conversion                       Triangles
+                                                                 parameters                                                                              Pipeline
+
+Figure 2. A dataflow diagram of the Kizamu system with input from standard 3D forms and 3D scanned data, ADF generation, ADF editing, ADF rendering, idle-time processing,
+and conversion of ADFs to triangle models. In this diagram, a box represents a process while text between lines represents data.
+
+detail in desired regions without excessive subdivision of the sur-                      are unable to digitize occluded or hard-to-reach surfaces, and are
+face in other regions requires significant foresight and planning.                       subject to noise. Thus, some of the advantages of clay are lost in
+SoftImage provides a sculpting interface, called “Meta-Clay”, that                       the input process. However, scanned models can provide good
+appears to be based on metaballs technology [28]. Meta-Clay is a                         first order geometry that can be enhanced by a computer-based
+density-based object representation for modeling organic, sculpt-                        modeler and hence it is important that modeling systems (includ-
+ed objects. This representation produces blobby shapes and does                          ing Kizamu) take scanned data as input.
+not represent edges, corners, and fine detail.
+      FreeForm is a commercial system for sculpting volumetric                           3. THE SCULPTING SYSTEM
+models. The system includes a 3 degree-of-freedom haptic input                           Figure 2 shows a system diagram for Kizamu; individual compo-
+device which uses force feedback to provide the artist with a sense                      nents are discussed in detail throughout the rest of this paper. In a
+of touch when sculpting. Objects are represented by sampled                              typical scenario the user might start by generating a basic form
+intensity values stored in a regularly sampled volume. As                                using CSG operations on standard shapes, proceed by sculpting
+described in [12], this approach limits the amount of detail that can                    the detailed object using several selectable tools, and then output
+be achieved and requires an excessive amount of memory (mini-                            the sculpted artifact as a triangle model. During sculpting, the ren-
+mum system requirements include 512 MB of RAM). Intensity                                derer updates the image, automatically switching between several
+values are low-pass filtered to reduce aliasing artifacts in the                         rendering methods depending on user actions and system capabil-
+sculpted models, resulting in smoothed edges and rounded corners                         ities. During idle-time, Kizamu performs a number of operations
+typical in volumetric sculpting systems. To take advantage of                            including increasing the rendering resolution of the adaptive ray
+hardware rendering, objects are converted to polygon models                              caster, increasing the resolution and extent of edits from scripted
+using Marching Cubes [19]. However, at large volume sizes,                               tool paths, and correcting distance values for points in the ADF
+Marching Cubes produces a prohibitive number of triangles, caus-                         that are remote from the surface.
+ing memory overload and bottlenecks in the graphics rendering
+pipeline which limit interactivity.                                                      4. INTERACTION PARADIGMS
+      There have been a number of research papers published tout-                        Kizamu supports a standard set of interaction tools for file manip-
+ing digital sculpting systems. Volume-based systems include [13],                        ulation, operation undos, selection, shape smoothing, etc., as well
+[25], [1], and [2]. Sculpting of parametric models are described in                      as tools for navigation and lighting control that are beyond the
+[24], [11], and [17]. However, each of these suffers from some of                        scope of this paper. Here we discuss several of the unique meth-
+the limitations described above and none report sculpted results of                      ods in Kizamu for interacting with volumetric data that exploit the
+the quality required by ILM.                                                             properties of ADFs.
+      Finally, it is hard to beat clay as the ultimate sculpting medi-
+um. A standard approach to creating digital character models
+involves sculpting a clay maquette and digitizing or scanning it to                      4.1 Surface Following
+generate a digital model. There are a plethora of systems for scan-                      Given an ADF, we can reconstruct the distance value and direction
+ning objects and generating surface models from the scanned data.                        to the nearest surface for any point in space. Kizamu optionally
+Unfortunately, all scanners and digitizers have limited resolution,                      uses this information to guide the tool position and orientation,
+                                                                                         forcing the tool tip to follow the surface and to orient itself per-
+A                                                           C
+
+
+
+B
+Figure 3. Discrete edits along a stroke can result in A) many redundant edits for slow
+tool strokes, B) broken paths for fast strokes, and C) direction-dependent results for
+an asymmetric tool shape.
+
+                                                                                                            
+pendicular to the surface. Surface following is accomplished by
+moving the tool tip in the direction of the gradient of the distance
+field by an amount proportional to its distance from the surface (or                                A                       B                        C
+from some offset surface for constrained sculpting as described in                       Figure 4. A region of the ADF is selected in A) and converted to triangles in B).
+Section 4.4). Surface following has proven to be particularly use-                       Vertices of the triangle mesh are used for control-point editing of the shape. The ADF
+ful when editing a 3D shape with a 2D input device such as a                             is then locally regenerated in C) using the edited triangle mesh.
+mouse because it allows more intuitive control when sculpting
+surfaces that are not perpendicular to the viewing direction.
+                                                                                         to represent masks (e.g., cutouts) for editing and as ‘force fields’
+                                                                                         that prevent the tool from entering a specified region. Finally, by
+4.2 Bezier Tool Paths                                                                    using the reconstructed distance field and its gradient, ADFs triv-
+Sculpting can be accomplished by performing a set of discrete                            ially provide the data required for cues (e.g., force feedback for
+edits along the tool path (e.g., at mouse event positions). However,                     haptics) that indicate tool depth or proximity to the surface.
+as illustrated in Figure 3, this approach can be inefficient for slow
+mouse movements and can result in broken paths when the input
+device moves too quickly. If the tool shape is not axially symmet-                       4.5 Control Point Editing
+ric, direction-dependent results occur (e.g., the carved path can be                     While clay sculpting is a powerful metaphor for digital character
+continuous when the major axis of the tool is parallel to the path                       design, there are times when control vertex manipulation has its
+direction and broken when it is perpendicular to the path direc-                         advantages. For example, to puff out a character's cheek, it can be
+tion). To address these issues, Kizamu can edit the ADF directly                         easier to grab and manipulate a set of control vertices than to build
+with the swept volume of a tool moved along a 3D Bezier curve.                           out the cheek by sculpting. Thus, Kizamu provides a means for
+We use a Bezier clipping algorithm [21] to compute distances                             selecting a region of the ADF model, converting the local region
+from the curve and then use the tool geometry to determine dis-                          to a triangular mesh at a user controlled LOD (see Section 7.2),
+tances for the swept volume. For a spherical tool, distances in the                      manipulating the control vertices of the mesh, and locally regen-
+swept volume are trivially and quickly computed by offsetting the                        erating the ADF using the edited mesh (see Figure 4).
+distances to the centerline of the tool path. For rectangular and
+other simple tools, the distance computation is more involved but                        5. GENERATION AND EDITING
+can still be more efficient than processing discrete edits. Using                        5.1 Tiled Generation
+Bezier tool paths allows two levels of control: 1) Bezier paths can                      Frisken et al. outline two methods for generating ADFs in [12]: a
+be automatically derived and carved during the user's input stroke                       bottom-up algorithm that builds a fully populated octree and coa-
+and 2) a Bezier curve can be explicitly drawn onto the object’s sur-                     lesces cells upwards when the distance field represented by a cell's
+face and edited using control points before being carved onto the                        8 children is well approximated by the sampled distance values of
+surface at the user's command.                                                           the cell, and a top-down algorithm that recursively subdivides
+                                                                                         cells which do not pass a predicate comparing distances computed
+4.3 Scripting of the Tool Path                                                           from the object's distance function with distances reconstructed
+During editing, Kizamu can record edit paths in a script for later                       from the cell's sampled distance values at 19 test points. In prac-
+processing. The scripted paths provide three important features.                         tice, both of these methods have limitations. The bottom-up
+First, some systems may require that the editing resolution and the                      approach requires an excessive amount of memory and too many
+extent of the tool influence on the distance field be limited in order                   distance computations to generate high resolution ADFs while the
+to achieve interactive speeds. When this occurs, the scripted edit                       recursive top-down approach performs expensive octree neighbor
+paths are used for lazy evaluation of the edits at higher resolutions                    searches and requires many redundant distance computations and
+and for increasing the extent of the tool influence further into the                     reconstructions that could be shared among neighboring cells.
+ADF during idle-time processing. Second, scripted paths provide                          Both approaches exhibit poor memory coherence. Times for gen-
+a history of the sculpting session, allowing, for example, the mod-                      erating an ADF with a maximum octree level of 8 (level-8 ADF)
+els to be recreated across systems with different memory and pro-                        from relatively simple CSG models using the top-down generation
+cessing power. Finally, scripted paths combined with stored inter-                       algorithm running on a desk-top Pentium III is on the order of 20
+mediate versions of the ADF allow Kizamu to process multiple                             seconds (40 seconds for a level-9 ADF of the same part). For both
+undos without excessive storage.                                                         algorithms, generation of ADFs higher than level-9 is impractical
+                                                                                         due to long generation times and large memory requirements.
+4.4 Distance-Based Constraints                                                                  In Kizamu, we developed and implemented a generator that
+Because ADFs represent the distance from the surface at any point                        balances memory requirements, memory coherence, and computa-
+in space, they provide an enhanced modeling interface. For exam-                         tion. Generation times for similar CSG parts are reduced signifi-
+ple, by constraining tools to move along an offset surface, Kizamu                       cantly to less than 1 second for a level-8 ADF and 2 seconds for a
+can force the tool to remove or add material at a specified depth or                     level-9 ADF (a 20 times increase in speed). Better memory uti-
+height from the original surface. The computation to keep the tool                       lization and reuse of distance computations allow us to generate a
+on the offset surface is as simple as it is to keep the tool on the true                 level-12 ADF of the same part in 7.6 seconds. It is important to
+surface (see Section 4.1). In addition, Kizamu uses auxiliary ADFs                       note that a level-12 ADF represents a resolution range of 1 : 2-12
+                                                                                         (i.e., 1 : 0.00024). Representing such detail in a regularly sampled
+volume would require 69 billion sample values. In contrast, a typ-         recurSubdivToMaxLevel(cell, maxLevel, maxADFLevel)
+                                                                             // Trivially exclude INTERIOR and EXTERIOR cells
+ical level-12 ADF, such as the carved slab of Figure 1, requires on          // from further subdivision
+the order of 2 to 3 million distance values.                                 pt = getCellCenter(cell)
+                                                                             if (abs(getTileComputedDistAtPt(pt)) >
+       In the new algorithm, the root cell is recursively subdivided             getCellHalfDiagonal(cell))
+to a level L. Cells at level L that require further subdivision are            // cell.type is INTERIOR or EXTERIOR
+appended to a list of candidate cells. These candidate cells are then          setCellTypeFromCellDistValues(cell)
+                                                                               return
+recursively subdivided between levels L and 2L, where new can-
+didate cells are produced and appended to the list of candidate              // Stop subdividing when error criterion is met
+                                                                             if (cell.error < maxError)
+cells, and so forth. This layered production of candidate cells pro-           // cell.type is INTERIOR, EXTERIOR, or BOUNDARY
+ceeds until the list of candidate cells is empty.                              setCellTypeFromCellDistValues(cell)
+                                                                               return
+       A cell becomes a candidate for further subdivision when (1)
+it is a leaf cell of level L, or 2L, or 3L, etc., (2) it cannot be triv-     // Stop subdividing when maxLevel is reached
+                                                                             if (cell.level >= maxLevel)
+ially determined to be an interior or exterior cell, (3) it does not           // cell.type is INTERIOR, EXTERIOR, or BOUNDARY
+satisfy a specified error criterion, and (4) its level is below a spec-        setCellTypeFromCellDistValues(cell)
+                                                                               if (cell.level < maxADFLevel)
+ified maximum ADF level.                                                         // Tag cell as candidate for next layer
+       For each candidate cell, computed and reconstructed dis-                  setCandidateForSubdiv(cell)
+tances are produced as needed during recursive subdivision. The                return
+distance values are stored in a tile, a regularly sampled volume             // Recursively subdivide all children
+(i.e., a 3D array). The tile resides in cache memory and its size            for (each of the cell’s 8 children)
+                                                                               child = getNextCell(cells)
+determines L. A corresponding volume of bit flags keeps track of               initializeCell(child, cell)
+valid distance values in the tile volume to ensure that distance val-          recurSubdivToMaxLevel(child, maxLevel, maxADFLevel)
+ues within the tile are computed and stored only once, thereby               // cell.type is INTERIOR, EXTERIOR, or BOUNDARY
+avoiding the redundant distance computations in [12]. After a can-           setCellTypeFromChildrenCellTypes(cell)
+didate cell has been fully processed, valid distances in the tile vol-       // Coalesce INTERIOR and EXTERIOR cells
+ume are appended to the array of final ADF distances, and cell               if (cell.type != BOUNDARY) coalesceCell(cell)
+pointers to these distances are updated. Special care is taken at tile
+boundaries by initializing the tile volume and bit flag volume from        5.2 Bounded-Surface Generation
+neighboring cells that have already been subdivided to ensure that         The generation algorithm presented in the above pseudocode does
+distances are also shared across tiles.                                    not subdivide interior or exterior cells. This surface-limited gener-
+       Tile sizes can be tuned to the CPU cache architecture. In the       ation reduces memory requirements while assuring accurate rep-
+Pentium systems that we have tested, a tile size of 163 has worked         resentation of the distance field in boundary cells, which is suffi-
+most effectively. The use of the bit flag volume further enhances          cient for processing (e.g., rendering) that is limited to regions adja-
+cache effectiveness. The final cells and distances are stored in con-      cent to the surface. However, many of the interaction methods dis-
+tiguous arrays to enhance locality of reference. These arrays are          cussed in Section 4 such as surface following, the use of distance-
+allocated in large blocks as needed during generation and truncat-         based constraints, and force feedback, require the distance field to
+ed to their required sizes when generation is complete. Because            be accurate for some distance from the surface. Under these cir-
+the allocation is contiguous, updating cell and distance value             cumstances the generation algorithm is modified so that exterior
+pointers when an ADF is moved or copied to a different base                (and/or interior) cells are not coalesced unless their parent cells
+address is both fast and easy. Pseudocode for the new generation           satisfy a maximum error constraint whenever those parent cells
+algorithm is presented below.                                              are within a bounded region defined by a specified minimum dis-
+                                                                           tance from the surface.
+tiledGeneration(genParams, distanceFunc)
+  // cells: block of storage for cells
+  // dists: block of storage for final distance values                     5.3 Editing
+  // tileVol: temporary volume for computed and
+  // reconstructed distance values                                         In Kizamu, sculpting is performed on the ADF using a local edit-
+  // bitFlagVol: volume of bit flags to indicate                           ing process that extends the algorithm of [12] to use tiled genera-
+  // validity of distance values in tileVol
+  // cell: current candidate for tiled subdivision
+                                                                           tion. The use of tiled generation decreases edit times by a factor of
+  // tileDepth: L (requires (2L+1)3 volume − the L+1                       20 and changes in the ADF octree cell data structure (e.g., support
+  // level is used to compute cell errors for level L)                     for 16-bit distance values) reduce memory requirements for cells
+  // maxADFLevel: preset max level of ADF (e.g., 12)
+                                                                           and distance values by a factor of 2. These advances make it pos-
+  maxLevel = tileDepth                                                     sible to perform highly detailed sculpting. Figures 1 and 5 present
+  cell = getNextCell(cells)
+  initializeCell(cell, NULL) (i.e., root cell)                             several models created using Kizamu. The sculpted models were
+                                                                           carved with procedurally generated tool paths (we never said that
+  while (cell)
+    setAllBitFlagVolInvalid(bitFlagVol)
+                                                                           we were sculptors) using techniques related to procedural textur-
+    if (cell.level == maxLevel)                                            ing [10]. Space limitations prevent a full description of this tech-
+      maxLevel = min(maxADFLevel, maxLevel + tileDepth)                    nique but we emphasize that the detail in these images is purely
+    recurSubdivToMaxLevel(cell,maxLevel,maxADFLevel)
+    addValidDistsToDistsArray(tileVol, dists)                              geometric: achieving such surface detail using existing modeling
+    cell = getNextCandidateForSubdiv(cells)                                systems would be painful if not impossible.
+initializeCell(cell, parent)                                                     To accommodate available resources on different computer
+  initCellFields(cell, parent, bbox, level)                                systems, Kizamu can limit both the sculpted resolution and the
+  for (error = 0, pt = cell, face, and edge centers)
+    if (isBitFlagVolValidAtPt(pt))
+                                                                           volumetric extent of the tool influence to ensure interactivity. As
+      comp = getTileComputedDistAtPt(pt)                                   described in Section 4.3, Kizamu maintains a script of sculpting
+      recon = getTileReconstructedDistAtPt(pt)                             operations and intermediate versions of the ADF which can be
+    else
+      comp = computeDistAtPt(pt)                                           used during idle-time processing to increase the sculpting resolu-
+      recon = reconstructDistAtPt(cell, pt)                                tion and extend the tool influence into the ADF. The relatively
+      setBitFlagVolValidAtPt(pt)
+    error = max(error, abs(comp - recon))                                  small stroke numbers reported in Figures 1 and 5 show that the
+  setCellError(error)                                                      memory cost of maintaining the stroke history is reasonable.
+Figure 5A. A 3D cow sculpted using Kizamu with four different procedural methods for determining chisel strokes. The procedural sculpting used the distance field and cell size
+of an ADF generated from a low resolution (5800 triangles) model. Simple Phong illumination was used by the renderer; all texture is purely geometric. Each cow is a level-10
+ADF, requiring approximately 150 MB of storage, and was carved using 21,063 chisel strokes.
+
+
+
+
+Figures 5B. A bas-relief carving on a slab. The 3D geometry was generated from a black and white image of a flower (photograph courtesy of John Arnold) using the algorithm
+described in Section 7.1 for converting range data to an ADF. The highly detailed carving is represented as a level-10 ADF requiring 186 MB of storage.
+
+
+
+
+Figure 5C. Several sculpted level-8 ADFs showing how well ADFs represent both smooth surfaces and fine detail.
+              object                                   object
+
+
+
+                                                              P2
+                                    P1
+                            tool                                     tool
+
+Figure 6. Distances computed using min/max CSG operators are inaccurate at P1 for
+the differencing operator and at P2 for the additive operator.
+
+
+5.4 Correcting the Remote Field                                                     Figure 7. An ADF model rendered
+                                                                                    as 800,000 points and viewed at
+ADFs are sculpted by applying CSG operations to the object and                      two different scales.
+tool distance fields. For example, following the positive-inside /
+negative-outside sign convention in [12], the sculpted distance at
+a point p for a differencing tool would be dist(p) = min(distobj(p),
+-disttool(p)) and the sculpted distance at p for an additive tool                   Kizamu currently renders points using the OpenGL pipeline. The
+would be dist(p) = max(distobj(p), disttool(p)). As pointed out by                  point generator can produce 800,000 Phong illuminated points in
+Breen et al. in [5], and illustrated in Figure 6, the use of such                   0.2 seconds (and less than 0.12 seconds for points lit using hard-
+min/max operators can result in inaccurate distance values in the                   ware). These points can be rendered interactively on desktop sys-
+distance field at points remote from the sculpted surface. For                      tems and, like triangle models, can be created on demand when
+example, the point P1, when using a differencing tool, and the                      navigation tools are selected. The basic algorithm for generating
+point P2, when using an additive tool, would both be assigned dis-                  points from an ADF is outlined in the pseudocode below. Figure 7
+tances to surfaces that do not exist in the sculpted object, resulting              shows an ADF model rendered as 800,000 points. The availabili-
+in an inaccurate field at these points. When processing only                        ty of the distance field and the octree data structure give ADFs
+requires a correct representation of the distance field at the surface              unique advantages for generating points. For example, a point ran-
+(e.g., rendering), these inaccurate values have no effect. However,                 domly generated within a cell can be trivially projected onto the
+some of the interaction techniques used in Kizamu require an                        surface in one step using the distance value and gradient at that
+accurate representation of the distance field away from the sur-                    point. Furthermore, a cell’s size can be used to determine both the
+face. Hence, Kizamu corrects the remote distance field during sys-                  number and size of points to be generated in that cell, thereby per-
+tem idle-time and on-demand near the tool during editing.                           mitting hierarchical rendering methods [22].
+      There are a number of approaches available for correcting the
+                                                                                    // Algorithm:
+remote distance field given accurate distances close to an object’s                 // 1. Determine the number of points to generate in
+surface. Breen et al. [5] use a fast marching method derived from                   //    each boundary leaf cell
+                                                                                    //    a. Compute an estimate of the object’s surface
+level set techniques to propagate distances outward from a narrow                   //        area within each boundary leaf cell areaCell
+band of correct values near the surface. Rockwood has proposed                      //        and the total estimated surface area of the
+an approach that holds distance values at the zero-valued iso-sur-                  //        object, areaObject = Σ areaCell
+                                                                                    //    b. Set the number of points in each cell nPtsCell
+face and the distance field boundaries constant and uses simulated                  //        proportional to areaCell / areaObject
+annealing to smooth out (but not correct) the field in between.                     // 2. For each boundary leaf cell in the ADF
+                                                                                    //    a. Generate nPtsCell random points in the cell
+Neither Breen nor Rockwood apply their methods to adaptive                          //    b. Move each point to the object’s surface using
+grids and both methods are relatively slow. Kizamu employs a cor-                   //        the distance and gradient at the point
+rection method that extends the region growing Euclidean distance                   generatePoints(adf, points, nPts, maxPtsToGen)
+transforms prevalent in the field of computer vision (see [7] for a                   // Estimate object’s surface area within each
+good review of such approaches) to the adaptively sampled grid.                       // boundary leaf cell and the total object’s
+                                                                                      // surface area
+                                                                                      for (areaObject = 0, level = 0 to maxADFLevel)
+6. FAST RENDERING                                                                       nCellsAtLevel =
+                                                                                          getNumBoundaryLeafCellsAtLevel(adf, level)
+6.1 Fast Global Rendering                                                               areaCell[level] = sqr(cellSize(level))
+                                                                                        areaObject += nCellsAtLevel * areaCell[level]
+We have developed and implemented two efficient new algorithms
+for converting ADFs to triangle and point models that allow                           // nPtsCell is proportional to areaCell / areaObject
+                                                                                      for (level = 0 to maxADFLevel)
+Kizamu to take advantage of standard hardware during global                             nPtsAtLevel[level] = maxPtsToGen *
+view changes such as rotation. Given current standard hardware                            areaCell[level] / areaObject
+such as the NVIDIA GeForce2, these new algorithms provide truly                       // For each boundary leaf cell, generate cell points
+interactive manipulation of ADFs. First, ADFs can be converted to                     // and move each point to the surface
+triangle models using the method described in Section 7.2 and                         for (nPts = 0, cell = each boundary leaf cell of adf)
+                                                                                        nPtsCell = nPtsAtLevel[cell.level]
+rendered through OpenGL. Conversion times are quite fast:                               while (nPtsCell--)
+Kizamu can generate a triangle model with 200,000 triangles from                          pt = generateRandomPositionInCell(cell)
+                                                                                          d = reconstructDistAtPt(cell, pt)
+a level-9 ADF in 0.37s on a Pentium IV processor. Models at                               n = reconstructNormalizedGradtAtPt(cell, pt)
+lower LODs can be generated even faster (less than 10ms for a                             pt += d * n
+2000-triangle model). These fast conversion times enable models                           n = reconstructNormalizedGradtAtPt(cell, pt)
+                                                                                          setPointAttributes(pt, n, points, nPts++)
+to be created on-the-fly with imperceptible delays when naviga-
+tion tools are selected.                                                            Because point generation is very fast, we are exploring real-time
+      Alternatively, Kizamu can use point-based rendering for                       view-dependent point generation for every view change (e.g.,
+global view changes, taking advantage of the current trend in com-                  while rotating) that culls both back-facing cells and points, and
+puter graphics towards hardware-assisted point rendering [22].                      uses cell gradients to generate more points on silhouette edges.
+6.2 Fast Local Rendering
+Kizamu uses two methods to locally update the image in the
+sculpted region depending on system resources: adaptive and non-
+adaptive ray casting for software-based rendering, and local trian-
+gle regeneration for hardware-based rendering. Point models do
+not represent fine sculpted detail as well as triangle models or
+images derived from ray casting and therefore are not used for
+local rendering.
+      When there is sufficient memory to maintain both the ADF
+and its corresponding triangle model, Kizamu can locally update
+the triangle model during sculpting. Each boundary cell references
+(via an index) the triangles that represent the surface in the cell to
+enable local updating. When a cell is affected by sculpting, its
+associated triangles are deleted and new ones regenerated on-the-
+fly. This approach is very fast but requires memory to maintain the
+dynamic triangle model as well as additional memory per cell for
+triangle indexing.                                                             Figure 8. An ADF rendered using adaptive ray casting. The right image
+      Kizamu provides ray casting for high quality rendering of the            shows a magnified view of the rays cast to render the left image.
+sculpted surface. During sculpting, the ray cast image is updated
+locally within the region affected by the tool. For systems that         signed distance fields for more robust, water-tight surface recon-
+cannot perform software-based ray casting fast enough for inter-         structions. The method of Curless and Levoy [8] is most frequent-
+active updating, Kizamu uses an adaptive ray casting approach. In        ly cited and is the basis for the data conversion method used by the
+the spirit of [15], the image region to be updated is divided into a     Cyberware scanning system. Wheeler [27] recently extended [8]
+hierarchy of image tiles and subdivision of the image tiles is guid-     to use a true Euclidean distance function and a more volume-cen-
+ed by a perceptually based predicate. Pixels within image tiles of       tric approach. A full description and comparison of these methods
+size greater than 1x1 are bilinearly interpolated to produce the         is beyond the scope of this paper. However, we outline Wheeler's
+image. For each image tile, rays are cast into the ADF at tile cor-      approach since it is most closely related to the algorithm that was
+ners and intersected with the surface using the linear intersection      developed and implemented in Kizamu.
+method outlined in [12]. The predicate used to test for further sub-           In Wheeler's algorithm, scanned data consists of a set of over-
+division follows Mitchell [20] and more recently [4], individually       lapping 2D scanned range images taken from different viewpoints.
+weighting the contrast in red, green, and blue channels and the          Each range image is converted to a range surface triangle mesh
+variance in depth-from-camera across the image tile. The adaptive        and all of the triangle meshes are imported into the same coordi-
+approach typically achieves a 6:1 reduction in rendering times           nate system. Wheeler then creates an octree of the model’s dis-
+over firing 1 ray per pixel and more than a 10:1 reduction when          tance field in a top-down manner by computing signed distances
+the image is supersampled for antialiasing. Figure 8 shows an            from each sample point to each range surface and combining these
+image rendered using adaptive ray casting and the rays that were         distances using a probability-weighted function. The probability
+cast to produce the image.                                               function depends on the angle between each contributing triangle
+                                                                         and the original scan direction, the location of the triangle relative
+7. FITTING KIZAMU INTO THE CHAR-                                         to the edge of its source range image, the degree of agreement
+ACTER ANIMATION PIPELINE                                                 between distances computed for overlapping range surfaces, and
+Any sculpting system using a novel data representation for digital       possibly other factors. All cells containing the object’s boundary
+character design is useless to a production house like ILM unless        are subdivided to the same octree level (similar to the 3-color
+it fits into their extensive existing character animation pipeline.      octree described in [12]). As a last step, Marching Cubes is run
+Hence, Kizamu inputs models from several types of representa-            over all the boundary leaf cells to generate a closed (assuming it
+tions (including triangle models, implicit functions, CSG models,        makes use of volume boundaries), water-tight triangle surface
+Bezier patches, and scanned data) and outputs triangle models.           from the signed distance volume.
+Converting most of the above representations to ADFs is treated in             Kizamu adopts Wheeler’s approach but enhances the algo-
+[12]. Here, we focus on two important new developments: 1) a             rithm using ADFs, replacing his top-down generation of a 3-color
+method for generating ADFs from scanned range data which                 octree with tiled generation of an ADF. In ADFs, the surface with-
+advances the state of the art and 2) a new method for triangulating      in each boundary cell is represented as a trilinear field; conse-
+ADFs that generates topologically consistent LOD triangle mod-           quently, boundary cells do not require subdivision in flat or near-
+els in a fraction of a second.                                           flat regions of the surface, resulting in a significant savings over
+                                                                         the 3-color octree in both memory requirements and the number of
+                                                                         distance computations [12]. Once scanned data is imported into
+7.1 Input from Range data                                                Kizamu, the sculpting system can be used to correct problems in
+There are several commercial systems available for converting            the model due to occluded regions, detail lost because of resolu-
+scanned range data to triangle models. One approach for import-          tion limits or scanner noise, and rough or broken surfaces at seams
+ing this data into Kizamu would be to use such a system to con-          between range images. Finally, if desired, the ADF can be con-
+vert the scanned data to a triangle model and then convert the tri-      verted into a triangle model from the adaptive grid using the
+angle model to an ADF. However, our experience has been that the         approach described in Section 7.2.
+triangle models produced by these systems are often problematic,
+containing holes, flipped triangles, and overlapping surfaces.
+Instead, Kizamu extends recent research to generate ADFs direct-         7.2 Conversion to Triangles
+ly from scanned data.                                                    Kizamu employs a new method to triangulate ADFs for rendering,
+      Several recent research papers have presented methods for          control point-based editing, and conversion to output models that
+converting scanned data to triangle models that make use of              can be integrated into an existing animation pipeline. The method
+                                                                         produces topologically consistent (i.e., orientable and closed) tri-
+angle models from an implicit function sampled on an adaptive                       v1 = getFaceNeighborVertex(face1, edge)
+                                                                                    v2 = getFaceNeighborVertex(face2, edge)
+grid such as the ADF octree. It is very fast, producing triangle                    t = getNextTriangle(triangles)
+models in a fraction of a second and can be used in conjunction                     if (edgeOrientation(edge) > 0)
+                                                                                         t.v0 = v0, t.v1 = v1, t.v2 = v2
+with the ADF data structure to produce LOD models as described                      else
+below.                                                                                   t.v0 = v0, t.v1 = v2, t.v2 = v1
+       The new method is based on the SurfaceNets algorithm that           // Relax each vertex to the surface and then along
+was developed as an alternative to Marching Cubes for building             // the tangent plane at the relaxed position towards
+globally smooth but locally accurate triangle models from binary           // the average neighbor position
+volume data [14]. Unlike [14], the enhanced SurfaceNets algo-              for (each vertex)
+rithm in Kizamu generates a triangle mesh from distance values               v = getVertexPosition(vertex)
+                                                                             u = getAveragePositionOfNeighborVertices(vertex)
+sampled on an adaptive grid. It produces 'high quality' triangles            cell = getVertexCell(vertex)
+(i.e., triangles that are close to equilateral) whose vertices lie on        d = reconstructDistAtPt(cell, v)
+the object’s surface. Further, as discussed below, the method easi-          n = reconstructNormalizedGradtAtPt(cell, v)
+                                                                             v += d * n
+ly deals with the crack problems typically associated with adaptive          v += (u - v) - n · (u - v)
+grids. The basic 3-step method is as follows:
+                                                                        // --------------------------------
+                                                                        // EdgeFace table:
+  1. Each boundary leaf cell of the ADF is assigned a vertex that       //    edge           face1    face2
+                                                                        //    ----------     -----    -----
+  is initially placed at the cell center.                               //    up-right       up       right
+                                                                        //    down-left      down     left
+  2. Vertices of neighboring cells are joined to form triangles         //
+                                                                        //
+                                                                              up-front
+                                                                              down-back
+                                                                                             up
+                                                                                             down
+                                                                                                      front
+                                                                                                      back
+  using the following observations: 1) a triangle joins the vertices    //    front-right    front    right
+  of 3 neighboring cells that share a common edge (hence trian-         //    back-left      back     left
+  gles are associated with cell edges); 2) a triangle is associated
+  with an edge only if that edge has a zero crossing of the distance          Most algorithms for triangulating sampled implicit functions
+  field; 3) the orientation of the triangle can be derived from the     generate triangle vertices on cell edges and faces [19][3][16]. As
+  orientation of the edge it crosses, and 4) because cells have 12      illustrated in 2D in Figure 9A, this approach can cause cracks in
+  edges, any cell can have at most 12 triangles associated with it.     the triangulated surface at the boundaries between cells of differ-
+  In order to avoid making redundant triangles, we consider 6 of        ent sizes in an adaptive grid because the interpolated vertex posi-
+  the 12 possible edges for each cell (i.e., the cell’s up-right,       tion of one cell may not match the interpolated vertex position of
+  down-left, up-front, down-back, front-right, and back-left            its connected neighboring cell. This problem has been addressed
+  edges). (Note for the purist: if the cell contains surface saddle     in several ways [26][23] but in general adds significant complexi-
+  points, additional interior triangles may be required to correctly    ty to the triangulation algorithm.
+  represent the surface topology within the cell [6]. However,                In contrast, in the enhanced SurfaceNets algorithm, triangle
+  treatment of this issue is beyond the scope of this paper.)           vertices are generated at cell centers: triangles cross the faces and
+                                                                        edges of different sized cells. Thus, the type of cracks illustrated
+  3. After all the triangles have been formed and we have a topo-       in Figure 9A do not appear. However, like other triangulation
+  logically consistent mesh, triangle vertices are moved towards        methods, our algorithm produces cracks when the number of edge
+  the surface (in the direction of the ADF gradient with a step size    crossings between two neighboring sets of cells differs as illus-
+  equal to the distance value) to improve the mesh accuracy. Each       trated in Figure 9B. The 2D cell on the top in Figure 9B has no
+  vertex is then moved over the surface towards the average posi-       zero-crossings on its bottom edge while the edge-adjacent neigh-
+  tion of its neighbors to improve triangle quality.                    bors have a total of two zero crossings for the same edge. This type
+                                                                        of crack can be prevented by a simple pre-conditioning of the ADF
+Pseudocode for the enhanced SurfaceNets algorithm follows:              during generation or prior to triangulation. In 3D, the pre-condi-
+                                                                        tioning step compares the number of zero-crossings of the iso-sur-
+triangulateADF(adf)                                                     face for each face of each boundary leaf cell to the total number of
+  // vertices: storage for vertices
+  // triangles: storage for triangles                                   zero-crossings for faces of the cell's face-adjacent neighbors that
+                                                                        are shared with the cell. When the number of zero-crossings are
+  // Initialize triangles vertices at cell centers
+  // and associate each vertex with its cell
+                                                                        not equal for any face, the cell is subdivided using distance values
+                                                                        from its face-adjacent neighbors until the number of zero-cross-
+  for (cell = each boundary leaf cell of adf)                           ings match. During pre-conditioning, the cell on the top in Figure
+    v = getNextVertex(vertices)
+    associateVertexWithCell(cell, v)                                    9B would be further subdivided. Because we have observed that
+    v.position = getCellCenter(cell)
+                                                                                           surface
+  // Make triangles. Each cell edge joins two cell                                         edge
+  // faces face1 and face2 which are ordered to ensure
+  // a consistent triangle orientation (see EdgeFace
+  // table below). For a given cell edge and face,                                                                             surface
+                                                                                 surface                                       crack
+  // getFaceNeighborVertex returns either the vertex of                          crack
+  // the cell’s face-adjacent neighbor if the
+  // face-adjacent neighbor is the same size or larger
+  // than the cell, OR, the vertex of the unique child
+  // cell (uniqueness is guaranteed by a
+  // pre-conditioning step − see text below) of the                                                                  surface
+  // face-adjacent neighbor that is both adjacent to                                                                 edge
+  // the face and has a zero-crossing on the edge
+
+  for (cell = each boundary leaf cell of adf)
+    for (edge = cell’s up-right, down-left, up-front,
+    down-back, front-right, and back-left edges)                             A                                   B
+      if (surfaceCrossesEdge(edge))
+        face1 = EdgeFace[edge].face1                                    Figure 9. Adaptive grids can result in A) cracks in the surface edge which do not
+        face2 = EdgeFace[edge].face2                                    occur with the enhanced SurfaceNets algorithm and B) cracks in the surface edge
+        v0 = getCellsAssociatedVertex(cell)                             which occur very rarely and can be prevented by a simple pre-conditioning step.
+the type of crack illustrated in Figure 9B occurs rarely, Kizamu
+provides an optional cell pre-conditioning step when converting
+an ADF to triangles.
+      Kizamu also exploits the hierarchical data structure of ADFs
+to produce LOD models with the enhanced SurfaceNets algo-
+rithm. Rather than seeding triangle vertices in boundary leaf cells,
+the hierarchical data structure is traversed and vertices are seeded
+into boundary cells whose maximum error (computed during gen-
+eration or editing) satisfies a user-specified threshold and cells
+below these cells in the hierarchy are ignored. The error threshold
+can be varied continuously enabling fine control over the number
+of triangles generated in the LOD model. Unlike most triangle
+decimation algorithms, the time to produce an LOD model is pro-
+portional to the number of vertices in the output mesh rather than
+the size of the input mesh. Generation times are at least an order      Figure 10. An ADF character volumetrically rendered.
+of magnitude faster than the state-of-the-art: we generate a
+200,000 triangle model in 0.37 seconds and a 2000 triangle model        10. REFERENCES
+in less than 0.010 seconds on a desktop system with a Pentium IV        [1] R. Avila and L. Sobierajski, "A haptic interaction method for volume visualiza-
+processor.                                                              tion", Proc. IEEE Visualization'96, pp. 197-204, 1996.
+                                                                        [2] J. Baerentzen, "Octree-based volume sculpting", Proc. Late Breaking Hot Topics,
+                                                                        IEEE Visualization'98, pp. 9-12, 1998.
+8. CONCLUSIONS AND FUTURE WORK                                          [3] J. Bloomenthal, "Polygonization of Implicit Surfaces", Computer Aided
+The Kizamu system is a first step towards integrating ADFs, a           Geometric Design, 5(00): pp.341-355, 1988.
+powerful new shape representation, into the production pipeline         [4] M. R. Bolin and G. W. Meyer, "A perceptually based adaptive sampling algo-
+                                                                        rithm", Proc. SIGGRAPH'98, pp. 299--310, 1998.
+for digital character design and animation. Kizamu is an interac-       [5] D. Breen, S. Mauch and R. Whitaker, "3D scan conversion of CSG models into
+tive system for sculpting high resolution digital characters that is    distance volumes", Proc. 1998 IEEE Symp. on Volume Visualization, pp. 7-14, 1998.
+intuitive to use and efficient in memory usage and processing. We       [6] P. Cignoni, F. Ganovelli, C. Montani, and R. Scopigno, "Reconstruction of
+have presented several new algorithms and approaches that were          Topologically Correct and Adaptive Trilinear Isosurfaces", Computers & Graphics,
+                                                                        Elsevier Science, Vol. 24, no. 3, pp. 399-418, 2000.
+required to take ADFs beyond the concept stage introduced in [12]       [7] O. Cuisenaire, "Distance Transformations: Fast Algorithms and Applications to
+and into a practical, working system. These include: innovations        Medical Image Processing", Ph.D. thesis, Universite Catholique de Louvain, 1999.
+in the volumetric sculpting interface that take advantage of the dis-   [8] B. Curless and M. Levoy., "A Volumetric Method for Building Complex Models
+tance field and provide more control to the artist; efficient gener-    from Range Images", Proc. SIGGRAPH `96, pp. 303-312, 1996.
+                                                                        [9] T. DeRose, M. Kass, T. Truong, "Subdivision surfaces in character animation",
+ation and editing algorithms with reduced memory requirements,          Proc. SIGGRAPH '98, pp. 85-94, 1998.
+better memory coherency, and reduced computation; several new           [10] D. Ebert, F. Musgrave, D. Peachy, K. Perlin, and S. Worley, Texturing and
+rendering approaches that take advantage of hardware acceleration       Modeling a Procedural Approach, Academic Press, 1998.
+in standard PCs; and a new and very fast method for generating          [11] B. Fowler, "Geometric manipulation of tensor product surfaces", Proc. of the
+                                                                        1992 Symposium on Interactive 3D Graphics, pp. 101-108, 1992.
+topologically consistent LOD triangle models from ADFs.                 [12] S. Frisken, R. Perry, A. Rockwood, and T. Jones, "Adaptively Sampled Distance
+      We are currently exploring a number of ways to enhance            Fields: A General Representation of Shape for Computer Graphics", Proc. SIG-
+Kizamu as a sculpting tool as well as to extend the use of ADFs in      GRAPH '00, pp. 249-254, 2000.
+digital animation beyond sculpting. We have presented a method          [13] T. Galyean and J. Hughes, "Sculpting: An Interactive Volumetric Modeling
+                                                                        Technique", Proc. SIGGRAPH '91, pp. 267-274, 1991.
+for generating triangle models from ADFs so that models created         [14] S. Gibson, "Using distance maps for smooth surface representation in sampled
+with Kizamu can be used in the character animation pipeline. To         volumes", Proc. 1998 IEEE Volume Visualization Symposium, pp. 23-30, 1998.
+increase compatibility, we are looking into methods for generating      [15] B. Guo, "Progressive Radiance Evaluation Using Directional Coherence Maps",
+NURBS as well. In particular, because animators require well-           Proc. SIGGRAPH '98, pp. 255-266, 1998.
+                                                                        [16] D. Karron and J. Cox, "New findings from the SpiderWeb algorithm: toward a
+placed control vertices for better control, we are exploring user-      digital morse theory", Proc. Vis. in Biomedical Computing , pp.643-657, 1994.
+guided placement of control curves onto the ADF surface to guide        [17] A. Khodakovsky and P. Schroder, "Fine Level Feature Editing for Subdivision
+the NURBS generation. In addition, we are investigating a number        Surfaces", in ACM Solid Modeling Symposium, 1999.
+of methods for deforming and animating ADFs, including free             [18] J. Letteri, Visual Effects Supervisor, Industrial Light and Magic, personal com-
+                                                                        munication.
+form deformations, finite element methods, and skeleton-based           [19] W. Lorensen and H. Cline, "Marching Cubes: A High Resolution 3D Surface
+methods. Since ADFs are a volumetric representation they repre-         Construction Algorithm", Proc. SIGGRAPH '87, pp.163-169, 1987.
+sent object interiors, which is often required to produce physical-     [20] D. Mitchell, "Generating antialiased images at low sampling densities", Proc.
+ly plausible deformation. Finally, Kizamu currently has limited         SIGGRAPH '87, pp. 65-72, 1987.
+                                                                        [21] T. Nishita, T.W. Sederberg and M. Kakimoto, "Ray tracing trimmed rational sur-
+functionality to take advantage of ADF's ability to represent volu-     face patches", Proc. SIGGRAPH '90, pp. 337-345, 1990.
+metric characters (see Figure 10). Since we believe that the abili-     [22] S. Rusinkiewicz and M. Levoy, "Qsplat: A Multiresolution Point Rendering
+ty to sculpt volumes has enticing possibilities, we plan to extend      System for Large Meshes", Proc. SIGGRAPH'00, pp. 343-352, 2000.
+Kizamu to provide improved volume rendering and a means for             [23] R. Shekhar, E. Fayyad, R. Yagel, and J. Cornhill, "Octree-based decimation of
+                                                                        Marching Cubes Surfaces", in Visualization'96, pp. 335-342, 1996.
+integrating these volumes into the animation pipeline.                  [24] D. Terzopoulos, and H. Qin, "Dynamic NURBS with geometric constraints for
+                                                                        interactive sculpting", ACM Transactions On Graphics, 13(2), pp. 103-136, 1994.
+9. ACKNOWLEDGEMENTS                                                     [25] S. Wang and A. Kaufman, " Volume sculpting", 1995 Symposium on Interactive
+                                                                        3D Graphics, ACM SIGGRAPH, pp. 151-156, 1995.
+We are indebted to Joe Letteri, Visual Effects Supervisor at ILM,       [26] R. Westermann, L. Kobbelt, and T. Ertl, "Real-time exploration of regular vol-
+for his interest in this project and many insights that helped set      ume data by adaptive reconstruction of isosurfaces", The Visual Computer, 15, pp.
+priorities. Thanks to John Arnold who provided the photograph           100-111, 1999.
+used to generate the ADF in Figure 5B, to Ray Jones for helpful         [27] M. Wheeler, "Automatic Modeling and Localization for Object Recognition",
+                                                                        Ph.D. thesis, Carnegie Mellon University, 1996.
+comments on this paper and insights into Bezier Clipping, and to        [28] B. Wyvill, C. McPheeters, and G. Wyvill, "Animating soft objects" The Visual
+Jackson Pope who coded an initial implementation of the triangu-        Computer, 2(4):235--242, 1986.
+lation algorithm.
+
