@@ -1,0 +1,11 @@
+set -eu
+L=$HOME/Documents/etc-inklab
+B=$L/lab/target/release/build/inklab/4aaa39a8ca51f35e/out/inklab-4aaa39a8ca51f35e
+M=$PWD/work/$1
+mkdir -p "$M"
+cp "$2" "$M/strokes2k.json"
+cp "$L"/match/{target.json,target_mask.png,target_lum.png,target_rgb.png,exclude.png} "$M/"
+ln -sfn "$L/video" "$PWD/work/xpost"
+sed "s/\"m5\"/\"$1\"/" "$L/match/cfg/m5.json" > "$M/config.json"
+python3 -c 'import json,sys; print(json.dumps([0.8]*len(json.load(open(sys.argv[1]))["strokes"])))' "$2" > "$M/stroke_density_solo.json"
+MATCH_DIR=$M CFG=$M/config.json "$B" video_replay --nocapture
