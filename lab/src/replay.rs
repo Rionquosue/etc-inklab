@@ -112,7 +112,13 @@ mod t {
         // glaze: 0 add (carbon stacks), 1 mix (new water re-dissolves laid carbon), 2 max (a stroke tops up to its own target)
         let glaze = match cfg.get("glaze").and_then(|v| v.as_str()).unwrap_or("add") { "mix" => 1, "max" => 2, _ => 0 };
         let lift = f(&cfg, "lift", 0.5) as f32;
-        let mut scov = vec![0f32; w*h]; let mut mine = vec![0f32; w*h]; let mut base = vec![0f32; w*h]; let mut stouch: Vec<usize> = Vec::new(); let mut cur_stroke = usize::MAX;
+        // per-stroke state over the stroke's box, kept from its first dab to its last: strokes overlap in
+        // time, so their dabs interleave; resetting on every switch would cap each pixel at what it had
+        // when the stroke was last left, and the re-snapshot would count the stroke's own carbon as earlier
+        struct St { b: [usize; 4], scov: Vec<f32>, mine: Vec<f32>, base: Vec<f32> }
+        let nstk = data["strokes"].as_array().unwrap().len();
+        let mut last_dab = vec![0usize; nstk]; for (i, d) in dabs.iter().enumerate() { last_dab[d.6] = i; }
+        let mut sst: Vec<Option<St>> = (0..nstk).map(|_| None).collect();
         let mut first = vec![u16::MAX; w*h];
         let step_ms = 1.0 / STEPS_PER_MS;
         let (mut tm, mut di, mut steps) = (0.0f64, 0usize, 0usize);
@@ -121,13 +127,15 @@ mod t {
         while tm < end {
             while di < dabs.len() && dabs[di].0 <= tm {
                 let (_, cx, cy, r, ang, dsty, sid) = dabs[di]; di += 1;
-                if sid != cur_stroke {
-                    for &k in &stouch { scov[k] = 0.0; mine[k] = 0.0; } stouch.clear(); cur_stroke = sid;
+                if sst[sid].is_none() {
+                    let b = sbox[sid]; let n = (b[2] - b[0]) * (b[3] - b[1]);
+                    let mut base = vec![0f32; n];
                     if glaze == 2 { // what earlier strokes left over this stroke's area, before it starts
-                        let b = sbox[sid];
-                        for y in b[1]..b[3] { for x in b[0]..b[2] { base[y*w + x] = f64::from(sim.carbon_at(x as u32, y as u32) + pool.carbon(y*w + x)) as f32; } }
+                        for y in b[1]..b[3] { for x in b[0]..b[2] { base[(y - b[1])*(b[2] - b[0]) + x - b[0]] = sim.carbon_at(x as u32, y as u32) + pool.carbon(y*w + x); } }
                     }
+                    sst[sid] = Some(St { b, scov: vec![0.0; n], mine: vec![0.0; n], base });
                 }
+                let st = sst[sid].as_mut().unwrap(); let sb_ = st.b; let sw_ = sb_[2] - sb_[0];
                 let (x0, y0) = (((cx - r).floor().max(0.0)) as usize, ((cy - r).floor().max(0.0)) as usize);
                 let (x1, y1) = (((cx + r).ceil() as usize).min(w - 1), ((cy + r).ceil() as usize).min(h - 1));
                 sim.reach(x0.saturating_sub(40) as u32, y0.saturating_sub(40) as u32, (x1 + 40).min(w - 1) as u32, (y1 + 40).min(h - 1) as u32);
@@ -136,27 +144,30 @@ mod t {
                     let (dx, dy) = ((x as f64 + 0.5 - cx) / r, (y as f64 + 0.5 - cy) / r);
                     let a = if tip_on { let (u, v) = (dx*ca + dy*sa, -dx*sa + dy*ca); inkmaps::sample_tip(tip, u, v) as f32 } else { let d = dx.hypot(dy); if d >= 1.0 { 0.0 } else { (1.0 - d * d) as f32 } } * flow;
                     if a <= 0.0 { continue; }
+                    if x < sb_[0] || x >= sb_[2] || y < sb_[1] || y >= sb_[3] { continue; } // the stroke's box holds all its dabs
                     let k = y*w + x;
                     let m = &mut cov[k]; let before = *m; *m += a * (1.0 - *m);
                     let wv = water * (*m - before);
-                    if scov[k] == 0.0 && mine[k] == 0.0 { stouch.push(k); }
-                    let sb = scov[k]; scov[k] += a * (1.0 - scov[k]);
+                    let ks = (y - sb_[1])*sw_ + x - sb_[0];
+                    let (scov, mine, base) = (&mut st.scov, &mut st.mine, &st.base);
+                    let sb = scov[ks]; scov[ks] += a * (1.0 - scov[ks]);
                     let mut c = wv * dsty;
                     match glaze {
                         1 => { // re-dissolve laid carbon into this dab's water: the paper's and the pool's settled carbon
-                            let fr = lift * (scov[k] - sb);
+                            let fr = lift * (scov[ks] - sb);
                             let up = sim.lift_px(x as u32, y as u32, fr) + pool.d[k] * fr; pool.d[k] *= 1.0 - fr;
                             c += up;
                         }
                         2 => { // top up to this stroke's own carbon, never past it
-                            let target = water * dsty * scov[k];
-                            c = c.min((target - base[k] - mine[k]).max(0.0)); // base: what earlier strokes left here
+                            let target = water * dsty * scov[ks];
+                            c = c.min((target - base[ks] - mine[ks]).max(0.0)); // base: what earlier strokes left here
                         }
                         _ => {}
                     }
-                    mine[k] += c;
+                    mine[ks] += c;
                     pool.add(x, y, wv, c);
                 } }
+                if last_dab[sid] == di - 1 { sst[sid] = None; }
                 hot = Some(match hot { None => [x0, y0, x1 + 1, y1 + 1], Some(b) => [b[0].min(x0), b[1].min(y0), b[2].max(x1 + 1), b[3].max(y1 + 1)] });
             }
             pool.step(&mut sim);
