@@ -1110,3 +1110,18 @@ impl InkSim {
     /// Lab only: the carbon at splotch pixel (x, y).
     pub fn carbon_at(&self, x: u32, y: u32) -> f32 { self.pigment_at(x, y) }
 }
+impl InkSim {
+    /// Lab only: re-dissolve `frac` of the carbon laid in the cell under pixel (`x`, `y`) (source and
+    /// deposited) and return it, for new water to carry (glaze "mix"). Carbon leaves here only.
+    pub fn lift_px(&mut self, x: u32, y: u32, frac: f32) -> f32 {
+        let b = self.b as i64;
+        let (cx, cy) = (x as i64 / b - self.x0 as i64, y as i64 / b - self.y0 as i64);
+        if cx < 0 || cy < 0 || cx >= self.w || cy >= self.h { return 0.0; }
+        let c = &mut self.cells[(cy * self.w + cx) as usize];
+        if c.flags & TOUCHED == 0 { return 0.0; }
+        let f = frac.clamp(0.0, 1.0);
+        let out = (c.dep + c.src_c) * f;
+        c.dep *= 1.0 - f; c.src_c *= 1.0 - f;
+        out / (b * b) as f32
+    }
+}

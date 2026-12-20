@@ -51,7 +51,7 @@ mod t {
         let cfg: Value = serde_json::from_str(&std::fs::read_to_string(std::env::var("CFG").expect("CFG")).unwrap()).unwrap();
         let name = cfg["name"].as_str().unwrap().to_string();
         let data: Value = serde_json::from_str(&std::fs::read_to_string(format!("{dir}/strokes2k.json")).unwrap()).unwrap();
-        let dens: Value = serde_json::from_str(&std::fs::read_to_string(format!("{dir}/stroke_density.json")).unwrap()).unwrap();
+        let dens: Value = serde_json::from_str(&std::fs::read_to_string(format!("{dir}/{}", cfg.get("density_file").and_then(|v| v.as_str()).unwrap_or("stroke_density.json"))).unwrap()).unwrap();
         let n = data["size"].as_u64().unwrap() as usize;
         let (w, h) = (n, n);
         let t0 = std::time::Instant::now();
@@ -78,7 +78,7 @@ mod t {
         let dscale = f(&cfg, "density_scale", 1.0) as f32 * if f(&cfg, "fix_carbon", 0.0) > 0.5 { (0.6 / f(&cfg, "load", 0.6)) as f32 } else { 1.0 };
         let tip = inkmaps::bristle_tip();
         let tip_on = f(&cfg, "tip", 1.0) > 0.5;
-        let mut dabs: Vec<(f64, f64, f64, f64, f64, f32)> = Vec::new(); // t, x, y, r, angle, density
+        let mut dabs: Vec<(f64, f64, f64, f64, f64, f32, usize)> = Vec::new(); // t, x, y, r, angle, density, stroke
         for (si, s) in data["strokes"].as_array().unwrap().iter().enumerate() {
             let pts: Vec<[f64; 4]> = s.as_array().unwrap().iter().map(|p| { let a = p.as_array().unwrap(); [a[0].as_f64().unwrap(), a[1].as_f64().unwrap(), a[2].as_f64().unwrap(), a[3].as_f64().unwrap()] }).collect();
             let dsty = dens[si].as_f64().unwrap_or(0.5) as f32 * dscale;
@@ -92,11 +92,15 @@ mod t {
                     let u = q as f64 / nstep as f64;
                     let rr = ((a[2] + (b[2] - a[2]) * u) / 2.0 * size_scale).max(0.0);
                     if rr < 0.5 { continue; }
-                    dabs.push((a[3] + (b[3] - a[3]) * u, a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, rr, ang, dsty));
+                    dabs.push((a[3] + (b[3] - a[3]) * u, a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, rr, ang, dsty, si));
                 }
             }
         }
         dabs.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap());
+        let mut sbox = vec![[usize::MAX, usize::MAX, 0usize, 0usize]; data["strokes"].as_array().unwrap().len()];
+        for d in &dabs { let b = &mut sbox[d.6]; let r = d.3 + 2.0;
+            b[0] = b[0].min((d.1 - r).max(0.0) as usize); b[1] = b[1].min((d.2 - r).max(0.0) as usize);
+            b[2] = b[2].max(((d.1 + r) as usize + 1).min(w)); b[3] = b[3].max(((d.2 + r) as usize + 1).min(h)); }
         // the ink's colour and when a pixel counts as ink (the target's green test)
         let paper: Vec<f64> = cfg["paper_rgb"].as_array().unwrap().iter().map(|v| v.as_f64().unwrap()).collect();
         let ink: Vec<f64> = cfg["ink_rgb"].as_array().unwrap().iter().map(|v| v.as_f64().unwrap()).collect();
@@ -105,6 +109,10 @@ mod t {
         let green = |c: [f64; 3]| c[1] - c[0] > 12.0 && c[1] - c[2] > 28.0 && c[1] < 225.0;
         let tau = (0..=1000).map(|i| i as f64 / 1000.0).find(|&t| green(shade(t))).unwrap_or(1.0);
         let mut cov = vec![0f32; w*h];
+        // glaze: 0 add (carbon stacks), 1 mix (new water re-dissolves laid carbon), 2 max (a stroke tops up to its own target)
+        let glaze = match cfg.get("glaze").and_then(|v| v.as_str()).unwrap_or("add") { "mix" => 1, "max" => 2, _ => 0 };
+        let lift = f(&cfg, "lift", 0.5) as f32;
+        let mut scov = vec![0f32; w*h]; let mut mine = vec![0f32; w*h]; let mut base = vec![0f32; w*h]; let mut stouch: Vec<usize> = Vec::new(); let mut cur_stroke = usize::MAX;
         let mut first = vec![u16::MAX; w*h];
         let step_ms = 1.0 / STEPS_PER_MS;
         let (mut tm, mut di, mut steps) = (0.0f64, 0usize, 0usize);
@@ -112,7 +120,14 @@ mod t {
         let mut hot: Option<[usize; 4]> = None; // region to scan for first ink
         while tm < end {
             while di < dabs.len() && dabs[di].0 <= tm {
-                let (_, cx, cy, r, ang, dsty) = dabs[di]; di += 1;
+                let (_, cx, cy, r, ang, dsty, sid) = dabs[di]; di += 1;
+                if sid != cur_stroke {
+                    for &k in &stouch { scov[k] = 0.0; mine[k] = 0.0; } stouch.clear(); cur_stroke = sid;
+                    if glaze == 2 { // what earlier strokes left over this stroke's area, before it starts
+                        let b = sbox[sid];
+                        for y in b[1]..b[3] { for x in b[0]..b[2] { base[y*w + x] = f64::from(sim.carbon_at(x as u32, y as u32) + pool.carbon(y*w + x)) as f32; } }
+                    }
+                }
                 let (x0, y0) = (((cx - r).floor().max(0.0)) as usize, ((cy - r).floor().max(0.0)) as usize);
                 let (x1, y1) = (((cx + r).ceil() as usize).min(w - 1), ((cy + r).ceil() as usize).min(h - 1));
                 sim.reach(x0.saturating_sub(40) as u32, y0.saturating_sub(40) as u32, (x1 + 40).min(w - 1) as u32, (y1 + 40).min(h - 1) as u32);
@@ -121,9 +136,26 @@ mod t {
                     let (dx, dy) = ((x as f64 + 0.5 - cx) / r, (y as f64 + 0.5 - cy) / r);
                     let a = if tip_on { let (u, v) = (dx*ca + dy*sa, -dx*sa + dy*ca); inkmaps::sample_tip(tip, u, v) as f32 } else { let d = dx.hypot(dy); if d >= 1.0 { 0.0 } else { (1.0 - d * d) as f32 } } * flow;
                     if a <= 0.0 { continue; }
-                    let m = &mut cov[y*w + x]; let before = *m; *m += a * (1.0 - *m);
+                    let k = y*w + x;
+                    let m = &mut cov[k]; let before = *m; *m += a * (1.0 - *m);
                     let wv = water * (*m - before);
-                    pool.add(x, y, wv, wv * dsty);
+                    if scov[k] == 0.0 && mine[k] == 0.0 { stouch.push(k); }
+                    let sb = scov[k]; scov[k] += a * (1.0 - scov[k]);
+                    let mut c = wv * dsty;
+                    match glaze {
+                        1 => { // re-dissolve laid carbon into this dab's water: the paper's and the pool's settled carbon
+                            let fr = lift * (scov[k] - sb);
+                            let up = sim.lift_px(x as u32, y as u32, fr) + pool.d[k] * fr; pool.d[k] *= 1.0 - fr;
+                            c += up;
+                        }
+                        2 => { // top up to this stroke's own carbon, never past it
+                            let target = water * dsty * scov[k];
+                            c = c.min((target - base[k] - mine[k]).max(0.0)); // base: what earlier strokes left here
+                        }
+                        _ => {}
+                    }
+                    mine[k] += c;
+                    pool.add(x, y, wv, c);
                 } }
                 hot = Some(match hot { None => [x0, y0, x1 + 1, y1 + 1], Some(b) => [b[0].min(x0), b[1].min(y0), b[2].max(x1 + 1), b[3].max(y1 + 1)] });
             }
@@ -145,12 +177,16 @@ mod t {
         let mut extra = 0; while (pool.active || !sim.is_dry()) && extra < 4000 { pool.step(&mut sim); sim.advance(step_ms); extra += 1; }
         pool.finish(); sim.settle(6000);
         // render
+        let gg = f(&cfg, "grain_gamma", 0.0); let ggs = f(&cfg, "grain_render_scale", 1.0);
+        let gmean = grain.iter().map(|&v| f64::from(v)).sum::<f64>() / grain.len() as f64; // centre the grain: zero-mean modulation
         let mut out = format!("P6 {w} {h} 255\n").into_bytes();
         for k in 0..w*h {
             let (x, y) = ((k % w) as u32, (k / w) as u32);
-            let t = f64::from(sim.carbon_at(x, y) + pool.carbon(k));
+            let t0 = f64::from(sim.carbon_at(x, y) + pool.carbon(k));
+            // display-only grain: t' = t + γ·t(1−t)(2G−1); bare paper and full cover unchanged, budgets untouched
+            let t = if gg > 0.0 { let tc = (t0 * opacity).min(1.0); let gr = inkmaps::sample_grain(grain, x as f64 * ggs, y as f64 * ggs); (tc + gg * tc * (1.0 - tc) * 2.0 * (gr - gmean)).clamp(0.0, 1.0) / opacity } else { t0 };
             let c = shade(t);
-            if first[k] == u16::MAX && t * opacity >= tau { first[k] = (end as u16).saturating_add(1); }
+            if first[k] == u16::MAX && t0 * opacity >= tau { first[k] = (end as u16).saturating_add(1); }
             out.extend(c.map(|v| v.round().clamp(0.0, 255.0) as u8));
         }
         std::fs::write(format!("{dir}/lab_{name}.ppm"), out).unwrap();

@@ -1,2 +1,9 @@
 
 running 1 test
+test replay::t::video_replay has been running for over 60 seconds
+g3: 6521 dabs, 1162 steps + 0 drying, tau 0.481, 258.137816964s
+test replay::t::video_replay ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 258.15s
+
+{"name": "g3", "score": 0.8203, "iou": 0.8334, "tone": 0.735, "edge": 0.7687, "diffusion": 0.9441, "specks_video": 0.0149, "specks_lab": 0.004, "lum_lab": 0.355, "lum_video": 0.415, "delay_med_video": 0.0, "delay_med_lab": -2.0, "prof_video": [0.572, 0.566, 0.562, 0.561, 0.567, 0.579, 0.549, 0.464, 0.0, 0.351, 0.274, 0.22, 0.17, 0.129, 0.109, 0.095, 0.088, 0.08, 0.073, 0.068], "prof_lab": [0.637, 0.633, 0.63, 0.629, 0.624, 0.616, 0.587, 0.478, 0.0, 0.251, 0.115, 0.083, 0.062, 0.039, 0.025, 0.021, 0.019, 0.019, 0.018, 0.017]}
