@@ -108,14 +108,20 @@ mod t {
         let shade = |t: f64| -> [f64; 3] { let t = (t * opacity).min(1.0); [0, 1, 2].map(|c| paper[c] * (1.0 - t * (1.0 - ink[c] / paper[c]))) };
         let green = |c: [f64; 3]| c[1] - c[0] > 12.0 && c[1] - c[2] > 28.0 && c[1] < 225.0;
         let tau = (0..=1000).map(|i| i as f64 / 1000.0).find(|&t| green(shade(t))).unwrap_or(1.0);
-        let mut cov = vec![0f32; w*h];
+        // the brush coverage that meters each dab's water: per stroke (each stroke brings its own water
+        // over earlier ink), or "canvas" (one buffer for the whole drawing, sweeps up to m3)
+        let canvas_cov = cfg.get("cov").and_then(|v| v.as_str()) == Some("canvas");
+        let mut cov = vec![0f32; if canvas_cov { w*h } else { 0 }];
         // glaze: 0 add (carbon stacks), 1 mix (new water re-dissolves laid carbon), 2 max (a stroke tops up to its own target)
         let glaze = match cfg.get("glaze").and_then(|v| v.as_str()).unwrap_or("add") { "mix" => 1, "max" => 2, _ => 0 };
         let lift = f(&cfg, "lift", 0.5) as f32;
         // per-stroke state over the stroke's box, kept from its first dab to its last: strokes overlap in
         // time, so their dabs interleave; resetting on every switch would cap each pixel at what it had
         // when the stroke was last left, and the re-snapshot would count the stroke's own carbon as earlier
-        struct St { b: [usize; 4], scov: Vec<f32>, mine: Vec<f32>, base: Vec<f32> }
+        struct St { b: [usize; 4], scov: Vec<f32>, laid0: Vec<f32>, base: Vec<f32> }
+        // carbon every dab has laid at each pixel: what any stroke laid there since this one began counts
+        // against its top-up, so strokes that overlap in time don't stack (the tracker splits strokes)
+        let mut laid = vec![0f32; w*h];
         let nstk = data["strokes"].as_array().unwrap().len();
         let mut last_dab = vec![0usize; nstk]; for (i, d) in dabs.iter().enumerate() { last_dab[d.6] = i; }
         let mut sst: Vec<Option<St>> = (0..nstk).map(|_| None).collect();
@@ -133,7 +139,8 @@ mod t {
                     if glaze == 2 { // what earlier strokes left over this stroke's area, before it starts
                         for y in b[1]..b[3] { for x in b[0]..b[2] { base[(y - b[1])*(b[2] - b[0]) + x - b[0]] = sim.carbon_at(x as u32, y as u32) + pool.carbon(y*w + x); } }
                     }
-                    sst[sid] = Some(St { b, scov: vec![0.0; n], mine: vec![0.0; n], base });
+                    let laid0 = (0..n).map(|i| laid[(b[1] + i / (b[2] - b[0]))*w + b[0] + i % (b[2] - b[0])]).collect();
+                    sst[sid] = Some(St { b, scov: vec![0.0; n], laid0, base });
                 }
                 let st = sst[sid].as_mut().unwrap(); let sb_ = st.b; let sw_ = sb_[2] - sb_[0];
                 let (x0, y0) = (((cx - r).floor().max(0.0)) as usize, ((cy - r).floor().max(0.0)) as usize);
@@ -146,11 +153,10 @@ mod t {
                     if a <= 0.0 { continue; }
                     if x < sb_[0] || x >= sb_[2] || y < sb_[1] || y >= sb_[3] { continue; } // the stroke's box holds all its dabs
                     let k = y*w + x;
-                    let m = &mut cov[k]; let before = *m; *m += a * (1.0 - *m);
-                    let wv = water * (*m - before);
                     let ks = (y - sb_[1])*sw_ + x - sb_[0];
-                    let (scov, mine, base) = (&mut st.scov, &mut st.mine, &st.base);
+                    let (scov, laid0, base) = (&mut st.scov, &st.laid0, &st.base);
                     let sb = scov[ks]; scov[ks] += a * (1.0 - scov[ks]);
+                    let wv = if canvas_cov { let m = &mut cov[k]; let before = *m; *m += a * (1.0 - *m); water * (*m - before) } else { water * (scov[ks] - sb) };
                     let mut c = wv * dsty;
                     match glaze {
                         1 => { // re-dissolve laid carbon into this dab's water: the paper's and the pool's settled carbon
@@ -160,11 +166,11 @@ mod t {
                         }
                         2 => { // top up to this stroke's own carbon, never past it
                             let target = water * dsty * scov[ks];
-                            c = c.min((target - base[ks] - mine[ks]).max(0.0)); // base: what earlier strokes left here
+                            c = c.min((target - base[ks] - (laid[k] - laid0[ks])).max(0.0)); // base: what earlier strokes left here
                         }
                         _ => {}
                     }
-                    mine[ks] += c;
+                    laid[k] += c;
                     pool.add(x, y, wv, c);
                 } }
                 if last_dab[sid] == di - 1 { sst[sid] = None; }
