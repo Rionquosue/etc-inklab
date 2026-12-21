@@ -10,30 +10,38 @@ from motion import LAB
 from guard import ACTIVE, BLOCKED, eligible, migrate, objective as loss
 from validate import replay_diagnostics
 
+from contact import LIMITS,SEEDS,upgrade,local_probes
 keys=list(ACTIVE)
 low=np.array([0.,.35,10.,.01,0.,.4,0.,.15,0.,25.,.02,0.,0.,0.,.62,.76])
 high=np.array([.78,2.4,340.,.85,.95,1.45,1.,18.,1.,450.,1.,.46,18.,1.,1.5,1.26])
 control=[.49,1.96,195,.57,.76,.86,.46,12,1,120,1,0,0,1,1,1]
 pool=[.49,1.25,155,.24,.35,.86,.46,5,.8,110,.22,.14,6,.18,1,1]
+low=np.r_[low,LIMITS[0]]
+high=np.r_[high,LIMITS[1]]
+control+=[0.]*4
+pool+=[0.]*4
+
 def save(name,obj):
     temp=Path(name+'.tmp')
     temp.write_text(json.dumps(obj,allow_nan=False)+'\n')
     temp.replace(name)
 from surrogate import candidates, distance, features, fit
-def propose(rows,n,level=0,epoch=0,best=None,pending=()):
+def propose(rows,n,level=0,epoch=0,best=None,pending=(),seed=None):
     rng=np.random.default_rng(1729+n)
     x=np.array([r['settings'] for r in rows])
     y=np.array([[r['scores'][k] for k in keys] for r in rows])
     z=(x-low)/(high-low)
     centers,w,bias=fit(z,y,92+epoch if level==2 else 92)
     np.savez('network.tmp.npz',centers=centers,readout=w,bias=bias,
-             low=low,high=high,keys=keys,architecture='quadratic-rbf-v1')
+             low=low,high=high,keys=keys,architecture='quadratic-rbf-contact-v2')
     os.replace('network.tmp.npz','network.npz')
+    if seed is not None:return seed
     if n==1:return pool
     ref=best or rows[0]
     anchor=(np.asarray(ref['settings'])-low)/(high-low)
     actual=np.array([ref['scores'][k] for k in keys])
     choices=candidates(z,y,anchor,rng,level)
+    local_probes(choices,anchor,rng)
     if n%(13,9,7)[level]==0:return (low+choices[-1]*(high-low)).tolist()
     # Correct local residual bias against the actual incumbent. During
     # edge recovery alternate predicted edge gain and worst-score gain.
@@ -44,6 +52,8 @@ def propose(rows,n,level=0,epoch=0,best=None,pending=()):
     shortfall=np.maximum(actual[:3]-pred[:,:3],0).sum(1)
     gains=pred[:,:3]-actual[:3]
     if n%3==0:
+        rank=-gains[:,0]+2*shortfall
+    elif n%5==1:
         rank=-gains[:,2]+2*shortfall
     elif n%3==1:
         rank=-gains.min(1)+shortfall
@@ -87,6 +97,7 @@ def run():
     if data['rows'] and 'version' not in data:
         raise RuntimeError('Archive and migrate the unguarded checkpoint first')
     data=migrate(data)
+    upgrade(data)
     workers=min(7,max(1,int(os.environ.get('INKLAB_WORKERS','1'))))
     if not Path('xpost').exists():Path('xpost').symlink_to(LAB/'video')
     free=[prepare_slot(i) for i in range(workers)]
@@ -99,7 +110,11 @@ def run():
                 ctl=json.loads(watch.read_text()) if watch.exists() else {}
                 level=ctl.get('level',0)
                 if data['rows']:
-                    params=propose(data['rows'],proposal,level,ctl.get('count',0),data['best'],[v[0] for v in running.values()])
+                    j=proposal-data['contact_start']
+                    seed=None
+                    if 0<=j<len(SEEDS):
+                        seed=data.setdefault('contact_anchor',data['best']['settings'][:16])+SEEDS[j]
+                    params=propose(data['rows'],proposal,level,ctl.get('count',0),data['best'],[v[0] for v in running.values()],seed)
                 elif proposal==0:params=control
                 elif proposal==1:params=pool
                 else:params=np.random.default_rng(1729+proposal).uniform(low,high).tolist()

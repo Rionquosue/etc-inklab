@@ -110,7 +110,7 @@ fn main() -> std::io::Result<()> {
     let mut s = Settings::default();
     if let Some(path) = args.next() {
         let v = numbers(&fs::read_to_string(path)?);
-        assert!(matches!(v.len(), 6 | 8 | 9 | 10 | 16));
+        assert!(matches!(v.len(), 6 | 8 | 9 | 10 | 16 | 20));
         [
             s.gradient,
             s.gain,
@@ -131,7 +131,10 @@ fn main() -> std::io::Result<()> {
                 s.decay_ms = v[9];
                 assert!(s.decay_ms > 0.);
             }
-            if v.len() == 16 {
+            if v.len() == 20 {
+                [s.tip_trim, s.belly_gain, s.light_release, s.flex] = v[16..].try_into().unwrap();
+            }
+            if v.len() >= 16 {
                 [
                     s.entrainment,
                     s.storage,
@@ -139,7 +142,7 @@ fn main() -> std::io::Result<()> {
                     s.mixing,
                     s.pressure_curve,
                     s.width,
-                ] = v[10..].try_into().unwrap();
+                ] = v[10..16].try_into().unwrap();
                 assert!(
                     (0.0..=1.).contains(&s.entrainment)
                         && (0.0..=1.).contains(&s.mixing)

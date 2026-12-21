@@ -37,7 +37,7 @@ Exact moving matches score one. Reversed motion or a frozen simulation against a
 
 ## Training and recovery
 
-The surrogate uses 16 normalized controls, 136 quadratic terms including pair interactions, and up to 48 radial basis units centred on measured trials. Four ridge readouts have an unpenalized bias. The model refits after every result. Local predictions include a residual correction that fades with distance from the measured incumbent.
+The surrogate uses 20 normalized controls, 210 quadratic terms including pair interactions, and up to 48 radial basis units centred on measured trials. Four ridge readouts have an unpenalized bias. The model refits after every result. Local predictions include a residual correction that fades with distance from the measured incumbent.
 
 Trial 1033 had five controls at their limits. Only two of 512 retained trials cleared its shape and tone floors. The old selection rule could accept lower edge quality while improving the weakest metric. The current guard checks all three appearance scores and requires a lower measured loss. The search tests single-control steps, correlated changes and crossover with specialists in each appearance score. Alternating priorities favour recovering edges, improving all three together and reducing the worst deficit. Pending proposals are included in duplicate checks. Broader exploration and reseeding leave the acceptance checks intact.
 
@@ -54,3 +54,9 @@ The VM service uses seven independent replay slots on CPUs 0–6, reserving CPU 
 The local inklab-watch.timer runs on ten-minute clock boundaries. Its first check records watch.json. If best loss improves by less than 0.001 over 50 trials it mixes leaders from individual scores with more global search. At 100 such trials it also refreshes the hidden features and fits the retained measurements again. The next check returns to ordinary search when improvement resumes. Neither recovery changes the measurements or pass thresholds.
 
 The watchdog restarts a failed service or an active service with no checkpoint update for ten minutes, with a twenty-minute cooldown. It respects a manual stop, PAUSE and READY.json. To disable monitoring use `systemctl --user disable --now inklab-watch.timer`. To stop training as well use `systemctl --user stop inklab-tune.service`.
+
+## Shape search
+
+Trial 1410 missed 26,709 target pixels and added 29,910 pixels outside the target. Grouping mismatches by nearest pen sample showed 10,115 extra and 4,474 missed pixels below 12% pressure. This is a spatial association. The nearest sample may belong to another stroke at an intersection. The normal shape score remains intersection over union on the original mask and exclusions.
+
+A 20-column replay adds tip trim, belly gain, light transfer reduction and signed shaft flex after the earlier 16 controls. Their neutral values preserve the earlier rendering. The initial contact trials reuse the previous best water and pigment settings to test individual changes and combinations. The surrogate then learns from measured results, including the earlier trials with zero contact adjustments. Some proposals vary only geometry. A shape-focused proposal can become the incumbent only if measured tone and edge scores also hold. The application defaults stay neutral during tuning.

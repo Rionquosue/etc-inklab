@@ -19,3 +19,17 @@ class Interactions(unittest.TestCase):
             self.assertTrue(((q>=0)&(q<=1)).all())
             self.assertEqual(np.count_nonzero(q[0]!=x[0]),1)
             self.assertLess(distance(q[:1],q[:2])[0],1e-5)
+
+class Contact(unittest.TestCase):
+    def test_upgrade_preserves_old_trials(self):
+        from contact import upgrade,local_probes
+        row=dict(settings=[1.]*16)
+        data=dict(count=500,rows=[row],best=row)
+        upgrade(data)
+        upgrade(data)
+        self.assertEqual(row['settings'],[1.]*16+[0.]*4)
+        self.assertEqual(data['contact_start'],500)
+        q=np.zeros((1024,20))
+        local_probes(q,np.full(20,.5),np.random.default_rng(2))
+        self.assertTrue((q[128:384,:16]==.5).all())
+        self.assertTrue((q[128:384,16:]!=.5).any())
