@@ -37,7 +37,7 @@ Exact moving matches score one. Reversed motion or a frozen simulation against a
 
 ## Training and recovery
 
-The surrogate uses 27 normalized controls, 378 quadratic terms including pair interactions, and up to 48 radial basis units centred on measured trials. Four ridge readouts have an unpenalized bias. The model refits after every result. Local predictions include a residual correction that fades with distance from the measured incumbent.
+The surrogate uses 29 normalized controls, 435 quadratic terms including pair interactions, and up to 48 radial basis units centred on measured trials. Four ridge readouts have an unpenalized bias. The model refits after every result. Local predictions include a residual correction that fades with distance from the measured incumbent.
 
 Trial 1033 had five controls at their limits. Only two of 512 retained trials cleared its shape and tone floors. The old selection rule could accept lower edge quality while improving the weakest metric. The current guard checks all three appearance scores and requires a lower measured loss. The search tests single-control steps, correlated changes and crossover with specialists in each appearance score. Alternating priorities favour recovering edges, improving all three together and reducing the worst deficit. Pending proposals are included in duplicate checks. Broader exploration and reseeding leave the acceptance checks intact.
 
@@ -66,3 +66,13 @@ A 20-column replay adds tip trim, belly gain, light transfer reduction and signe
 The 27-value format appends lateral fan, opening time (ms), lift recovery (ms), acceleration response, bend recovery (ms), inter-segment refill rate and contact depth. The original responses are 0, 24, 48, 0.115, 42, 0.029 and 3.8. The root reserve stays full. The initial brush sweep tests two settings per control while holding the others fixed.
 
 A trial can contribute useful controls even when its full rendering fails the guard. Keep the twelve strongest measured trials per appearance metric within the bounded archive. Every third proposal can transplant a group or an individual control from a specialist to the current best, including half and quarter blends. Skip exact repeats and pending proposals. Record the source, base, zero-based columns and fraction in the trial's inheritance field. Measure each combination separately before deciding whether it can replace the published result.
+
+## Local sharpness and interior coverage
+
+The original 20-bin profile averages darkness relative to each image's colour mask. It can prefer a wide halo to a narrow boundary. Keep that number for historical comparisons. For each new trial also measure the distance from 10% to 90% of local contrast on normals through the contour. Interpolate the crossings at quarter-pixel sampling intervals, with separate local ink and paper levels. Compare the 25th, 50th and 75th percentiles with the same measurements from the registered video. The unit is one pixel on the 2000-pixel comparison canvas. Narrow strokes without an interior plateau are underrepresented.
+
+Inside the ink, exclude seven boundary pixels. Measure the absolute difference from a local Gaussian mean (sigma two pixels) at the 50th, 75th and 95th percentiles. This tests typical grain variation and rarer flecks separately from broad pools. It is an optical texture measurement. Video compression affects the result and it cannot measure liquid volume. Each distribution uses the average of the smaller-to-larger ratio for corresponding percentiles. A uniform wash and excessive contrast are both penalized.
+
+The 29-value format appends pigment filtration and optical coating. Zero preserves the previous replay. Filtration slows mobile pigment crossing into sparse regions without changing the water flux. Coating reduces local relief contrast as pigment accumulates. The liquid and pigment mass ledger is unchanged.
+
+The main checkpoint must preserve measured sharpness and texture alongside the previous constraints. A separate challenger file records an experimental branch for visual review. Its surrogate learns the direct measures only on trials with observed detail. Its cost penalizes the largest shortfall from 90%, mean squared shortfall, and any shape and tone deficits relative to the incumbent. It cannot replace the main checkpoint without passing the original guard. No optical diagnostic certifies physical movement.

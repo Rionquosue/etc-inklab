@@ -110,7 +110,7 @@ fn main() -> std::io::Result<()> {
     let mut s = Settings::default();
     if let Some(path) = args.next() {
         let v = numbers(&fs::read_to_string(path)?);
-        assert!(matches!(v.len(), 6 | 8 | 9 | 10 | 16 | 20 | 27));
+        assert!(matches!(v.len(), 6 | 8 | 9 | 10 | 16 | 20 | 27 | 29));
         [
             s.gradient,
             s.gain,
@@ -131,7 +131,11 @@ fn main() -> std::io::Result<()> {
                 s.decay_ms = v[9];
                 assert!(s.decay_ms > 0.);
             }
-            if v.len() == 27 {
+            if v.len() == 29 {
+                [s.pinning, s.coating] = v[27..].try_into().unwrap();
+                assert!((0.0..=1.).contains(&s.pinning) && (0.0..=1.).contains(&s.coating));
+            }
+            if v.len() >= 27 {
                 [
                     s.fan,
                     s.open_ms,
@@ -140,7 +144,7 @@ fn main() -> std::io::Result<()> {
                     s.rebound_ms,
                     s.refill_rate,
                     s.contact_depth,
-                ] = v[20..].try_into().unwrap();
+                ] = v[20..27].try_into().unwrap();
                 assert!(
                     (-0.5..=0.6).contains(&s.fan)
                         && s.open_ms >= 1.

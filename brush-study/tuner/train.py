@@ -7,6 +7,8 @@ import numpy as np
 
 SCORERS=BoundedSemaphore(2)
 from motion import LAB
+from detail import evaluate
+from finish import upgrade_detail,protects,detail_proposal,merit
 from guard import ACTIVE, BLOCKED, eligible, migrate, objective as loss
 from validate import replay_diagnostics
 
@@ -17,10 +19,10 @@ low=np.array([0.,.35,10.,.01,0.,.4,0.,.15,0.,25.,.02,0.,0.,0.,.62,.76])
 high=np.array([.78,2.4,340.,.85,.95,1.45,1.,18.,1.,450.,1.,.46,18.,1.,1.5,1.26])
 control=[.49,1.96,195,.57,.76,.86,.46,12,1,120,1,0,0,1,1,1]
 pool=[.49,1.25,155,.24,.35,.86,.46,5,.8,110,.22,.14,6,.18,1,1]
-low=np.r_[low,LIMITS[0],BOUNDS[0]]
-high=np.r_[high,LIMITS[1],BOUNDS[1]]
-control+=[0.]*4+BRUSH
-pool+=[0.]*4+BRUSH
+low=np.r_[low,LIMITS[0],BOUNDS[0],0.,0.]
+high=np.r_[high,LIMITS[1],BOUNDS[1],1.,1.]
+control+=[0.]*4+BRUSH+[0.,0.]
+pool+=[0.]*4+BRUSH+[0.,0.]
 
 def save(name,obj):
     temp=Path(name+'.tmp')
@@ -34,7 +36,7 @@ def propose(rows,n,level=0,epoch=0,best=None,pending=(),seed=None):
     z=(x-low)/(high-low)
     centers,w,bias=fit(z,y,92+epoch if level==2 else 92)
     np.savez('network.tmp.npz',centers=centers,readout=w,bias=bias,
-             low=low,high=high,keys=keys,architecture='quadratic-rbf-bristles-v3')
+             low=low,high=high,keys=keys,architecture='quadratic-rbf-detail-v4')
     os.replace('network.tmp.npz','network.npz')
     if seed is not None:return seed
     if n==1:return pool
@@ -86,6 +88,7 @@ def measure(params,folder):
     with SCORERS:
         res=json.loads(sp.check_output([sys.executable,LAB/'scripts/score.py',folder,'middle','--raw'],timeout=180))
         diagnostics=replay_diagnostics(folder)
+        diagnostics['detail']=evaluate(folder/'lab_middle.ppm')
     assert set(res)==set(keys) and all(np.isfinite(v) and 0<=v<=1 for v in res.values())
     return res,diagnostics
 
@@ -100,6 +103,7 @@ def run():
     data=migrate(data)
     upgrade(data)
     extend(data)
+    upgrade_detail(data)
     workers=min(7,max(1,int(os.environ.get('INKLAB_WORKERS','1'))))
     if not Path('xpost').exists():Path('xpost').symlink_to(LAB/'video')
     free=[prepare_slot(i) for i in range(workers)]
@@ -117,8 +121,11 @@ def run():
                     j=proposal-data['contact_start']
                     k=proposal-data['brush_start']
                     seed=None
-                    if 0<=j<len(SEEDS):
-                        seed=data.setdefault('contact_anchor',data['best']['settings'][:16])+SEEDS[j]+BRUSH
+                    seed=detail_proposal(data,proposal,low,high,pending)
+                    if seed is not None:
+                        origin=dict(metric='detail')
+                    elif 0<=j<len(SEEDS):
+                        seed=data.setdefault('contact_anchor',data['best']['settings'][:16])+SEEDS[j]+BRUSH+[0.,0.]
                     elif 0<=k<21 and k%3!=0:
                         seed=brush_trial(data,k-k//3-1)
                     elif k>=0 and k%3==0:
@@ -140,20 +147,27 @@ def run():
                 res,diagnostics=future.result()
                 record=dict(trial=data['count']+1,settings=params,scores=res,unvalidated=diagnostics,
                             loss=float(loss(np.array(list(res.values())))))
+                record['detail']=diagnostics.pop('detail')
                 if origin:record['inheritance']=origin
                 data['count']+=1
                 rows=data['rows']
                 rows.append(record)
-                if data['best'] is None or (eligible(res,data['best']['scores']) and record['loss']<data['best']['loss']):
+                if data['best'] is None or (protects(record,data['best']) and eligible(res,data['best']['scores']) and record['loss']<data['best']['loss']):
                     record['accepted']=True
                     data['best']=record
                     save('best.json',record)
                     for src,dst in [('lab_middle.ppm','best.ppm'),('candidate.txt','best.txt')]:
                         shutil.copyfile(folder/src,dst+'.tmp')
                         os.replace(dst+'.tmp',dst)
-                data['rows']=retain(rows,data['best'])
+                prior=data.get('challenger',data['best'])
+                if merit(record,data['best']) < merit(prior,data['best']):
+                    data['challenger']=record
+                    save('challenger.json',record)
+                    shutil.copyfile(folder/'lab_middle.ppm','challenger.tmp')
+                    os.replace('challenger.tmp','challenger.ppm')
+                data['rows']=retain(rows,data['best'],data.get('challenger'))
                 save('state.json',data)
-                save('status.json',dict(completed=data['count'],workers=workers,best=data['best'],last=record,blocked=BLOCKED,ready=False))
+                save('status.json',dict(completed=data['count'],workers=workers,best=data['best'],challenger=data.get('challenger'),last=record,blocked=BLOCKED,ready=False))
                 if not BLOCKED and min(res.values())>=.9:
                     repeat,_=measure(params,folder)
                     if min(repeat.values())>=.9:

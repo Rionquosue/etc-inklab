@@ -31,6 +31,6 @@ def local_probes(choices,anchor,rng):
     choices[192:384]=anchor
     steps=rng.choice([.01,.04,.10],(192,1))
     choices[192:384,16:20]=np.clip(anchor[16:20]+steps*rng.normal(size=(192,4)),0,1)
-    if len(anchor)==27:
+    if len(anchor)>=27:
         choices[384:512]=anchor
-        choices[384:512,20:]=np.clip(anchor[20:]+steps[:128]*rng.normal(size=(128,7)),0,1)
+        choices[384:512,20:27]=np.clip(anchor[20:27]+steps[:128]*rng.normal(size=(128,7)),0,1)

@@ -14,7 +14,7 @@ def extend(data):
     for r in data['rows']+[data['best']]:
         if r is None:continue
         if len(r['settings'])==20:r['settings']+=BRUSH
-        if len(r['settings'])!=27:raise ValueError('Invalid bristle settings')
+        if len(r['settings']) not in (27,29):raise ValueError('Invalid bristle settings')
     data.setdefault('brush_start',max(data['count'],data['contact_start']+14))
 
 def brush_trial(data,j):
@@ -47,7 +47,7 @@ def specialist(rows,best,pending,n):
                                       columns=list(cols),fraction=share)
     return None,None
 
-def retain(rows,best):
+def retain(rows,best,challenger=None):
     if len(rows)<=512:return rows
     recent=rows[-384:]
     seen={r['trial'] for r in recent}
@@ -57,6 +57,7 @@ def retain(rows,best):
             seen.add(r['trial'])
             keep.append(r)
     add(best)
+    if challenger:add(challenger)
     for key in GROUPS:
         for r in sorted(rows,key=lambda a:-a['scores'][key])[:12]:add(r)
     for r in sorted(rows[:-384],key=lambda a:a['loss']):add(r)
