@@ -28,6 +28,9 @@ def upgrade(data):
 def local_probes(choices,anchor,rng):
     # Isolate tip geometry on some candidates instead of moving every
     # transport control at once. Preserve one-axis probes at the front.
-    choices[128:384]=anchor
-    steps=rng.choice([.01,.04,.10],(256,1))
-    choices[128:384,-4:]=np.clip(anchor[-4:]+steps*rng.normal(size=(256,4)),0,1)
+    choices[192:384]=anchor
+    steps=rng.choice([.01,.04,.10],(192,1))
+    choices[192:384,16:20]=np.clip(anchor[16:20]+steps*rng.normal(size=(192,4)),0,1)
+    if len(anchor)==27:
+        choices[384:512]=anchor
+        choices[384:512,20:]=np.clip(anchor[20:]+steps[:128]*rng.normal(size=(128,7)),0,1)

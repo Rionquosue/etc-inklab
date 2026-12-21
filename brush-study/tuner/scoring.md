@@ -37,7 +37,7 @@ Exact moving matches score one. Reversed motion or a frozen simulation against a
 
 ## Training and recovery
 
-The surrogate uses 20 normalized controls, 210 quadratic terms including pair interactions, and up to 48 radial basis units centred on measured trials. Four ridge readouts have an unpenalized bias. The model refits after every result. Local predictions include a residual correction that fades with distance from the measured incumbent.
+The surrogate uses 27 normalized controls, 378 quadratic terms including pair interactions, and up to 48 radial basis units centred on measured trials. Four ridge readouts have an unpenalized bias. The model refits after every result. Local predictions include a residual correction that fades with distance from the measured incumbent.
 
 Trial 1033 had five controls at their limits. Only two of 512 retained trials cleared its shape and tone floors. The old selection rule could accept lower edge quality while improving the weakest metric. The current guard checks all three appearance scores and requires a lower measured loss. The search tests single-control steps, correlated changes and crossover with specialists in each appearance score. Alternating priorities favour recovering edges, improving all three together and reducing the worst deficit. Pending proposals are included in duplicate checks. Broader exploration and reseeding leave the acceptance checks intact.
 
@@ -60,3 +60,9 @@ The watchdog restarts a failed service or an active service with no checkpoint u
 Trial 1410 missed 26,709 target pixels and added 29,910 pixels outside the target. Grouping mismatches by nearest pen sample showed 10,115 extra and 4,474 missed pixels below 12% pressure. This is a spatial association. The nearest sample may belong to another stroke at an intersection. The normal shape score remains intersection over union on the original mask and exclusions.
 
 A 20-column replay adds tip trim, belly gain, light transfer reduction and signed shaft flex after the earlier 16 controls. Their neutral values preserve the earlier rendering. The initial contact trials reuse the previous best water and pigment settings to test individual changes and combinations. The surrogate then learns from measured results, including the earlier trials with zero contact adjustments. Some proposals vary only geometry. A shape-focused proposal can become the incumbent only if measured tone and edge scores also hold. The application defaults stay neutral during tuning.
+
+## Bristle trials and inheritance
+
+The 27-value format appends lateral fan, opening time (ms), lift recovery (ms), acceleration response, bend recovery (ms), inter-segment refill rate and contact depth. The original responses are 0, 24, 48, 0.115, 42, 0.029 and 3.8. The root reserve stays full. The initial brush sweep tests two settings per control while holding the others fixed.
+
+A trial can contribute useful controls even when its full rendering fails the guard. Keep the twelve strongest measured trials per appearance metric within the bounded archive. Every third proposal can transplant a group or an individual control from a specialist to the current best, including half and quarter blends. Skip exact repeats and pending proposals. Record the source, base, zero-based columns and fraction in the trial's inheritance field. Measure each combination separately before deciding whether it can replace the published result.

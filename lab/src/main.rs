@@ -110,7 +110,7 @@ fn main() -> std::io::Result<()> {
     let mut s = Settings::default();
     if let Some(path) = args.next() {
         let v = numbers(&fs::read_to_string(path)?);
-        assert!(matches!(v.len(), 6 | 8 | 9 | 10 | 16 | 20));
+        assert!(matches!(v.len(), 6 | 8 | 9 | 10 | 16 | 20 | 27));
         [
             s.gradient,
             s.gain,
@@ -131,8 +131,28 @@ fn main() -> std::io::Result<()> {
                 s.decay_ms = v[9];
                 assert!(s.decay_ms > 0.);
             }
-            if v.len() == 20 {
-                [s.tip_trim, s.belly_gain, s.light_release, s.flex] = v[16..].try_into().unwrap();
+            if v.len() == 27 {
+                [
+                    s.fan,
+                    s.open_ms,
+                    s.lift_ms,
+                    s.lag_gain,
+                    s.rebound_ms,
+                    s.refill_rate,
+                    s.contact_depth,
+                ] = v[20..].try_into().unwrap();
+                assert!(
+                    (-0.5..=0.6).contains(&s.fan)
+                        && s.open_ms >= 1.
+                        && s.lift_ms >= 1.
+                        && s.rebound_ms >= 1.
+                        && (0.0..=0.4).contains(&s.lag_gain)
+                        && (0.0..=0.1).contains(&s.refill_rate)
+                        && (0.0..=9.).contains(&s.contact_depth)
+                );
+            }
+            if v.len() >= 20 {
+                [s.tip_trim, s.belly_gain, s.light_release, s.flex] = v[16..20].try_into().unwrap();
             }
             if v.len() >= 16 {
                 [

@@ -31,5 +31,28 @@ class Contact(unittest.TestCase):
         self.assertEqual(data['contact_start'],500)
         q=np.zeros((1024,20))
         local_probes(q,np.full(20,.5),np.random.default_rng(2))
-        self.assertTrue((q[128:384,:16]==.5).all())
-        self.assertTrue((q[128:384,16:]!=.5).any())
+        self.assertTrue((q[192:384,:16]==.5).all())
+        self.assertTrue((q[192:384,16:]!=.5).any())
+
+    def test_bristles_and_specialist_recombination(self):
+        from inherit import extend, specialist, brush_trial, retain
+        best=dict(settings=[.5]*20,trial=1,loss=.2,scores=dict(iou=.78,tone=.84,edge=.86))
+        donor=dict(settings=[.2]*20,trial=2,loss=.4,scores=dict(iou=.81,tone=.71,edge=.79))
+        data=dict(rows=[best,donor],best=best,contact_start=2,count=20)
+        extend(data)
+        extend(data)
+        for j in range(14):
+            v=brush_trial(data,j)
+            self.assertEqual(len(v),27)
+            self.assertEqual(np.flatnonzero(np.array(v)!=best['settings']).tolist(),[20+j%7])
+        v,origin=specialist(data['rows'],best,[],0)
+        self.assertEqual(origin['source'],2)
+        self.assertEqual(v[:16],best['settings'][:16])
+        self.assertEqual(v[16:18],donor['settings'][16:18])
+        self.assertEqual(v[18],best['settings'][18])
+        w,_=specialist(data['rows'],best,[v],0)
+        self.assertNotEqual(w,v)
+        rows=[best,donor]+[dict(best,trial=i) for i in range(3,520)]
+        kept=retain(rows,best)
+        self.assertIn(donor,kept)
+        self.assertEqual(len(kept),512)

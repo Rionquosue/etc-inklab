@@ -10,16 +10,17 @@ from motion import LAB
 from guard import ACTIVE, BLOCKED, eligible, migrate, objective as loss
 from validate import replay_diagnostics
 
+from inherit import BRUSH,BOUNDS,extend,brush_trial,specialist,retain
 from contact import LIMITS,SEEDS,upgrade,local_probes
 keys=list(ACTIVE)
 low=np.array([0.,.35,10.,.01,0.,.4,0.,.15,0.,25.,.02,0.,0.,0.,.62,.76])
 high=np.array([.78,2.4,340.,.85,.95,1.45,1.,18.,1.,450.,1.,.46,18.,1.,1.5,1.26])
 control=[.49,1.96,195,.57,.76,.86,.46,12,1,120,1,0,0,1,1,1]
 pool=[.49,1.25,155,.24,.35,.86,.46,5,.8,110,.22,.14,6,.18,1,1]
-low=np.r_[low,LIMITS[0]]
-high=np.r_[high,LIMITS[1]]
-control+=[0.]*4
-pool+=[0.]*4
+low=np.r_[low,LIMITS[0],BOUNDS[0]]
+high=np.r_[high,LIMITS[1],BOUNDS[1]]
+control+=[0.]*4+BRUSH
+pool+=[0.]*4+BRUSH
 
 def save(name,obj):
     temp=Path(name+'.tmp')
@@ -33,7 +34,7 @@ def propose(rows,n,level=0,epoch=0,best=None,pending=(),seed=None):
     z=(x-low)/(high-low)
     centers,w,bias=fit(z,y,92+epoch if level==2 else 92)
     np.savez('network.tmp.npz',centers=centers,readout=w,bias=bias,
-             low=low,high=high,keys=keys,architecture='quadratic-rbf-contact-v2')
+             low=low,high=high,keys=keys,architecture='quadratic-rbf-bristles-v3')
     os.replace('network.tmp.npz','network.npz')
     if seed is not None:return seed
     if n==1:return pool
@@ -98,6 +99,7 @@ def run():
         raise RuntimeError('Archive and migrate the unguarded checkpoint first')
     data=migrate(data)
     upgrade(data)
+    extend(data)
     workers=min(7,max(1,int(os.environ.get('INKLAB_WORKERS','1'))))
     if not Path('xpost').exists():Path('xpost').symlink_to(LAB/'video')
     free=[prepare_slot(i) for i in range(workers)]
@@ -109,28 +111,36 @@ def run():
                 watch=Path('watch.json')
                 ctl=json.loads(watch.read_text()) if watch.exists() else {}
                 level=ctl.get('level',0)
+                origin=None
                 if data['rows']:
+                    pending=[v[0] for v in running.values()]
                     j=proposal-data['contact_start']
+                    k=proposal-data['brush_start']
                     seed=None
                     if 0<=j<len(SEEDS):
-                        seed=data.setdefault('contact_anchor',data['best']['settings'][:16])+SEEDS[j]
-                    params=propose(data['rows'],proposal,level,ctl.get('count',0),data['best'],[v[0] for v in running.values()],seed)
+                        seed=data.setdefault('contact_anchor',data['best']['settings'][:16])+SEEDS[j]+BRUSH
+                    elif 0<=k<21 and k%3!=0:
+                        seed=brush_trial(data,k-k//3-1)
+                    elif k>=0 and k%3==0:
+                        seed,origin=specialist(data['rows'],data['best'],pending,k//3)
+                    params=propose(data['rows'],proposal,level,ctl.get('count',0),data['best'],pending,seed)
                 elif proposal==0:params=control
                 elif proposal==1:params=pool
                 else:params=np.random.default_rng(1729+proposal).uniform(low,high).tolist()
                 proposal+=1
-                if any(params==other for other,_ in running.values()):continue
+                if any(params==other for other,_,_ in running.values()):continue
                 folder=free.pop()
-                running[pooler.submit(measure,params,folder)]=(params,folder)
+                running[pooler.submit(measure,params,folder)]=(params,folder,origin)
                 # The unchanged control establishes both floors before exploration.
                 if not data['rows']:break
             if not running:return
             done,_=wait(running,return_when=FIRST_COMPLETED)
             for future in done:
-                params,folder=running.pop(future)
+                params,folder,origin=running.pop(future)
                 res,diagnostics=future.result()
                 record=dict(trial=data['count']+1,settings=params,scores=res,unvalidated=diagnostics,
                             loss=float(loss(np.array(list(res.values())))))
+                if origin:record['inheritance']=origin
                 data['count']+=1
                 rows=data['rows']
                 rows.append(record)
@@ -141,11 +151,7 @@ def run():
                     for src,dst in [('lab_middle.ppm','best.ppm'),('candidate.txt','best.txt')]:
                         shutil.copyfile(folder/src,dst+'.tmp')
                         os.replace(dst+'.tmp',dst)
-                if len(rows)>512:
-                    archive=sorted(rows[:-384],key=lambda r:r['loss'])[:128]
-                    if data['best'] not in rows[-384:] and data['best'] not in archive:
-                        archive[-1]=data['best']
-                    data['rows']=archive+rows[-384:]
+                data['rows']=retain(rows,data['best'])
                 save('state.json',data)
                 save('status.json',dict(completed=data['count'],workers=workers,best=data['best'],last=record,blocked=BLOCKED,ready=False))
                 if not BLOCKED and min(res.values())>=.9:
