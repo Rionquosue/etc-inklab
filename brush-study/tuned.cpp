@@ -71,6 +71,43 @@ struct Tuft {
  void check(){double w=0,m=0;for(auto& row:q)for(auto& t:row){assert(t.v>=-1e-8&&t.m>=-1e-8);w+=t.v;m+=t.m;}
   assert(abs(w+out-initial-added)<1e-5);assert(abs(m+pig-initialPig-addedPig)<1e-5);}
 };
+// Compact per-cell coefficients, decoded once. Old replay folders remain isotropic.
+struct Fibre {
+ float x=1,y=1,uptake=1;
+};
+// Cache three fixed-point factors per cell, without retaining the input map.
+struct Factors {
+ uint8_t x,y,uptake;
+ static uint8_t pack(float value){return uint8_t(lround(value*160));}
+};
+static_assert(sizeof(Factors)==3);
+vector<Factors> bed;
+Fibre decode(const unsigned char* bytes){
+ Fibre f{0,0,0};
+ for(int j:{0,2}){
+  unsigned word=bytes[j]+256u*bytes[j+1];
+  float x=(int(word&63)-31)*.05f,z=(int((word>>6)&31)-15)*.05f;
+  float inv=1.f/(1+x*x+z*z),size=(word>>11)/31.f;
+  f.x+=.5f*(.80f+.40f*x*x*inv);
+  f.y+=.5f*(.80f+.40f*inv);
+  f.uptake+=.5f*(.76f+.48f*size+.30f*z*z*inv);
+ }
+ return f;
+}
+bool readBed(){
+ ifstream stream("grain.bin",ios::binary);
+ if(!stream)return true;
+ bed.resize(M);
+ vector<unsigned char> row(4*N);
+ for(int y=0;y<N;y++){
+  if(!stream.read((char*)row.data(),row.size()))return false;
+  for(int x=0;x<N;x++){
+   auto f=decode(row.data()+4*x);
+   bed[y*N+x]={Factors::pack(f.x),Factors::pack(f.y),Factors::pack(f.uptake)};
+  }
+ }
+ return stream.peek()==EOF;
+}
 float grain[M],tip[96*96],coverage[M];
 bool sharp=false;
 double wetResponse=1;
@@ -137,10 +174,16 @@ void tick(double dt){
    if(k<0||k>=M||abs(i%N-k%N)>1)continue;
    double d=at(i).w-at(k).w;if(d<=0)continue;
    double f=min(.16,dt*.006)*(grain[k]*.75+.55);
+   if(!bed.empty()){
+    double mobility=abs(k-i)==1 ? (bed[i].x+bed[k].x)*.5 : (bed[i].y+bed[k].y)*.5;
+    f*=mobility*bed[k].uptake/(160.*160.);
+   }
    if(sharp){
     f*=cfg.diffusion;
     if(at(k).w<.06)f*=min(1.,cfg.wick*(.015+.14*sat((grain[k]-.57)*5.)));
    } else if(at(k).w<.015)f*=.28;
+   // Leave room for separate pigment diffusion on all four outgoing edges.
+   if(!bed.empty())f=min(.17,f);
    double dv=f*d,dc=dv*at(i).c/at(i).w;
    at(i).dw-=dv;at(k).dw+=dv;at(i).dc-=dc;at(k).dc+=dc;touch(k);
    if(at(k).w>.02){
@@ -154,7 +197,7 @@ void tick(double dt){
   assert(at(i).w>-1e-5&&at(i).c>-1e-5);
   double lost=min(double(at(i).w),dt*(.000033+.00025*at(i).w));
   at(i).w-=lost;evap+=lost;
-  double fix=at(i).w<.004?at(i).c:at(i).c*(1-exp(-dt*.00048*(.55+grain[i])));
+  double fix=at(i).w<.004?at(i).c:at(i).c*(1-exp(-dt*.00048*(.55+grain[i])*(bed.empty()?1.:bed[i].uptake/160.)));
   at(i).c-=fix;at(i).bound+=fix;// Develop optical density as the wetted fibres absorb pigment. Only
   // visible appearance lags. Water and pigment are conserved by transport.
   auto& spot=at(i);
@@ -208,7 +251,13 @@ int main(int argc,char** argv){
   }
  }if(name=="middle")wetResponse=.60;
  sharp=(name=="middle")||(name=="wick"||name=="drydown");bool settle=name=="layered"||name=="drydown",fixed=name=="uniform";
- if(name=="test"){cellTests();return 0;}
+ if(!readBed()){cerr<<"Invalid grain.bin dimensions\n";return 2;}
+ if(name=="test"){
+  unsigned char v[4]={223,3,223,3};
+  auto fine=decode(v);v[1]=v[3]=251;auto large=decode(v);
+  assert(fine.y>fine.x && large.uptake>fine.uptake);
+  cellTests();return 0;
+ }
  Sheet doc;auto& sheet=doc.layer(1);
  Tuft brush;brush.feed=name!="sealed";
  ifstream("paper.bin",ios::binary).read((char*)grain,sizeof grain);

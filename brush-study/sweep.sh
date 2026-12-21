@@ -14,7 +14,7 @@ run(){
  local name=$1; shift
  [[ "$name" =~ ^[a-z0-9_]+$ ]]
  mkdir "$name"
- (cd "$name"; cp ../{bristle.bin,rgb,path.txt,paper.bin} .; cp "$L"/match/{exclude.png,target.json,target_rgb.png,target_lum.png,target_mask.png} .
+ (cd "$name"; cp ../{bristle.bin,rgb,path.txt,paper.bin} .; if [[ -f ../grain.bin ]]; then cp ../grain.bin .; fi; cp "$L"/match/{exclude.png,target.json,target_rgb.png,target_lum.png,target_mask.png} .
  "$P" -c 'import json,sys; a=json.load(open(sys.argv[1]));json.dump({"strokes":[[[x,y,p*105.679,t] for x,y,p,t,*_ in s] for s in a]},open("strokes2k.json","w"))' "$R/guided_etc.json"
  echo "$*" >settings; ../sim middle settings >run.log 2>&1
  "$P" "$L/scripts/score.py" "$PWD" middle >score.json

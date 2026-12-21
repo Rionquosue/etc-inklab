@@ -10,7 +10,8 @@ rustc -O -Awarnings tip.rs -o export-tip
 ./export-tip
 P=${PYTHON:-"$L/.venv/bin/python"}
 case "${2:-original}" in
-  original) "$P" "$R/paper.py" ;;
+  original) "$P" "$R/paper.py"
+    PYTHONPATH="$R/papers" "$P" -c 'from PIL import Image; import numpy as np; from grain import grain_map; grain_map(np.asarray(Image.open("rice-height.png")), "soft").tofile("grain.bin")' ;;
   soft|xuan|gold|yunlong|cotton|fine|felt) "$P" "$R/papers/generate.py" "$2" . ;;
   *) echo "Choose original, soft, xuan, gold, yunlong, cotton, fine or felt" >&2; exit 2 ;;
 esac
