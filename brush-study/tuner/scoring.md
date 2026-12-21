@@ -24,3 +24,11 @@ The [extreme learning machine method](https://doi.org/10.1016/j.neucom.2005.12.1
 Run `bash brush-study/tuner/start.sh /absolute/path/to/new/run` from InkLab with the sibling ETC checkout and lab virtual environment. The parent needs room for the xpost link to the video. Use a fresh directory after changing video, scoring or solver code. One worker owns each run. It retains up to 512 observations, a small network.npz, best settings and the current render. State files are replaced atomically. A PAUSE file stops the loop after its current trial. Remove PAUSE to resume. The installed VM service is inklab-tune.service. Use `systemctl --user stop inklab-tune.service` or `systemctl --user start inklab-tune.service`. Disable with `systemctl --user disable --now inklab-tune.service`.
 
 Read status.json for progress. READY.json and a desktop notification signal two passing renders. The script exits at that point. Keep the candidate for human review before changing application defaults. A pass is not guaranteed.
+
+## Parallel training and watchdog
+
+The VM service uses seven independent replay slots on CPUs 0–6, reserving CPU 7 for other work. Each slot uses a single-threaded numerical library. Two slots at a time may run the memory-intensive scorer. One coordinator updates the model, best result and checkpoint as replays complete. Direct script runs default to one slot unless INKLAB_WORKERS is set (maximum seven).
+
+The local inklab-watch.timer runs on ten-minute clock boundaries. Its first check records watch.json. If best loss improves by less than 0.001 over 50 trials it mixes leaders from individual scores with more global search. At 100 such trials it also refreshes the hidden features and fits the retained measurements again. The next check returns to ordinary search when improvement resumes. Neither recovery changes the measurements or pass thresholds.
+
+The watchdog restarts a failed service or an active service with no checkpoint update for ten minutes, with a twenty-minute cooldown. It respects a manual stop, PAUSE and READY.json. To disable monitoring use `systemctl --user disable --now inklab-watch.timer`. To stop training as well use `systemctl --user stop inklab-tune.service`.

@@ -71,10 +71,10 @@ def agreement(x,y):
     # Sign-sensitive overlap, no credit for jointly static patches.
     return float(1-np.sum(np.abs(x-y))/max(np.sum(abs(x)+abs(y)),1e-12)) if np.any(x) else 0.
 
-def scores():
+def scores(folder=Path(".")):
     with np.load('motion.npz') as m:
         ref=changes(m['ref'],m['group'])
-        sim=changes(np.fromfile('readings.bin','u1')[m['maps']]/255,m['group'])
+        sim=changes(np.fromfile(folder/'readings.bin','u1')[m['maps']]/255,m['group'])
     return dict(zip(('front_motion','pigment_motion'),[agreement(a,b) for a,b in zip(ref,sim)]))
 
 if __name__=='__main__':prepare()
