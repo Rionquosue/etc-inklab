@@ -76,3 +76,11 @@ Inside the ink, exclude seven boundary pixels. Measure the absolute difference f
 The 29-value format appends pigment filtration and optical coating. Zero preserves the previous replay. Filtration slows mobile pigment crossing into sparse regions without changing the water flux. Coating reduces local relief contrast as pigment accumulates. The liquid and pigment mass ledger is unchanged.
 
 The main checkpoint must preserve measured sharpness and texture alongside the previous constraints. A separate challenger file records an experimental branch for visual review. Its surrogate learns the direct measures only on trials with observed detail. Its cost penalizes the largest shortfall from 90%, mean squared shortfall, and any shape and tone deficits relative to the incumbent. It cannot replace the main checkpoint without passing the original guard. No optical diagnostic certifies physical movement.
+
+## Constrained blend of 2862 and 3121
+
+The blend checkpoint starts from trial 2862 with filtration and coating from 3121. These are the only settings other than concentration gradient and strength that differed between the parents. Paper gain, pores, fibre weighting, pool adsorption, filtration and coating stay fixed. The prior search is archived separately. The first fourteen probes vary the two concentration settings. Subsequent proposals use a dedicated surrogate, including feedback from unsuccessful combinations.
+
+The output guard uses the full measured precision of 3121 as the starting floor. Neither median transition width nor error against the pool reference may increase. Shape, tone, local sharpness and grain match may not decrease. The historical profile remains available for inspection. The wash error is the mean absolute difference in relative darkness against trial 2862 inside a fixed eroded ink mask after low-pass filtering at two pixels on a 500-pixel grid. This tracks the visible distribution of broad dark pools. It does not estimate water volume. Trial 2862's measured histogram overlap is the tone target.
+
+A blend run requires pool-reference.ppm in its working directory and a state.json containing the blend seed, parent trial IDs, start count, reference tone and original floor. Ordinary runs without a blend checkpoint retain their original behavior.

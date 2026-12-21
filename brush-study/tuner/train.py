@@ -7,6 +7,7 @@ import numpy as np
 
 SCORERS=BoundedSemaphore(2)
 from motion import LAB
+import blend
 from detail import evaluate
 from finish import upgrade_detail,protects,detail_proposal,merit
 from guard import ACTIVE, BLOCKED, eligible, migrate, objective as loss
@@ -89,6 +90,8 @@ def measure(params,folder):
         res=json.loads(sp.check_output([sys.executable,LAB/'scripts/score.py',folder,'middle','--raw'],timeout=180))
         diagnostics=replay_diagnostics(folder)
         diagnostics['detail']=evaluate(folder/'lab_middle.ppm')
+        if Path('pool-reference.ppm').exists():
+            diagnostics['pool_error']=blend.pool_error(folder/'lab_middle.ppm')
     assert set(res)==set(keys) and all(np.isfinite(v) and 0<=v<=1 for v in res.values())
     return res,diagnostics
 
@@ -116,7 +119,10 @@ def run():
                 ctl=json.loads(watch.read_text()) if watch.exists() else {}
                 level=ctl.get('level',0)
                 origin=None
-                if data['rows']:
+                if 'blend' in data:
+                    params=blend.proposal(data,proposal,low,high,[v[0] for v in running.values()],level,ctl.get('count',0))
+                    origin=dict(metric='blend',source=data['blend']['parents'])
+                elif data['rows']:
                     pending=[v[0] for v in running.values()]
                     j=proposal-data['contact_start']
                     k=proposal-data['brush_start']
@@ -148,11 +154,18 @@ def run():
                 record=dict(trial=data['count']+1,settings=params,scores=res,unvalidated=diagnostics,
                             loss=float(loss(np.array(list(res.values())))))
                 record['detail']=diagnostics.pop('detail')
+                if 'blend' in data:
+                    record['pool_error']=diagnostics.pop('pool_error')
+                    record['loss']=float(blend.rank(np.array(blend.vector(record)),np.array(blend.vector(data['blend']['floor'])),data['blend']['tone']))
                 if origin:record['inheritance']=origin
                 data['count']+=1
                 rows=data['rows']
                 rows.append(record)
-                if data['best'] is None or (protects(record,data['best']) and eligible(res,data['best']['scores']) and record['loss']<data['best']['loss']):
+                if 'blend' in data:
+                    accept=blend.qualifies(record,data['best']) and record['loss']<data['best']['loss']
+                else:
+                    accept=data['best'] is None or (protects(record,data['best']) and eligible(res,data['best']['scores']) and record['loss']<data['best']['loss'])
+                if accept:
                     record['accepted']=True
                     data['best']=record
                     save('best.json',record)
@@ -160,7 +173,7 @@ def run():
                         shutil.copyfile(folder/src,dst+'.tmp')
                         os.replace(dst+'.tmp',dst)
                 prior=data.get('challenger',data['best'])
-                if merit(record,data['best']) < merit(prior,data['best']):
+                if 'blend' not in data and merit(record,data['best']) < merit(prior,data['best']):
                     data['challenger']=record
                     save('challenger.json',record)
                     shutil.copyfile(folder/'lab_middle.ppm','challenger.tmp')
