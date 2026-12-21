@@ -8,12 +8,15 @@ def action(data, age, active, previous):
         return 'restart',0
     if active != 'active':
         return 'idle',0
-    prior = [r['loss'] for r in data['rows'] if r['trial'] <= count-50]
+    rows=data['rows']
+    if 'version' in data:
+        rows=[r for r in rows if r.get('accepted',False)]
+    prior = [r['loss'] for r in rows if r['trial'] <= count-50]
     if not prior or min(prior)-data['best']['loss'] >= .001:
         return 'normal',0
     # Keep the strongest search reset for sustained stalls, even if the timer
     # spans more than 50 new measurements.
-    old = [r['loss'] for r in data['rows'] if r['trial'] <= count-100]
+    old = [r['loss'] for r in rows if r['trial'] <= count-100]
     level = 2 if old and min(old)-data['best']['loss'] < .001 else 1
     return ('diversify' if level==1 else 'reseed'),level
 

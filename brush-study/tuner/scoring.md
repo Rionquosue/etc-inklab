@@ -1,6 +1,24 @@
 # Local InkLab tuning
 
-## What counts as a pass
+## Current status — six-score certification blocked
+
+The video audit rejected both movement scores for training. The four historical appearance and timing scores can still guide trials. Shape and tone must each meet or exceed the incumbent on the same replay. The incumbent starts at the original 120 ms control. The timing score named diffusion is a distribution of first visible ink delays. It does not establish water transport or pigment movement. Video first.npy uses stronger colour thresholds than the rendered first-appearance buffer, so treat that historical timing number as approximate.
+
+Run `python /path/to/brush-study/tuner/validate.py` with the lab Python from the prepared replay directory. It rebuilds the tracker observations from the video frames and checks time shifts using only pixels valid at both offsets. Results are saved in [repeatability.json](repeatability.json).
+
+| Reference compared with itself | Boundary | Density | Relative contour | Interior centroid |
+| --- | ---: | ---: | ---: | ---: |
+| Same time | 100% | 100% | 100% | 100% |
+| One frame earlier | 26.2% | 34.5% | 38.6% | 44.3% |
+| One frame later | 10.1% | 15.8% | 30.8% | 50.2% |
+
+A frame here is 33.3 ms on the tracker grid. This tests sensitivity to timing, not an upper bound on model performance. Only 52 boundary and 133 density changes survived the original thresholds out of 9,450 patch pairs. An absolute threshold can be crossed through darkening alone. The original density test also rewards uniform darkening without any spatial redistribution.
+
+The experimental diagnostics compare contour area relative to each patch peak and the direction and magnitude of the opacity-weighted centroid shift inside a common inked region. They reject a uniform multiplicative opacity change on fixed support. Median nonzero reference centroid displacement was only 0.0054 tracking pixels. The observed change is too small to distinguish from compression or tip occlusion without independent calibration. No movement score enters the network, elite selection, checkpoint ranking or success check. The guard explicitly blocks READY.json.
+
+To validate physical transport, use a registered recording with a clean, unobstructed hold after lift, synchronized contact times and separately observable pigment and wetting fronts. Test known motion, pure darkening, timing uncertainty and static camera noise before restoring either output. The current clip alone does not identify the water field.
+
+## Original scoring design (archived)
 
 All six unrounded scores must reach 0.90 in the same full replay, then do so again on a fresh run. The four existing metrics in scripts/score.py are silhouette intersection over union, tone histogram overlap, signed-distance edge profile agreement and onset-delay CDF agreement. The composite average never triggers success. The two additional scores use time-resolved video observations.
 
@@ -19,7 +37,7 @@ Exact moving matches score one. Reversed motion or a frozen simulation against a
 
 ## Training and recovery
 
-The [extreme learning machine method](https://doi.org/10.1016/j.neucom.2005.12.126) uses a fixed random hidden layer and a trained output layer. Here 16 normalized inputs feed 48 tanh units. The six outputs use ridge regression on those activations and the inputs. Refit after each measured replay. Proposals combine mutations of eight leaders with whole-domain exploration. Rank by worst remaining deficit plus mean squared deficit, with a prediction uncertainty bonus for exploration. Every eleventh proposal explores independently. Only measured results enter the checkpoint. No external services or language models run in the loop.
+The [extreme learning machine method](https://doi.org/10.1016/j.neucom.2005.12.126) uses a fixed random hidden layer and a trained output layer. Here 16 normalized inputs feed 48 tanh units. The four active outputs use ridge regression on those activations and the inputs. Refit after each measured replay. Proposals combine mutations of eight leaders with whole-domain exploration. Rank by worst remaining deficit plus mean squared deficit, with a prediction uncertainty bonus for exploration. Every eleventh proposal explores independently. Only measured results enter the checkpoint. No external services or language models run in the loop.
 
 Run `bash brush-study/tuner/start.sh /absolute/path/to/new/run` from InkLab with the sibling ETC checkout and lab virtual environment. The parent needs room for the xpost link to the video. Use a fresh directory after changing video, scoring or solver code. One worker owns each run. It retains up to 512 observations, a small network.npz, best settings and the current render. State files are replaced atomically. A PAUSE file stops the loop after its current trial. Remove PAUSE to resume. The installed VM service is inklab-tune.service. Use `systemctl --user stop inklab-tune.service` or `systemctl --user start inklab-tune.service`. Disable with `systemctl --user disable --now inklab-tune.service`.
 

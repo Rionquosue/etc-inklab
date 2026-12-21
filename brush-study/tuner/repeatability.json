@@ -1,0 +1,35 @@
+{
+  "-1": {
+    "edge_agreement": 0.38617324841326894,
+    "centroid_agreement": 0.4426414584503965,
+    "changing_contours": 260,
+    "median_centroid_displacement_px": 0.005391881690120936,
+    "front_v1": 0.26190518589527445,
+    "front_v1_events": 48,
+    "pigment_v1": 0.3451879195184113,
+    "pigment_v1_events": 118,
+    "patches": 9351
+  },
+  "0": {
+    "edge_agreement": 1.0,
+    "centroid_agreement": 1.0,
+    "changing_contours": 276,
+    "median_centroid_displacement_px": 0.005445119868576754,
+    "front_v1": 1.0,
+    "front_v1_events": 52,
+    "pigment_v1": 1.0,
+    "pigment_v1_events": 133,
+    "patches": 9450
+  },
+  "1": {
+    "edge_agreement": 0.30819804967584186,
+    "centroid_agreement": 0.501944806272641,
+    "changing_contours": 274,
+    "median_centroid_displacement_px": 0.005402911385208678,
+    "front_v1": 0.10055818635714497,
+    "front_v1_events": 51,
+    "pigment_v1": 0.15822979422353367,
+    "pigment_v1_events": 127,
+    "patches": 9397
+  }
+}

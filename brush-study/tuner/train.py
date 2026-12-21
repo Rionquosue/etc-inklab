@@ -6,9 +6,11 @@ from threading import BoundedSemaphore
 import numpy as np
 
 SCORERS=BoundedSemaphore(2)
-from motion import LAB, scores
+from motion import LAB
+from guard import ACTIVE, BLOCKED, eligible, migrate, objective as loss
+from validate import replay_diagnostics
 
-keys=['iou','tone','edge','diffusion','front_motion','pigment_motion']
+keys=list(ACTIVE)
 low=np.array([0.,.35,10.,.01,0.,.4,0.,.15,0.,25.,.02,0.,0.,0.,.62,.76])
 high=np.array([.78,2.4,340.,.85,.95,1.45,1.,18.,1.,450.,1.,.46,18.,1.,1.5,1.26])
 control=[.49,1.96,195,.57,.76,.86,.46,12,1,120,1,0,0,1,1,1]
@@ -17,10 +19,7 @@ def save(name,obj):
     temp=Path(name+'.tmp')
     temp.write_text(json.dumps(obj,allow_nan=False)+'\n')
     temp.replace(name)
-def loss(y):
-    deficit=np.maximum(.90-y,0)
-    return deficit.max(-1)+np.mean(deficit**2,axis=-1)
-def propose(rows,n,level=0,epoch=0):
+def propose(rows,n,level=0,epoch=0,best=None):
     rng=np.random.default_rng(1729+n)
     x=np.array([r['settings'] for r in rows])
     y=np.array([[r['scores'][k] for k in keys] for r in rows])
@@ -38,7 +37,10 @@ def propose(rows,n,level=0,epoch=0):
     np.savez('network.tmp.npz',weights=w,bias=b,readout=coef,center=center,low=low,high=high,keys=keys)
     os.replace('network.tmp.npz','network.npz')
     if n==1:return pool
-    top=z[np.argsort(loss(y))[:8]]
+    floor=np.array([best['scores'][k] for k in keys[:2]]) if best else y[0,:2]
+    feasible=np.all(y[:,:2]>=floor,axis=1)
+    top=z[feasible][np.argsort(loss(y[feasible]))[:8]]
+    if not len(top):top=z[:1]
     # Explore the entire domain alongside mutations of measured elites.
     choices=rng.random((1024,len(low)))
     choices[:896]=np.clip(top[rng.integers(len(top),size=896)]+rng.normal(size=(896,len(low)))*rng.choice([.015,.05,.16],(896,1)),0,1)
@@ -54,6 +56,7 @@ def propose(rows,n,level=0,epoch=0):
     pred=np.clip(a@coef+center,0,1)
     uncertainty=np.sqrt(np.maximum(0,(a*np.linalg.solve(gram,a.T).T).sum(1)))
     objective=loss(pred)-(1+level)*(.02 if n%4==0 else .002)*uncertainty
+    objective+=np.maximum(floor-pred[:,:2],0).sum(axis=1)
     for j in np.argsort(objective):
         if np.min(np.linalg.norm(z-choices[j],axis=1))>1e-5:
             return (low+choices[j]*(high-low)).tolist()
@@ -76,9 +79,9 @@ def measure(params,folder):
            cwd=folder,env=dict(os.environ,INKLAB_COMPACT='1'),timeout=480,stderr=sp.PIPE)
     with SCORERS:
         res=json.loads(sp.check_output([sys.executable,LAB/'scripts/score.py',folder,'middle','--raw'],timeout=180))
-        res.update(scores(folder))
+        diagnostics=replay_diagnostics(folder)
     assert set(res)==set(keys) and all(np.isfinite(v) and 0<=v<=1 for v in res.values())
-    return res
+    return res,diagnostics
 
 def run():
     lock=open('worker.lock','w')
@@ -86,6 +89,9 @@ def run():
     if Path('READY.json').exists():return
     state=Path('state.json')
     data=json.loads(state.read_text()) if state.exists() else dict(count=0,rows=[],best=None)
+    if data['rows'] and 'version' not in data:
+        raise RuntimeError('Archive and migrate the unguarded checkpoint first')
+    data=migrate(data)
     workers=min(7,max(1,int(os.environ.get('INKLAB_WORKERS','1'))))
     if not Path('xpost').exists():Path('xpost').symlink_to(LAB/'video')
     free=[prepare_slot(i) for i in range(workers)]
@@ -98,7 +104,7 @@ def run():
                 ctl=json.loads(watch.read_text()) if watch.exists() else {}
                 level=ctl.get('level',0)
                 if data['rows']:
-                    params=propose(data['rows'],proposal,level,ctl.get('count',0))
+                    params=propose(data['rows'],proposal,level,ctl.get('count',0),data['best'])
                 elif proposal==0:params=control
                 elif proposal==1:params=pool
                 else:params=np.random.default_rng(1729+proposal).uniform(low,high).tolist()
@@ -106,28 +112,34 @@ def run():
                 if any(params==other for other,_ in running.values()):continue
                 folder=free.pop()
                 running[pooler.submit(measure,params,folder)]=(params,folder)
+                # The unchanged control establishes both floors before exploration.
+                if not data['rows']:break
             if not running:return
             done,_=wait(running,return_when=FIRST_COMPLETED)
             for future in done:
                 params,folder=running.pop(future)
-                res=future.result()
-                record=dict(trial=data['count']+1,settings=params,scores=res,
+                res,diagnostics=future.result()
+                record=dict(trial=data['count']+1,settings=params,scores=res,unvalidated=diagnostics,
                             loss=float(loss(np.array(list(res.values())))))
                 data['count']+=1
                 rows=data['rows']
                 rows.append(record)
-                if data['best'] is None or record['loss']<data['best']['loss']:
+                if data['best'] is None or (eligible(res,data['best']['scores']) and record['loss']<data['best']['loss']):
+                    record['accepted']=True
                     data['best']=record
                     save('best.json',record)
                     for src,dst in [('lab_middle.ppm','best.ppm'),('candidate.txt','best.txt')]:
                         shutil.copyfile(folder/src,dst+'.tmp')
                         os.replace(dst+'.tmp',dst)
                 if len(rows)>512:
-                    data['rows']=sorted(rows[:-384],key=lambda r:r['loss'])[:128]+rows[-384:]
+                    archive=sorted(rows[:-384],key=lambda r:r['loss'])[:128]
+                    if data['best'] not in rows[-384:] and data['best'] not in archive:
+                        archive[-1]=data['best']
+                    data['rows']=archive+rows[-384:]
                 save('state.json',data)
-                save('status.json',dict(completed=data['count'],workers=workers,best=data['best'],last=record))
-                if min(res.values())>=.9:
-                    repeat=measure(params,folder)
+                save('status.json',dict(completed=data['count'],workers=workers,best=data['best'],last=record,blocked=BLOCKED,ready=False))
+                if not BLOCKED and min(res.values())>=.9:
+                    repeat,_=measure(params,folder)
                     if min(repeat.values())>=.9:
                         save('READY.json',dict(candidate=record,repeat=repeat))
                         try:
