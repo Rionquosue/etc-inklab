@@ -11,8 +11,8 @@ rustc -O -Awarnings tip.rs -o export-tip
 P=${PYTHON:-"$L/.venv/bin/python"}
 case "${2:-original}" in
   original) "$P" "$R/paper.py" ;;
-  soft|xuan|yunlong|cotton|fine|felt) "$P" "$R/papers/generate.py" "$2" . ;;
-  *) echo "Choose original, soft, xuan, yunlong, cotton, fine or felt" >&2; exit 2 ;;
+  soft|xuan|gold|yunlong|cotton|fine|felt) "$P" "$R/papers/generate.py" "$2" . ;;
+  *) echo "Choose original, soft, xuan, gold, yunlong, cotton, fine or felt" >&2; exit 2 ;;
 esac
 "$P" "$R/inputs.py"
 "$P" -c 'from PIL import Image;open("rgb","wb").write(Image.open("rice-paper.png").convert("RGB").tobytes())'
