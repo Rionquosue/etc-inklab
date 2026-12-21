@@ -6,7 +6,7 @@ BLOCKED=('front_motion','pigment_motion')
 VERSION='guarded-appearance-1'
 
 def eligible(candidate,incumbent):
-    return all(candidate[k]>=incumbent[k] for k in ('iou','tone'))
+    return all(candidate[k]>=incumbent[k] for k in ('iou','tone','edge'))
 
 def objective(y):
     # Inputs can include the archived extra columns. Never learn from them.

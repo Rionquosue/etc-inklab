@@ -19,48 +19,43 @@ def save(name,obj):
     temp=Path(name+'.tmp')
     temp.write_text(json.dumps(obj,allow_nan=False)+'\n')
     temp.replace(name)
-def propose(rows,n,level=0,epoch=0,best=None):
+from surrogate import candidates, distance, features, fit
+def propose(rows,n,level=0,epoch=0,best=None,pending=()):
     rng=np.random.default_rng(1729+n)
     x=np.array([r['settings'] for r in rows])
     y=np.array([[r['scores'][k] for k in keys] for r in rows])
     z=(x-low)/(high-low)
-    # Fixed nonlinear hidden layer and a fitted six-output ridge readout.
-    fixed=np.random.default_rng(92+epoch if level==2 else 92)
-    w=fixed.normal(0,.75,(len(low),48))
-    b=fixed.uniform(-1,1,48)
-    def hidden(v):
-        return np.c_[v,np.tanh((v-.5)@w+b)]
-    h=hidden(z)
-    center=y.mean(0)
-    gram=h.T@h+.04*np.eye(h.shape[1])
-    coef=np.linalg.solve(gram,h.T@(y-center))
-    np.savez('network.tmp.npz',weights=w,bias=b,readout=coef,center=center,low=low,high=high,keys=keys)
+    centers,w,bias=fit(z,y,92+epoch if level==2 else 92)
+    np.savez('network.tmp.npz',centers=centers,readout=w,bias=bias,
+             low=low,high=high,keys=keys,architecture='quadratic-rbf-v1')
     os.replace('network.tmp.npz','network.npz')
     if n==1:return pool
-    floor=np.array([best['scores'][k] for k in keys[:2]]) if best else y[0,:2]
-    feasible=np.all(y[:,:2]>=floor,axis=1)
-    top=z[feasible][np.argsort(loss(y[feasible]))[:8]]
-    if not len(top):top=z[:1]
-    # Explore the entire domain alongside mutations of measured elites.
-    choices=rng.random((1024,len(low)))
-    choices[:896]=np.clip(top[rng.integers(len(top),size=896)]+rng.normal(size=(896,len(low)))*rng.choice([.015,.05,.16],(896,1)),0,1)
-    if level:
-        # More global proposals. Mutate individual controls independently
-        # around the best examples for each score, including weaker metrics.
-        leaders=z[y.argmax(axis=0)]
-        base=leaders[rng.integers(len(leaders),size=256)]
-        choices[:256]=np.where(rng.random(base.shape)<.18,rng.random(base.shape),base)
-        choices[384:]=rng.random(choices[384:].shape)
-    if n%(11,5,3)[level]==0:return (low+choices[-1]*(high-low)).tolist()
-    a=hidden(choices)
-    pred=np.clip(a@coef+center,0,1)
-    uncertainty=np.sqrt(np.maximum(0,(a*np.linalg.solve(gram,a.T).T).sum(1)))
-    objective=loss(pred)-(1+level)*(.02 if n%4==0 else .002)*uncertainty
-    objective+=np.maximum(floor-pred[:,:2],0).sum(axis=1)
-    for j in np.argsort(objective):
-        if np.min(np.linalg.norm(z-choices[j],axis=1))>1e-5:
-            return (low+choices[j]*(high-low)).tolist()
-    return pool
+    ref=best or rows[0]
+    anchor=(np.asarray(ref['settings'])-low)/(high-low)
+    actual=np.array([ref['scores'][k] for k in keys])
+    choices=candidates(z,y,anchor,rng,level)
+    if n%(13,9,7)[level]==0:return (low+choices[-1]*(high-low)).tolist()
+    # Correct local residual bias against the actual incumbent. During
+    # edge recovery alternate predicted edge gain and worst-score gain.
+    guess=features(choices,centers)@w+bias
+    error=actual-(features(anchor[None,:],centers)@w+bias)[0]
+    radius=np.linalg.norm(choices-anchor,axis=1)
+    pred=np.clip(guess+np.exp(-radius[:,None]**2/.25)*error,0,1)
+    shortfall=np.maximum(actual[:3]-pred[:,:3],0).sum(1)
+    gains=pred[:,:3]-actual[:3]
+    if n%3==0:
+        rank=-gains[:,2]+2*shortfall
+    elif n%3==1:
+        rank=-gains.min(1)+shortfall
+    else:
+        rank=loss(pred)+2*shortfall
+    seen=z if not pending else np.vstack((z,(np.array(pending)-low)/(high-low)))
+    nearest=distance(choices,seen)
+    rank[nearest<1e-5]=np.inf
+    if n%5==0:rank-=.005*np.minimum(nearest,1.)
+    j=rank.argmin()
+    if not np.isfinite(rank[j]):return rng.uniform(low,high).tolist()
+    return (low+choices[j]*(high-low)).tolist()
 
 def prepare_slot(i):
     folder=Path.cwd()/f'slot-{i}'
@@ -104,7 +99,7 @@ def run():
                 ctl=json.loads(watch.read_text()) if watch.exists() else {}
                 level=ctl.get('level',0)
                 if data['rows']:
-                    params=propose(data['rows'],proposal,level,ctl.get('count',0),data['best'])
+                    params=propose(data['rows'],proposal,level,ctl.get('count',0),data['best'],[v[0] for v in running.values()])
                 elif proposal==0:params=control
                 elif proposal==1:params=pool
                 else:params=np.random.default_rng(1729+proposal).uniform(low,high).tolist()

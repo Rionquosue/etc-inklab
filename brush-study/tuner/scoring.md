@@ -2,7 +2,7 @@
 
 ## Current status — six-score certification blocked
 
-The video audit rejected both movement scores for training. The four historical appearance and timing scores can still guide trials. Shape and tone must each meet or exceed the incumbent on the same replay. The incumbent starts at the original 120 ms control. The timing score named diffusion is a distribution of first visible ink delays. It does not establish water transport or pigment movement. Video first.npy uses stronger colour thresholds than the rendered first-appearance buffer, so treat that historical timing number as approximate.
+The video audit rejected both movement scores for training. The four historical appearance and timing scores can still guide trials. Shape, tone and edge quality must each meet or exceed the incumbent on the same replay. The incumbent starts at the original 120 ms control. The timing score named diffusion is a distribution of first visible ink delays. It does not establish water transport or pigment movement. Video first.npy uses stronger colour thresholds than the rendered first-appearance buffer, so treat that historical timing number as approximate.
 
 Run `python /path/to/brush-study/tuner/validate.py` with the lab Python from the prepared replay directory. It rebuilds the tracker observations from the video frames and checks time shifts using only pixels valid at both offsets. Results are saved in [repeatability.json](repeatability.json).
 
@@ -37,7 +37,11 @@ Exact moving matches score one. Reversed motion or a frozen simulation against a
 
 ## Training and recovery
 
-The [extreme learning machine method](https://doi.org/10.1016/j.neucom.2005.12.126) uses a fixed random hidden layer and a trained output layer. Here 16 normalized inputs feed 48 tanh units. The four active outputs use ridge regression on those activations and the inputs. Refit after each measured replay. Proposals combine mutations of eight leaders with whole-domain exploration. Rank by worst remaining deficit plus mean squared deficit, with a prediction uncertainty bonus for exploration. Every eleventh proposal explores independently. Only measured results enter the checkpoint. No external services or language models run in the loop.
+The surrogate uses 16 normalized controls, 136 quadratic terms including pair interactions, and up to 48 radial basis units centred on measured trials. Four ridge readouts have an unpenalized bias. The model refits after every result. Local predictions include a residual correction that fades with distance from the measured incumbent.
+
+Trial 1033 had five controls at their limits. Only two of 512 retained trials cleared its shape and tone floors. The old selection rule could accept lower edge quality while improving the weakest metric. The current guard checks all three appearance scores and requires a lower measured loss. The search tests single-control steps, correlated changes and crossover with specialists in each appearance score. Alternating priorities favour recovering edges, improving all three together and reducing the worst deficit. Pending proposals are included in duplicate checks. Broader exploration and reseeding leave the acceptance checks intact.
+
+On five successive blocks of 48 held-out rows from the 1,102-trial snapshot, mean absolute edge prediction error changed from 1.48 to 1.08 percentage points. These are retained trials from one clip. They measure prediction accuracy within that search, not generalization to another painting. No external service or language model runs in the loop.
 
 Run `bash brush-study/tuner/start.sh /absolute/path/to/new/run` from InkLab with the sibling ETC checkout and lab virtual environment. The parent needs room for the xpost link to the video. Use a fresh directory after changing video, scoring or solver code. One worker owns each run. It retains up to 512 observations, a small network.npz, best settings and the current render. State files are replaced atomically. A PAUSE file stops the loop after its current trial. Remove PAUSE to resume. The installed VM service is inklab-tune.service. Use `systemctl --user stop inklab-tune.service` or `systemctl --user start inklab-tune.service`. Disable with `systemctl --user disable --now inklab-tune.service`.
 

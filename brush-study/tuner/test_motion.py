@@ -28,9 +28,10 @@ class Movement(unittest.TestCase):
 
     def test_protect_appearance(self):
         self.assertEqual(len(BLOCKED),2)
-        base=dict(iou=.77,tone=.78)
-        self.assertFalse(eligible(dict(iou=.76,tone=.99),base))
-        self.assertFalse(eligible(dict(iou=.99,tone=.77),base))
+        base=dict(iou=.77,tone=.78,edge=.82)
+        self.assertFalse(eligible(dict(iou=.81,tone=.85,edge=.81),base))
+        self.assertFalse(eligible(dict(iou=.76,tone=.99,edge=.9),base))
+        self.assertFalse(eligible(dict(iou=.99,tone=.77,edge=.9),base))
         self.assertTrue(eligible(base,base))
         self.assertEqual(loss(np.array([.9]*4+[0,0])),0)
 
