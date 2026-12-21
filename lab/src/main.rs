@@ -110,7 +110,7 @@ fn main() -> std::io::Result<()> {
     let mut s = Settings::default();
     if let Some(path) = args.next() {
         let v = numbers(&fs::read_to_string(path)?);
-        assert!(matches!(v.len(), 6 | 8 | 9 | 10));
+        assert!(matches!(v.len(), 6 | 8 | 9 | 10 | 16));
         [
             s.gradient,
             s.gain,
@@ -127,9 +127,27 @@ fn main() -> std::io::Result<()> {
             s.wick = v[7];
         }
         if v.len() >= 9 {
-            if v.len() == 10 {
+            if v.len() >= 10 {
                 s.decay_ms = v[9];
                 assert!(s.decay_ms > 0.);
+            }
+            if v.len() == 16 {
+                [
+                    s.entrainment,
+                    s.storage,
+                    s.pooling,
+                    s.mixing,
+                    s.pressure_curve,
+                    s.width,
+                ] = v[10..].try_into().unwrap();
+                assert!(
+                    (0.0..=1.).contains(&s.entrainment)
+                        && (0.0..=1.).contains(&s.mixing)
+                        && s.storage >= 0.
+                        && s.pooling >= 0.
+                        && s.pressure_curve > 0.
+                        && s.width > 0.
+                );
             }
             s.momentum = v[8]
         }
@@ -165,6 +183,31 @@ fn main() -> std::io::Result<()> {
         log,
         "time,path,spread,tip,neck,belly,root,water_out,pigment_out,base_feed"
     )?;
+    // Optional sorted (time ms, x, y) triplets on the registered video grid.
+    let probes = if std::path::Path::new("probes.bin").exists() {
+        fs::read("probes.bin")?
+    } else {
+        Vec::new()
+    };
+    let mut pending = probes.chunks_exact(6).peekable();
+    let mut readings = Vec::with_capacity(probes.len() / 6);
+    let mut sample = |sheet: &Sheet, time: f64| {
+        while let Some(row) = pending.peek() {
+            let read = |j: usize| u16::from_le_bytes([row[j], row[j + 1]]) as usize;
+            if read(0) as f64 > time {
+                break;
+            }
+            let (x, y) = (read(2), read(4));
+            let mut opacity = 0.;
+            for yy in y - 1..=y + 1 {
+                for xx in x - 1..=x + 1 {
+                    opacity += 1. - (-sheet.pixel(xx, yy, false).1).exp();
+                }
+            }
+            readings.push((opacity * 255. / 9.).round() as u8);
+            pending.next();
+        }
+    };
     let mut count = 0;
     let mut last = 0.;
     for line in fs::read_to_string("path.txt")?.lines() {
@@ -191,6 +234,7 @@ fn main() -> std::io::Result<()> {
             &mut paper,
             &tip,
         );
+        sample(&sheet, time);
         prev = Some(id);
         count += 1;
         last = time;
@@ -204,6 +248,10 @@ fn main() -> std::io::Result<()> {
         writeln!(log)?;
     }
     assert!(prev.is_some());
+    if !probes.is_empty() {
+        assert_eq!(readings.len() * 6, probes.len());
+        fs::write("readings.bin", readings)?;
+    }
     if count % 2 != 0 {
         paper.present(&sheet, last, false);
     }

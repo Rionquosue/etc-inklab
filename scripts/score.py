@@ -66,5 +66,8 @@ r = dict(name=name, score=round(float(score), 4), iou=round(float(iou), 4), tone
          specks_video=round(spv, 4), specks_lab=round(spl, 4), lum_lab=round(float(ll[lm].mean()), 3), lum_video=round(float(vl[vm].mean()), 3),
          delay_med_video=round(float(np.median(dv)), 0), delay_med_lab=round(float(np.median(dl)), 0) if len(dl) else None,
          prof_video=[round(float(v), 3) for v in pv], prof_lab=[round(float(v), 3) for v in pl])
+if "--raw" in sys.argv:
+    print(json.dumps(dict(iou=float(iou), tone=float(tone), edge=float(edge), diffusion=float(diff))))
+    sys.exit()
 print(json.dumps(r))
 open(M + '/scores.jsonl', 'a').write(json.dumps(r) + '\n')
