@@ -1,0 +1,377 @@
+[
+  {
+    "id": 4,
+    "name": "ARTFANS Xuancheng No. 1 raw Xuan",
+    "crop": [
+      340,
+      50,
+      245
+    ],
+    "family": "xuan",
+    "validation": false,
+    "url": "https://www.artfans.com.tw/products/china-painting-paper-1-1k",
+    "photo": "https://cdn-next.cybassets.com/s/files/35037/ckeditor/pictures/bab87979-190a-437d-8912-402e86df480f.jpg",
+    "measurements": {
+      "contrast": 5.891417141986926,
+      "fine": 0.3785032030235191,
+      "mid": 0.44312017883979987,
+      "large": 0.3620832202938294,
+      "corr1": 0.817200027616739,
+      "corr4": 0.4649192453644063,
+      "corr12": 0.00561178202329984,
+      "dark": 3.300227435840785,
+      "light": 2.6216054165573994,
+      "direction": 0.06673041199374818
+    }
+  },
+  {
+    "id": 9,
+    "name": "ARTFANS Xuancheng No. 1 half sheet",
+    "crop": [
+      300,
+      120,
+      325
+    ],
+    "family": "xuan",
+    "validation": false,
+    "url": "https://www.artfans.com.tw/products/china-painting-paper-2",
+    "photo": "https://cdn-next.cybassets.com/s/files/35037/ckeditor/pictures/db849897-859c-4097-88b1-ae9ea403630a.jpg",
+    "measurements": {
+      "contrast": 8.731016906845342,
+      "fine": 0.6086147844902724,
+      "mid": 0.49601016460057973,
+      "large": 0.16710094222534996,
+      "corr1": 0.5350163796357155,
+      "corr4": 0.07247870032076259,
+      "corr12": -0.015118546088184102,
+      "dark": 2.816733931934345,
+      "light": 2.7450819343418,
+      "direction": 0.15328654485455218
+    }
+  },
+  {
+    "id": 10,
+    "name": "Fuchun machine-made Xuan",
+    "crop": [
+      170,
+      160,
+      360
+    ],
+    "family": "xuan",
+    "validation": false,
+    "url": "https://shopee.tw/%E3%80%90%E7%B4%99%E5%85%B8%E8%BF%B7%E6%B4%A5%E3%80%91%E6%A9%9F%E5%99%A8%E5%AE%A3%E5%AF%8C%E6%98%A5%E5%AE%A3-78x108cm-%E2%80%93%E5%AE%A3%E7%B4%99-%E6%A9%9F%E5%99%A8%E7%B4%99-%E6%A9%9F%E5%AE%A3-%E6%9B%B8%E6%B3%95-%E5%8D%B0%E5%88%B7-%E6%89%8B%E5%B7%A5%E6%9B%B8%E5%85%A7%E9%A0%81%E7%94%A8%E7%B4%99-%E7%84%A1%E9%85%B8%E7%B4%99%EF%BD%9C%E9%95%B7%E6%98%A5%E7%B4%99%E8%88%96-i.161737945.7990518519",
+    "photo": "https://down-tw.img.susercontent.com/file/204c71226e5b6dac13826facb50e3b24",
+    "measurements": {
+      "contrast": 3.8640719295923507,
+      "fine": 0.5461321615252841,
+      "mid": 0.4478862900398662,
+      "large": 0.2314086147794247,
+      "corr1": 0.6457621413742145,
+      "corr4": 0.3168450629294802,
+      "corr12": -0.03855108891757223,
+      "dark": 2.6500440547827395,
+      "light": 2.766598977234926,
+      "direction": 0.1971224404525248
+    }
+  },
+  {
+    "id": 26,
+    "name": "Oriental Art Supply Everyday Xuan",
+    "crop": [
+      210,
+      120,
+      500
+    ],
+    "family": "xuan",
+    "validation": false,
+    "url": "https://orientalartsupply.com/products/everyday-xuan-paper",
+    "photo": "https://orientalartsupply.com/cdn/shop/files/everydayxuan03_1200x.jpg?v=1707864187",
+    "measurements": {
+      "contrast": 1.0916573771473312,
+      "fine": 0.548654843721765,
+      "mid": 0.4657055103223512,
+      "large": 0.23081269095535895,
+      "corr1": 0.6351975514978843,
+      "corr4": 0.174977156404815,
+      "corr12": 0.050032289975886365,
+      "dark": 3.121464146925272,
+      "light": 2.566909992435618,
+      "direction": 0.11720653741992425
+    }
+  },
+  {
+    "id": 35,
+    "name": "Red Star single Xuan",
+    "crop": [
+      215,
+      300,
+      265
+    ],
+    "family": "xuan",
+    "validation": true,
+    "url": "https://store.shopping.yahoo.co.jp/ryokufuu/ksh-tg4b.html",
+    "photo": "https://item-shopping.c.yimg.jp/i/n/ryokufuu_ksh-tg4b_4_d_20251012102050",
+    "measurements": {
+      "contrast": 2.654358124067457,
+      "fine": 0.4065022215848565,
+      "mid": 0.4515013447625513,
+      "large": 0.30274241392398926,
+      "corr1": 0.7924722507437703,
+      "corr4": 0.36234918606616995,
+      "corr12": 0.1035781615365079,
+      "dark": 3.1309000942530556,
+      "light": 2.3844316416529865,
+      "direction": 0.04656704602548974
+    }
+  },
+  {
+    "id": 38,
+    "name": "Blue Heron double unsized Xuan",
+    "crop": [
+      155,
+      122,
+      535
+    ],
+    "family": "xuan",
+    "validation": true,
+    "url": "https://chineseartsupplies.com/products/double-xuan-rice-paper-unsized-large-full-sheet-27-x-54-51-gsm",
+    "photo": "https://chineseartsupplies.com/cdn/shop/files/double_xuan01_l.jpg?v=1737736129",
+    "measurements": {
+      "contrast": 3.536221087192367,
+      "fine": 0.6350996169261169,
+      "mid": 0.39445245794277084,
+      "large": 0.24563275341896554,
+      "corr1": 0.5268806638815013,
+      "corr4": 0.2699556205776932,
+      "corr12": 0.08958233148070123,
+      "dark": 2.8630931806295923,
+      "light": 2.410590819438262,
+      "direction": 0.057236743655081745
+    }
+  },
+  {
+    "id": 36,
+    "name": "Jing County Xuan sheet detail",
+    "crop": [
+      415,
+      450,
+      155
+    ],
+    "family": "xuan",
+    "validation": false,
+    "url": "https://shopee.com.my/%E5%AE%A3%E7%BA%B8-100%E5%BC%A0-%E5%8C%85-%E7%94%9F%E5%AE%A3-%E5%8D%8A%E7%94%9F%E7%86%9F%E5%AE%A3-%E7%86%9F%E5%AE%A3-%E5%AE%89%E5%BE%BD%E6%B3%BE%E5%8E%BF-%E5%85%AD%E5%93%81%E5%A0%82-%E5%9B%9B%E5%B0%BA%E5%9B%9B%E5%BC%80-rice-paper-xuan-paper-chinese-art-paper-%E6%96%87%E6%88%BF%E5%9B%9B%E5%AE%9D-%E6%AF%9B%E7%AC%94%E7%A0%9A%E5%8F%B0-%E5%A2%A8%E6%B1%81-%E5%9B%BD%E7%94%BB-%E4%B9%A6%E6%B3%95-i.63867356.14930102762",
+    "photo": "https://down-my.img.susercontent.com/file/1baf87fd9750d3dfbcd5144a10cd31fe",
+    "measurements": {
+      "contrast": 6.660090103987318,
+      "fine": 0.2769712489697976,
+      "mid": 0.5757927845953369,
+      "large": 0.28262503171005304,
+      "corr1": 0.8802542016783037,
+      "corr4": 0.23462139685228364,
+      "corr12": 0.09315029320121382,
+      "dark": 3.5511441642743247,
+      "light": 2.04307772766812,
+      "direction": 0.3052708971671448
+    }
+  },
+  {
+    "id": 46,
+    "name": "Red Star 2007 special bark Xuan",
+    "crop": [
+      411,
+      700,
+      540
+    ],
+    "family": "xuan",
+    "validation": false,
+    "url": "https://www.topline88.com/products/red-star-2007",
+    "photo": "https://img.shoplineapp.com/media/image_clips/68ef6e63c8eb73000c7ce2f6/original.JPG?1760521826=&owner_id=5db585d59db3cb0012a18bce",
+    "measurements": {
+      "contrast": 4.059012208898756,
+      "fine": 0.4294594736124183,
+      "mid": 0.45074700699985926,
+      "large": 0.3458473175672097,
+      "corr1": 0.7613013215390816,
+      "corr4": 0.3851632458534407,
+      "corr12": 0.03646003793297256,
+      "dark": 5.4332851347206415,
+      "light": 1.4772471941325864,
+      "direction": 0.07397159650457383
+    }
+  },
+  {
+    "id": 48,
+    "name": "Phoenix Finance Red Star sheet detail",
+    "crop": [
+      100,
+      230,
+      168
+    ],
+    "family": "xuan",
+    "validation": false,
+    "url": "https://finance.ifeng.com/c/8NMro6Gb19w",
+    "photo": "https://x0.ifengimg.com/res/2023/A6C98E94EB2ECC3BB9A003FF1000C2EB539D08D2_size52_w495_h495.jpg",
+    "measurements": {
+      "contrast": 5.660543455633762,
+      "fine": 0.3487824026287578,
+      "mid": 0.47880012051837706,
+      "large": 0.30909769488923844,
+      "corr1": 0.8408839740177378,
+      "corr4": 0.3207598579400437,
+      "corr12": 0.09124123818557255,
+      "dark": 2.977479895321985,
+      "light": 2.4437747805882646,
+      "direction": 0.05805170145559846
+    }
+  },
+  {
+    "id": 49,
+    "name": "Red Star 2007 special bark full sheet",
+    "crop": [
+      2110,
+      1510,
+      770
+    ],
+    "family": "xuan",
+    "validation": false,
+    "url": "https://www.topline88.com/products/red-star-2007-08",
+    "photo": "https://shoplineimg.com/5db585d59db3cb0012a18bce/689ec79420a9d3000cac112c/3260x.JPG",
+    "measurements": {
+      "contrast": 2.0903436183089577,
+      "fine": 0.670286608270047,
+      "mid": 0.4299538663530747,
+      "large": 0.18286111253649562,
+      "corr1": 0.42680069928134867,
+      "corr4": 0.04929804232595498,
+      "corr12": -0.0006840397546069368,
+      "dark": 2.9638251266435867,
+      "light": 2.0532006427492466,
+      "direction": 0.2461590820038079
+    }
+  },
+  {
+    "id": 5,
+    "name": "LSHY Xuan practice sheet",
+    "crop": [
+      200,
+      320,
+      560
+    ],
+    "family": "yunlong",
+    "validation": false,
+    "url": "https://www.barbabos.ubuy.com/product/3NG06MWES-lshy-drawing-paper-xuan-paper-maobian-watercolor-half-ripe-rice-paper-white-for-kids-chinese-japaness-kanji-calligraphy-painting-practice-50-sheets",
+    "photo": "https://m.media-amazon.com/images/I/61xvE0MtJTL._AC_SL1001_.jpg",
+    "measurements": {
+      "contrast": 4.795191434078768,
+      "fine": 0.6402044201016661,
+      "mid": 0.43214417617365425,
+      "large": 0.200404254607139,
+      "corr1": 0.48689950153604916,
+      "corr4": 0.13576369601563298,
+      "corr12": 0.03515576111136614,
+      "dark": 2.552269581539309,
+      "light": 3.4178586533162996,
+      "direction": 0.31710213400884285
+    }
+  },
+  {
+    "id": 20,
+    "name": "Mulberry Xuan sheet",
+    "crop": [
+      290,
+      30,
+      380
+    ],
+    "family": "yunlong",
+    "validation": false,
+    "url": "https://www.etsy.com/listing/1391705193/mulberry-paper-xuan-paper",
+    "photo": "https://i.etsystatic.com/38640197/r/il/0db6ce/4561467901/il_1140xN.4561467901_qhl3.jpg",
+    "measurements": {
+      "contrast": 11.753735114323709,
+      "fine": 0.6465064563332714,
+      "mid": 0.43227895970290575,
+      "large": 0.14971483221555273,
+      "corr1": 0.5202220161851401,
+      "corr4": 0.09216767841027376,
+      "corr12": -0.002161338279640857,
+      "dark": 4.2771582946797295,
+      "light": 3.5758665674410346,
+      "direction": 0.365534427719591
+    }
+  },
+  {
+    "id": 22,
+    "name": "Thick Yunlong long-fibre bark Xuan",
+    "crop": [
+      50,
+      148,
+      545
+    ],
+    "family": "yunlong",
+    "validation": false,
+    "url": "https://tao.hooos.com/goods_612626644736.html",
+    "photo": "https://img.alicdn.com/i1/2089475331/O1CN01F7Lx4h1pFe0s7jIqm_%21%212089475331.jpg",
+    "measurements": {
+      "contrast": 16.91444922481622,
+      "fine": 0.6194066383373187,
+      "mid": 0.4496311196856938,
+      "large": 0.21309174245498072,
+      "corr1": 0.5128512372967176,
+      "corr4": 0.10178362099995412,
+      "corr12": -0.0006434993169039168,
+      "dark": 4.561643223694368,
+      "light": 2.477513126257897,
+      "direction": 0.14882606549211322
+    }
+  },
+  {
+    "id": 23,
+    "name": "Yunlong Xuan 69 \u00d7 138 cm",
+    "crop": [
+      45,
+      107,
+      438
+    ],
+    "family": "yunlong",
+    "validation": false,
+    "url": "https://www.aookmiya.com/en-sg/products/free-shipping-69-138-cm-chinese-yunlong-xuan-paper-long-fiber-rice-paper-in-traditional-landscape-for-painting-paper",
+    "photo": "https://www.aookmiya.com/cdn/shop/files/free-shipping-69-138-cm-Chinese-yunlong-xuan-paper-long-fiber-rice-paper-in-traditional-landscape_9967d1a1-342f-49b1-9867-5e78118cfdf9_grande.webp?v=1701180946",
+    "measurements": {
+      "contrast": 13.251193320462006,
+      "fine": 0.6270728205754758,
+      "mid": 0.45244859884056815,
+      "large": 0.1947460813787459,
+      "corr1": 0.5185233755998199,
+      "corr4": 0.09523890045823813,
+      "corr12": 0.0015347170258532654,
+      "dark": 5.529732992150327,
+      "light": 1.3588645255517142,
+      "direction": 0.23288107069844993
+    }
+  },
+  {
+    "id": 24,
+    "name": "Yayuanxuan long-fibre hemp Xuan",
+    "crop": [
+      406,
+      247,
+      325
+    ],
+    "family": "yunlong",
+    "validation": true,
+    "url": "https://tao.hooos.com/goods_638363985532.html",
+    "photo": "https://img.alicdn.com/i1/2331422472/O1CN01p9PEJE1U8Di6e0WrY_%21%212331422472.jpg",
+    "measurements": {
+      "contrast": 7.430639600906684,
+      "fine": 0.501043269655172,
+      "mid": 0.5293649467182108,
+      "large": 0.21169952816301565,
+      "corr1": 0.6875518277119789,
+      "corr4": 0.11359968882301189,
+      "corr12": -0.0038568382958402976,
+      "dark": 4.832420474593588,
+      "light": 1.6603933206778612,
+      "direction": 0.20686787053827888
+    }
+  }
+]

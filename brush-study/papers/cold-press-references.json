@@ -1,0 +1,377 @@
+[
+  {
+    "id": 57,
+    "name": "Arches natural white",
+    "crop": [
+      30,
+      30,
+      400
+    ],
+    "family": "cotton",
+    "validation": false,
+    "url": "https://samflaxatlanta.com/arches-wc-22x30-cp-300-upc/",
+    "photo": "https://cdn11.bigcommerce.com/s-9uf88xhege/images/stencil/1280x1280/products/1159/142460/arches-natural-white-watercolor-sheet-cold-pressed-22-x-30-300-lb__22473.1755538188.jpg?c=1%3Fimbypass%3Don",
+    "measurements": {
+      "contrast": 7.478712230326793,
+      "fine": 0.7100804368682011,
+      "mid": 0.4268025057402673,
+      "large": 0.10397251687345238,
+      "corr1": 0.37977016780338924,
+      "corr4": 0.01757964204175679,
+      "corr12": 0.006962036295613358,
+      "dark": 2.8930401795668867,
+      "light": 2.3786542700867637,
+      "direction": 0.3633900726495385
+    }
+  },
+  {
+    "id": 59,
+    "name": "Arches grain fin",
+    "crop": [
+      60,
+      50,
+      420
+    ],
+    "family": "cotton",
+    "validation": false,
+    "url": "https://www.papelariabotafogo.com.br/papeis/papeis-para-pintura/folha-avulsa/folha-avulsa-arches-aquarela-300g-txt-fina-56x76",
+    "photo": "https://images.tcdn.com.br/img/img_prod/805881/folha_avulsa_arches_aquarela_300g_txt_fina_56x76_16515_1_766ce464c8e4f9130dd1cdcaa9787cfe_20220716212211.jpg",
+    "measurements": {
+      "contrast": 4.238995963343225,
+      "fine": 0.28187364556487454,
+      "mid": 0.6303012757757833,
+      "large": 0.25520971173953466,
+      "corr1": 0.8676739844886969,
+      "corr4": 0.10125621973223048,
+      "corr12": -0.05275367132166536,
+      "dark": 3.315710370891345,
+      "light": 2.8120267561467363,
+      "direction": 0.17333925472064268
+    }
+  },
+  {
+    "id": 60,
+    "name": "Arches bright white",
+    "crop": [
+      30,
+      443,
+      260
+    ],
+    "family": "cotton",
+    "validation": false,
+    "url": "https://maluje.pl/arches-aquarelle-bright-white-300gsm.-cp-not-sredni-560x760mm-papier-akwarelowy",
+    "photo": "https://maluje.pl/environment/cache/images/productGfx_c53b861ece14c4ae206b2ff27ec05c1b_0_0.jpg",
+    "measurements": {
+      "contrast": 9.807080694333466,
+      "fine": 0.44037878785524803,
+      "mid": 0.5914590554500934,
+      "large": 0.19000072209516147,
+      "corr1": 0.748247052146888,
+      "corr4": 0.04301472779109557,
+      "corr12": 0.000767271282323052,
+      "dark": 2.968477051464044,
+      "light": 2.261207348295207,
+      "direction": 0.6520866786195573
+    }
+  },
+  {
+    "id": 83,
+    "name": "Saunders Waterford",
+    "crop": [
+      356,
+      40,
+      405
+    ],
+    "family": "cotton",
+    "validation": true,
+    "url": "https://www.jerrysartarama.com/waterford-watercolor-paper-140-lb-cold-press-22x30in-pack-of-10-30352a",
+    "photo": "https://www.jerrysartarama.com/media/catalog/product/cache/1ed84fc5c90a0b69e5179e47db6d0739/s/a/saunders-waterford-watercolor-paper-cp-white_1.jpg",
+    "measurements": {
+      "contrast": 4.5202363682488,
+      "fine": 0.5919044536688179,
+      "mid": 0.524151450851739,
+      "large": 0.09316578707933237,
+      "corr1": 0.5754119618511759,
+      "corr4": -0.09662377839756194,
+      "corr12": 0.0043502982664912655,
+      "dark": 2.7390405375501317,
+      "light": 2.453220859224539,
+      "direction": 0.28434413790817326
+    }
+  },
+  {
+    "id": 84,
+    "name": "Waterford CP comparison",
+    "crop": [
+      10,
+      10,
+      240
+    ],
+    "family": "cotton",
+    "validation": false,
+    "url": "https://hoacudaden.com/products/da-den-giay-ve-mau-nuoc-cao-cap-saunders-waterford-300gsm-638gsm-kt-56-x-76cm",
+    "photo": "https://cdn.hstatic.net/products/1000107366/ffffff_f3a106b4e1434ec3bdbe80fe856a9e6a.png",
+    "measurements": {
+      "contrast": 11.778285142068576,
+      "fine": 0.3910452188433714,
+      "mid": 0.6278162564848719,
+      "large": 0.1643262947135195,
+      "corr1": 0.7863886229370869,
+      "corr4": -0.0036725638635607682,
+      "corr12": 0.015556849946309757,
+      "dark": 2.9952182429577703,
+      "light": 1.733894540984671,
+      "direction": 0.5918273980994483
+    }
+  },
+  {
+    "id": 69,
+    "name": "Fabriano Watercolour",
+    "crop": [
+      98,
+      98,
+      400
+    ],
+    "family": "fine",
+    "validation": false,
+    "url": "https://artsavingsclub.co.za/product/watercolour-cold-press-pads-sheets-rolls-fabriano/",
+    "photo": "https://artsavingsclub.co.za/wp-content/uploads/2019/05/Fabriano-Studio-Watercolour-300gsm-Paper-Texture-600x600.jpg",
+    "measurements": {
+      "contrast": 11.365706548938391,
+      "fine": 0.6392859174827039,
+      "mid": 0.4943619666896186,
+      "large": 0.12260089243028006,
+      "corr1": 0.4942164004725913,
+      "corr4": 0.050314065139433435,
+      "corr12": 0.0015076615673122584,
+      "dark": 2.8856954057615845,
+      "light": 2.345005275543732,
+      "direction": 0.5762553000981622
+    }
+  },
+  {
+    "id": 72,
+    "name": "Watercolour grain fin",
+    "crop": [
+      400,
+      240,
+      465
+    ],
+    "family": "fine",
+    "validation": false,
+    "url": "https://www.grafittiartes.com.br/papel_aquarela_watercolour_300_g-m%C2%B2_grain_fin_56_x_76_cm_unidade/p",
+    "photo": "https://grafittiartes.vteximg.com.br/arquivos/ids/210202-1000-1000/Watercolours300GF_Fabriano.jpg?v=637937670864100000",
+    "measurements": {
+      "contrast": 3.6723507601193583,
+      "fine": 0.649726967371671,
+      "mid": 0.47110478769599146,
+      "large": 0.1418326418891513,
+      "corr1": 0.49619373150850205,
+      "corr4": 0.0820813278668034,
+      "corr12": 0.03094294108617451,
+      "dark": 2.7110925970372355,
+      "light": 2.602894459979429,
+      "direction": 0.5540657038601112
+    }
+  },
+  {
+    "id": 73,
+    "name": "Grain fin selection",
+    "crop": [
+      180,
+      170,
+      420
+    ],
+    "family": "fine",
+    "validation": false,
+    "url": "https://aquarelleetpinceaux.com/567-feuilles-papier-aquarelle-grammage-300g-grain-fin",
+    "photo": "https://aquarelleetpinceaux.com/img/p/3/1/7/1/6/31716-large_default.jpg",
+    "measurements": {
+      "contrast": 8.736140775486039,
+      "fine": 0.5502506549567187,
+      "mid": 0.5634732904814183,
+      "large": 0.12297829512651944,
+      "corr1": 0.6148972970176768,
+      "corr4": 0.004449408483539058,
+      "corr12": -0.03586891323051644,
+      "dark": 2.8999866572743223,
+      "light": 2.418011278605385,
+      "direction": 0.42278875063554605
+    }
+  },
+  {
+    "id": 92,
+    "name": "Canson Heritage CP",
+    "crop": [
+      418,
+      460,
+      300
+    ],
+    "family": "fine",
+    "validation": false,
+    "url": "https://darastore.sa/products/Canson-Heritage-Cold-pressed-Block-cotton-20-sheets?srsltid=AfmBOooz7GDXW-8HKTAwd3Gphcy6_1g5WRmbhbbpqH8XD4KhZc9y6g8M",
+    "photo": "https://media.zid.store/18bdc83c-a79a-4f53-be44-a9013fc6f13b/395df724-98a9-47ce-9675-327d94d18b64.jpg",
+    "measurements": {
+      "contrast": 10.278052696969484,
+      "fine": 0.6087343268713661,
+      "mid": 0.5062465607929072,
+      "large": 0.07616114082059956,
+      "corr1": 0.5580055869694347,
+      "corr4": -0.07655876797232514,
+      "corr12": -0.026253784879776025,
+      "dark": 2.663678452933318,
+      "light": 2.6816049121274808,
+      "direction": 0.47205848214042134
+    }
+  },
+  {
+    "id": 118,
+    "name": "Stonehenge Aqua CP",
+    "crop": [
+      40,
+      40,
+      500
+    ],
+    "family": "fine",
+    "validation": true,
+    "url": "https://www.jerrysartarama.com/stonehenge-aqua-watercolor-paper",
+    "photo": "https://www.jerrysartarama.com/media/catalog/product/cache/ecb49a32eeb5603594b082bd5fe65733/s/t/stonehenge-aqua-coldpress_2.jpg",
+    "measurements": {
+      "contrast": 7.845392800114188,
+      "fine": 0.6954851441750018,
+      "mid": 0.4353785716488364,
+      "large": 0.10646600573431121,
+      "corr1": 0.4206330703711483,
+      "corr4": 0.026821201638875154,
+      "corr12": 0.025475935304349613,
+      "dark": 2.9699326685027447,
+      "light": 2.3319179246230495,
+      "direction": 0.3808696419111103
+    }
+  },
+  {
+    "id": 102,
+    "name": "Bockingford",
+    "crop": [
+      50,
+      50,
+      620
+    ],
+    "family": "felt",
+    "validation": false,
+    "url": "https://www.talasonline.com/Bockingford-Watercolor-Paper",
+    "photo": "https://www.talasonline.com/images/Bockingford_PARENT-0.jpg",
+    "measurements": {
+      "contrast": 11.184742929986154,
+      "fine": 0.6559134493552913,
+      "mid": 0.478932481485771,
+      "large": 0.11031252309721148,
+      "corr1": 0.4543776637581139,
+      "corr4": -0.048962242973565995,
+      "corr12": -0.022112627176519017,
+      "dark": 3.494894947010134,
+      "light": 1.4898849200076303,
+      "direction": 0.5767456496757749
+    }
+  },
+  {
+    "id": 108,
+    "name": "Bockingford 90 lb",
+    "crop": [
+      120,
+      100,
+      740
+    ],
+    "family": "felt",
+    "validation": false,
+    "url": "https://wowartsupplies.co.uk/products/bockingford-watercolour-paper-sheets-90lb-order-10-or-more-get-10-off",
+    "photo": "https://wowartsupplies.co.uk/cdn/shop/files/BOCKINGFORD-NOT-COLD-PRESSED-SURFACE_a068e4eb-f7d2-4f2e-935e-5f2ae3846d99_1200x1200.png?v=1701698147",
+    "measurements": {
+      "contrast": 4.218404051254895,
+      "fine": 0.4353617919733994,
+      "mid": 0.6148107610931911,
+      "large": 0.13764824585373822,
+      "corr1": 0.7493014248345344,
+      "corr4": -0.0037197414570017406,
+      "corr12": -0.03261924223354683,
+      "dark": 2.167495682183844,
+      "light": 2.775398775337316,
+      "direction": 0.4510643651025415
+    }
+  },
+  {
+    "id": 112,
+    "name": "Bockingford surface",
+    "crop": [
+      65,
+      48,
+      300
+    ],
+    "family": "felt",
+    "validation": false,
+    "url": "https://zartart.com.au/collections/vendors?q=Bockingford",
+    "photo": "https://zartart.com.au/cdn/shop/files/bockingford-watercolour-paper-default-title-bockingford-paper-190gsm-56-x-76cm-pack-of-5-47607717036307.jpg?v=1727181539&width=460",
+    "measurements": {
+      "contrast": 2.8244852989628466,
+      "fine": 0.5686104005404354,
+      "mid": 0.5134445778115861,
+      "large": 0.13186633090834843,
+      "corr1": 0.6133914843957873,
+      "corr4": -0.03971783130385374,
+      "corr12": -0.01294689876665742,
+      "dark": 3.010342999354383,
+      "light": 2.4395470856855064,
+      "direction": 0.4626106545479211
+    }
+  },
+  {
+    "id": 129,
+    "name": "Strathmore 400 NOT",
+    "crop": [
+      139,
+      26,
+      362
+    ],
+    "family": "felt",
+    "validation": true,
+    "url": "https://www.jacksonsart.com/en-ca/strathmore-400-series-watercolour-paper-300gsm-15x22in-12-sheets-not",
+    "photo": "https://www.jacksonsart.com/cdn-cgi/image/quality%3D80%2Cbackground%3D%23ffffff%2Cfit%3Dscale-down%2Cwidth%3D700%2Cheight%3D700/media/catalog/product/p/s/psm440-4_add_1.jpg",
+    "measurements": {
+      "contrast": 1.8738231116751622,
+      "fine": 0.5926567869047462,
+      "mid": 0.5047758115701946,
+      "large": 0.14351222274755598,
+      "corr1": 0.5781997031352947,
+      "corr4": -0.014937495952104366,
+      "corr12": -0.01988249861932863,
+      "dark": 2.9116088631875296,
+      "light": 2.717121239198623,
+      "direction": 0.4982469297037772
+    }
+  },
+  {
+    "id": 127,
+    "name": "Strathmore 400",
+    "crop": [
+      280,
+      110,
+      387
+    ],
+    "family": "felt",
+    "validation": false,
+    "url": "https://www.artsupplywarehouse.com/products/strathmore-400-series-watercolor-paper-sheet-140lb-25-x38--cold-press%7CSTM473-2.html",
+    "photo": "https://img2.activant-inet.com/custom/039096/Image/gSTM473-2.jpg",
+    "measurements": {
+      "contrast": 1.9258964963136342,
+      "fine": 0.4795797958241832,
+      "mid": 0.5508360406178961,
+      "large": 0.1640900089986,
+      "corr1": 0.7048538916375994,
+      "corr4": 0.0342604005409262,
+      "corr12": 0.018997718035831366,
+      "dark": 3.1339128548764643,
+      "light": 2.741274462295609,
+      "direction": 0.41169075564083407
+    }
+  }
+]
