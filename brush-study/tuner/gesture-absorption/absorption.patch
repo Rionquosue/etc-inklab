@@ -1,0 +1,54 @@
+--- a/engine/crates/ink-sim/src/lib.rs
++++ b/engine/crates/ink-sim/src/lib.rs
+@@ -435,6 +435,7 @@
+     df: [f32; 2],
+     grain: f32,
+     tooth: f32,
++    fibre_fill: f32,
+     bed: [f32; 3],
+     coverage: f32,
+     stroke: u32,
+@@ -446,7 +447,10 @@
+         // As fibre valleys fill, fine relief modulates density less. Preserve
+         // the larger optical variation from local pigment mass and pooling.
+         let fill = coating.clamp(0., 1.) as f32 * (mass * self.bed[2] * 1.6).clamp(0., 1.);
+-        2.55 * (self.tooth + fill * (1. - self.tooth)) * mass
++        // Pigment in a valley obscures the exposed paper as the pore fills.
++        // The optical correction vanishes at zero mass and never creates ink.
++        let wet_tooth = self.tooth + self.fibre_fill * (mass * self.bed[2] * 2.).clamp(0., 1.);
++        2.55 * (wet_tooth + fill * (1. - wet_tooth)) * mass
+     }
+ }
+ #[derive(Clone, Copy)]
+@@ -520,6 +524,9 @@
+             let h = (g + s.fibre * (0.5 + 1.45 * (band - 0.5) - g)).clamp(0., 1.);
+             a.tooth = ((1. + s.gain * (h - 0.5)).clamp(0.38, 1.8)
+                 * (1. - s.pores * ((0.26 - h) * 12.).clamp(0., 1.))) as f32;
++            if s.strands {
++                a.fibre_fill = (1. - a.tooth).max(0.) * 0.64;
++            }
+         }
+         i
+     }
+@@ -656,7 +663,20 @@
+                 // use equal and opposite increments on both sides of the face.
+                 if s.pinning > 0. {
+                     let film = ((b.bound + b.c) * 2.5 * b.bed[2]).clamp(0., 1.);
+-                    dc *= 1. - s.pinning.min(1.) as f32 * (1. - film * film * (3. - 2. * film));
++                    let pinned = s.pinning.min(1.) as f32 * (1. - film * film * (3. - 2. * film));
++                    let mut permeable = 0.;
++                    if s.strands && film < 1. && seep > 0. {
++                        // A pore bracketed by two ink films can wick pigment
++                        // from both sides without unpinning an exposed edge.
++                        let nx = xx.wrapping_mul(2).wrapping_sub(x);
++                        let ny = yy.wrapping_mul(2).wrapping_sub(y);
++                        if nx < self.width && ny < self.height {
++                            let other = &self.cells[self.index(nx, ny)];
++                            permeable = ((other.c + other.bound) * 3.).clamp(0., 1.);
++                        }
++                    }
++                    let carried = seep * s.entrainment.clamp(0., 1.) as f32 * a.c / a.w;
++                    dc = dc * (1. - pinned) + pinned * permeable * carried;
+                 }
+                 self.cells[i].dw -= dv;
+                 self.cells[l].dw += dv;

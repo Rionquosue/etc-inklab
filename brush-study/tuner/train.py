@@ -120,8 +120,12 @@ def run():
                 level=ctl.get('level',0)
                 origin=None
                 if 'blend' in data:
-                    params=blend.proposal(data,proposal,low,high,[v[0] for v in running.values()],level,ctl.get('count',0))
-                    origin=dict(metric='blend',source=data['blend']['parents'])
+                    pending=[v[0] for v in running.values()]
+                    params,origin=blend.breed(data,proposal,low,high,pending)
+                    if params is None:params,origin=blend.crossover(data,proposal,pending)
+                    if params is None:
+                        params=blend.proposal(data,proposal,low,high,pending,level,ctl.get('count',0))
+                        origin=dict(metric='blend',source=data['blend']['parents'])
                 elif data['rows']:
                     pending=[v[0] for v in running.values()]
                     j=proposal-data['contact_start']

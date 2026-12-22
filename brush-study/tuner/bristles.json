@@ -1,0 +1,22 @@
+[
+  ["count", 64, 1, 512],
+  ["attraction", 2.1, 0.5, 4.0],
+  ["spread_gap", 0.52, 0.0, 1.2],
+  ["join_ms", 28.0, 3.0, 120.0],
+  ["break_ms", 12.0, 2.0, 75.0],
+  ["exchange_ms", 18.0, 2.0, 100.0],
+  ["pull", 0.38, 0.0, 0.49],
+  ["contact_radius", 0.56, 0.25, 0.85],
+  ["gap_loss", 2.5, 0.3, 5.0],
+  ["capacity", 1.0, 0.4, 2.0],
+  ["pigment_release", 0.977, 0.7, 1.0],
+  ["load_variation", 0.045, 0.0, 0.14],
+  ["dwell_ms", 14.0, 3.0, 55.0],
+  ["base_transfer", 0.73, 0.4, 1.0],
+  ["pressure_transfer", 0.24, 0.0, 0.6],
+  ["dwell_transfer", 0.19, 0.0, 0.5],
+  ["outer_reach", 1.0, 0.5, 1.8],
+  ["outer_threshold", 0.09, 0.0, 0.22],
+  ["outer_width", 1.0, 0.4, 1.8],
+  ["outer_flow", 0.78, 0.2, 1.0]
+]

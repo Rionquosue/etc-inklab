@@ -14,7 +14,7 @@ def extend(data):
     for r in data['rows']+[data['best']]:
         if r is None:continue
         if len(r['settings'])==20:r['settings']+=BRUSH
-        if len(r['settings']) not in (27,29):raise ValueError('Invalid bristle settings')
+        if len(r['settings']) not in (27,29,49):raise ValueError('Invalid bristle settings')
     data.setdefault('brush_start',max(data['count'],data['contact_start']+14))
 
 def brush_trial(data,j):
@@ -58,7 +58,25 @@ def retain(rows,best,challenger=None):
             keep.append(r)
     add(best)
     if challenger:add(challenger)
+    if len(best["settings"])==49:
+        for r in parents(rows):add(r)
     for key in GROUPS:
         for r in sorted(rows,key=lambda a:-a['scores'][key])[:12]:add(r)
     for r in sorted(rows[:-384],key=lambda a:a['loss']):add(r)
     return keep+recent
+
+def overall(row):
+    return sum(row['scores'][key] for key in ('iou','tone','edge','diffusion')) / 4
+
+def parents(rows):
+    """Reserve the strongest full genomes plus leaders at different counts."""
+    leaders=sorted(rows,key=overall,reverse=True)
+    pool=leaders[:12]
+    counts={r['settings'][29] for r in pool}
+    for r in leaders[12:]:
+        count=r['settings'][29]
+        if count not in counts:
+            pool.append(r)
+            counts.add(count)
+            if len(pool)==24:break
+    return pool

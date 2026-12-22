@@ -104,13 +104,64 @@ fn numbers(line: &str) -> Vec<f64> {
         })
         .collect()
 }
+// Appended to the 29 legacy values in brush-study/tuner/bristles.json order.
+fn strand_parameters(v: &[f64]) -> etc_ink::BristleSettings {
+    assert_eq!(v.len(), 20);
+    assert_eq!(v[0].fract(), 0.);
+    assert!((1.0..=512.0).contains(&v[0]), "invalid count");
+    assert!((0.5..=4.0).contains(&v[1]), "invalid attraction");
+    assert!((0.0..=1.2).contains(&v[2]), "invalid spread_gap");
+    assert!((3.0..=120.0).contains(&v[3]), "invalid join_ms");
+    assert!((2.0..=75.0).contains(&v[4]), "invalid break_ms");
+    assert!((2.0..=100.0).contains(&v[5]), "invalid exchange_ms");
+    assert!((0.0..=0.49).contains(&v[6]), "invalid pull");
+    assert!((0.25..=0.85).contains(&v[7]), "invalid contact_radius");
+    assert!((0.3..=5.0).contains(&v[8]), "invalid gap_loss");
+    assert!((0.4..=2.0).contains(&v[9]), "invalid capacity");
+    assert!((0.7..=1.0).contains(&v[10]), "invalid pigment_release");
+    assert!((0.0..=0.14).contains(&v[11]), "invalid load_variation");
+    assert!((3.0..=55.0).contains(&v[12]), "invalid dwell_ms");
+    assert!((0.4..=1.0).contains(&v[13]), "invalid base_transfer");
+    assert!((0.0..=0.6).contains(&v[14]), "invalid pressure_transfer");
+    assert!((0.0..=0.5).contains(&v[15]), "invalid dwell_transfer");
+    assert!((0.5..=1.8).contains(&v[16]), "invalid outer_reach");
+    assert!((0.0..=0.22).contains(&v[17]), "invalid outer_threshold");
+    assert!((0.4..=1.8).contains(&v[18]), "invalid outer_width");
+    assert!((0.2..=1.0).contains(&v[19]), "invalid outer_flow");
+    etc_ink::BristleSettings {
+        count: v[0] as usize,
+        attraction: v[1],
+        spread_gap: v[2],
+        join_ms: v[3],
+        break_ms: v[4],
+        exchange_ms: v[5],
+        pull: v[6],
+        contact_radius: v[7],
+        gap_loss: v[8],
+        capacity: v[9],
+        pigment_release: v[10],
+        load_variation: v[11],
+        dwell_ms: v[12],
+        base_transfer: v[13],
+        pressure_transfer: v[14],
+        dwell_transfer: v[15],
+        outer_reach: v[16],
+        outer_threshold: v[17],
+        outer_width: v[18],
+        outer_flow: v[19],
+    }
+}
 fn main() -> std::io::Result<()> {
     let mut args = std::env::args().skip(1);
     assert_eq!(args.next().as_deref(), Some("middle"));
     let mut s = Settings::default();
     if let Some(path) = args.next() {
         let v = numbers(&fs::read_to_string(path)?);
-        assert!(matches!(v.len(), 6 | 8 | 9 | 10 | 16 | 20 | 27 | 29));
+        assert!(matches!(v.len(), 6 | 8 | 9 | 10 | 16 | 20 | 27 | 29 | 49));
+        if v.len() == 49 {
+            s.bristles = strand_parameters(&v[29..]);
+            s.strands = true;
+        }
         [
             s.gradient,
             s.gain,
@@ -131,8 +182,8 @@ fn main() -> std::io::Result<()> {
                 s.decay_ms = v[9];
                 assert!(s.decay_ms > 0.);
             }
-            if v.len() == 29 {
-                [s.pinning, s.coating] = v[27..].try_into().unwrap();
+            if v.len() >= 29 {
+                [s.pinning, s.coating] = v[27..29].try_into().unwrap();
                 assert!((0.0..=1.).contains(&s.pinning) && (0.0..=1.).contains(&s.coating));
             }
             if v.len() >= 27 {
@@ -203,6 +254,19 @@ fn main() -> std::io::Result<()> {
     assert!(paper.bed.is_empty() || paper.bed.len() == 4 * N * N);
     assert_eq!(paper.rgb.len(), 3 * N * N);
     let tip = floats("bristle.bin", 96 * 96);
+    s.strands |= std::env::var("ETC_INK_STRANDS").as_deref() == Ok("1");
+    s.split_tufts = std::env::var("ETC_SPLIT_TUFTS").as_deref() == Ok("1");
+    let mut strand_log = if s.strands && std::env::var("INKLAB_TRACE_STRANDS").as_deref() == Ok("1")
+    {
+        let mut f = std::io::BufWriter::new(fs::File::create("strand_profile.csv")?);
+        writeln!(
+            f,
+            "time_ms,path,strand,center_pitch,bridge_right,tip_fill,tip_concentration,water,pigment"
+        )?;
+        Some(f)
+    } else {
+        None
+    };
     let mut sheet = Sheet::new(N, N, s);
     let mut prev = None;
     let mut log = std::io::BufWriter::new(fs::File::create("middle_profile.csv")?);
@@ -261,6 +325,15 @@ fn main() -> std::io::Result<()> {
             &mut paper,
             &tip,
         );
+        if let Some(f) = strand_log.as_mut() {
+            for (i, row) in sheet.strand_profile().enumerate() {
+                write!(f, "{time},{id},{i}")?;
+                for value in row {
+                    write!(f, ",{value:.6}")?;
+                }
+                writeln!(f)?;
+            }
+        }
         sample(&sheet, time);
         prev = Some(id);
         count += 1;
@@ -273,6 +346,9 @@ fn main() -> std::io::Result<()> {
             write!(log, ",{v}")?
         }
         writeln!(log)?;
+    }
+    if let Some(f) = strand_log.as_mut() {
+        f.flush()?;
     }
     assert!(prev.is_some());
     if !probes.is_empty() {
