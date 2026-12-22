@@ -153,6 +153,7 @@ fn strand_parameters(v: &[f64]) -> etc_ink::BristleSettings {
         outer_threshold: v[17],
         outer_width: v[18],
         outer_flow: v[19],
+        ..Default::default()
     }
 }
 fn main() -> std::io::Result<()> {
