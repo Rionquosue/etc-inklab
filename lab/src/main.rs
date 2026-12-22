@@ -1,5 +1,6 @@
 //! Headless replay of the guided pen trace. No document or graphics dependencies.
 use etc_ink::{Paper, Sample, Settings, Sheet, response};
+use inklab::emboss::{lit, slope};
 use std::{fs, io::Write};
 const N: usize = 2000;
 struct Recording {
@@ -87,6 +88,9 @@ fn blend(rgb: &[u8], depth: f32) -> [u8; 3] {
     std::array::from_fn(|i| {
         (rgb[i] as f32 * t + [41., 71., 3.][i] * (1. - t)).round_ties_even() as u8
     })
+}
+fn strength(name: &str, default: f32) -> f32 {
+    std::env::var(name).map_or(default, |v| v.parse().unwrap())
 }
 fn floats(name: &str, n: usize) -> Vec<f32> {
     let data = fs::read(name).unwrap();
@@ -371,6 +375,16 @@ fn main() -> std::io::Result<()> {
     let mut mass = vec![];
     let mut contact = vec![];
     let mut reach = vec![];
+    // INKLAB_EMBOSS: paper emboss strength; INKLAB_EMBOSS_INK: the ink's (kept very subtle). 0 and 0 = flat.
+    let (emboss_paper, emboss_ink) = (
+        strength("INKLAB_EMBOSS", 0.015),
+        strength("INKLAB_EMBOSS_INK", 0.015),
+    );
+    let slope = if emboss_paper != 0. || emboss_ink != 0. {
+        slope(&paper.grain, N)
+    } else {
+        vec![]
+    };
     for i in 0..N * N {
         let (m, d, a, b) = sheet.pixel(i % N, i / N, true);
         if !compact {
@@ -380,7 +394,15 @@ fn main() -> std::io::Result<()> {
         }
         first.extend(paper.first[i].to_le_bytes());
         let rgb = &paper.rgb[i * 3..];
-        ppm.extend(if paper.display {
+        ppm.extend(if !slope.is_empty() {
+            let a = 1. - (-d).exp();
+            let a = if paper.display {
+                (a * 255.).round() / 255.
+            } else {
+                a
+            };
+            lit(rgb, a, emboss_paper * slope[i], emboss_ink * slope[i])
+        } else if paper.display {
             composite(rgb, d, false)
         } else {
             blend(rgb, d)

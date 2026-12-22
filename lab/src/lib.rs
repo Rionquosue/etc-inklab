@@ -1,4 +1,5 @@
 pub use etc_ink::*;
+pub mod emboss;
 #[cfg(feature = "legacy")]
 pub mod inkmaps;
 #[cfg(feature = "legacy")]
